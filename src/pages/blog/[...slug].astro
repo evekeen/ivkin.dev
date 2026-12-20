@@ -1,141 +1,377 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import Arrow from '../../components/Arrow.astro';
 import Comments from '../../components/Comments.astro';
+import Shape from '../../components/Shape.astro';
+import TopicChip from '../../components/TopicChip.astro';
 import { getCollection } from 'astro:content';
+import { formatDate, getPublishedPosts, isPublished, isoDate, toSummary, transitionName, type BlogPost } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  const posts = await getCollection('blog', isPublished);
   return posts.map((post) => ({
     params: { slug: post.slug },
     props: post,
   }));
 }
 
+type Props = BlogPost;
+
 const post = Astro.props;
 const { Content } = await post.render();
-
-const formattedDate = post.data.date.toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric'
-});
-
-// Calculate reading time (rough estimate)
-const wordsPerMinute = 200;
-const text = post.body;
-const wordCount = text.split(/\s+/).length;
-const readingTime = Math.ceil(wordCount / wordsPerMinute);
+const summary = toSummary(post);
+const published = await getPublishedPosts();
+const index = published.findIndex((candidate) => candidate.post.id === post.id);
+const newer = index > 0 ? published[index - 1] : undefined;
+const older = index >= 0 ? published[index + 1] : undefined;
+const extraTags = summary.tags.filter((tag) => !summary.topics.some((topic) => topic.topicTag === tag));
+const postUrl = new URL(summary.href, Astro.site);
+const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(summary.title)}&url=${encodeURIComponent(postUrl.toString())}&via=alexivkin`;
 ---
 
-<BaseLayout title={`${post.data.title} - Alexander Ivkin`} description={post.data.description || post.data.title}>
-  <div class="flex flex-col min-h-screen">
-    <Header />
-
-    <main class="flex-1">
-      <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <header class="mb-12">
-          <a
-            href="/blog"
-            class="inline-flex items-center text-blue-600 dark:text-blue-400 hover:underline mb-8"
-          >
-            ← Back to blog
-          </a>
-
-          <h1 class="text-4xl sm:text-5xl font-bold mb-4">
-            {post.data.title}
-          </h1>
-
-          <div class="flex flex-wrap items-center gap-4 text-gray-600 dark:text-gray-400">
-            <time>{formattedDate}</time>
-            <span>•</span>
-            <span>{readingTime} min read</span>
-            {post.data.tags && post.data.tags.length > 0 && (
-              <>
-                <span>•</span>
-                <div class="flex gap-2">
-                  {post.data.tags.map(tag => (
-                    <a
-                      href={`/blog/tag/${tag}`}
-                      class="text-blue-600 dark:text-blue-400 hover:underline"
-                    >
-                      #{tag}
-                    </a>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-        </header>
-
-        <div class="prose prose-lg dark:prose-invert max-w-none">
-          <Content />
+<BaseLayout title={`${summary.title} - Alexander Ivkin`} description={summary.description}>
+  <article class={`post tone-${summary.tone}`}>
+    <header class="post-head">
+      <Shape kind="circle" color={summary.tone === 'yellow' ? 'pink' : 'yellow'} size={96} style="right: 6%; top: 18px" delay={100} />
+      <Shape kind="squiggle" color="ink" size={120} style="right: 14%; bottom: 22px" delay={250} />
+      <div class="container head-inner">
+        <a class="back-link" href="/blog"><Arrow direction="left" size={16} /> All posts</a>
+        <h1 class="display" style={`view-transition-name: ${transitionName(post.slug)}`}>{summary.title}</h1>
+        <p class="dek">{summary.description}</p>
+        <div class="meta">
+          <span class="when tabular">
+            <time datetime={isoDate(summary.date)}>{formatDate(summary.date)}</time> · {summary.minutes} min read
+          </span>
+          {summary.topics.map((topic) => <TopicChip topic={topic} linked={true} />)}
+          {extraTags.map((tag) => <a class="chip tone-plain" href={`/blog/tag/${tag}`}>#{tag}</a>)}
         </div>
+      </div>
+    </header>
 
-        <!-- Comments Section -->
-        <Comments />
+    <div class="container">
+      <div class="prose">
+        <Content />
+      </div>
 
-        <footer class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">
-          <div class="flex justify-between items-center">
-            <a
-              href="/blog"
-              class="text-blue-600 dark:text-blue-400 hover:underline"
-            >
-              ← Back to blog
-            </a>
+      <nav class="more" aria-label="More posts">
+        {older ? (
+          <a class={`more-link tone-${older.tone}`} href={older.href}>
+            <span class="more-label"><Arrow direction="left" size={16} /> Previous post</span>
+            <span class="more-title">{older.title}</span>
+          </a>
+        ) : <span></span>}
+        {newer && (
+          <a class={`more-link to-newer tone-${newer.tone}`} href={newer.href}>
+            <span class="more-label">Next post <Arrow direction="right" size={16} /></span>
+            <span class="more-title">{newer.title}</span>
+          </a>
+        )}
+      </nav>
 
-            <div class="flex gap-4">
-              <a
-                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(`https://ivkin.dev/blog/${post.slug}`)}&via=alexivkin`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
-                aria-label="Share on Twitter"
-              >
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </footer>
-      </article>
-    </main>
+      <div class="share">
+        <a href={shareUrl} target="_blank" rel="noopener noreferrer">Share on X / Twitter</a>
+        <a href="/blog">All posts</a>
+      </div>
 
-    <Footer />
-  </div>
+      <Comments />
+    </div>
+  </article>
 </BaseLayout>
 
 <style>
-  .prose {
-    @apply text-gray-700 dark:text-gray-300;
+  .post-head {
+    position: relative;
+    overflow: hidden;
+    background: var(--tone);
+    color: var(--on-tone);
+    border-block: var(--border-bold) solid var(--line);
+    padding-block: clamp(32px, 5vw, 64px) clamp(36px, 5vw, 60px);
   }
 
-  .prose :global(h1),
-  .prose :global(h2),
-  .prose :global(h3),
+  .head-inner {
+    position: relative;
+    z-index: 2;
+    max-width: calc(860px + 2 * var(--gutter));
+  }
+
+
+  h1 {
+    margin-top: 24px;
+    font-size: clamp(2rem, 4.6vw, 3.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+  }
+
+  .dek {
+    margin-top: 18px;
+    max-width: 40em;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    margin-top: 26px;
+  }
+
+  .meta :global(.chip) {
+    box-shadow: 3px 3px 0 var(--fixed-ink);
+  }
+
+  .when {
+    padding: 6px 12px;
+    background: var(--fixed-ink);
+    color: var(--fixed-cream);
+    font-weight: 800;
+    font-size: 0.875rem;
+  }
+
+  .prose {
+    max-width: var(--read);
+    margin: clamp(40px, 5vw, 64px) auto 0;
+    font-size: 1.1875rem;
+    line-height: 1.72;
+  }
+
+  .prose > :global(* + *) {
+    margin-top: 1.25em;
+  }
+
+  .prose :global(h2) {
+    margin-top: 2.1em;
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .prose :global(h2 > *),
+  .prose :global(h2) {
+    box-decoration-break: clone;
+  }
+
+  .prose :global(h2)::before {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 10px;
+    margin-bottom: 14px;
+    background: var(--tone);
+    border: 2px solid var(--line);
+  }
+
+  .prose :global(h3) {
+    margin-top: 1.8em;
+    font-size: 1.375rem;
+    font-weight: 800;
+  }
+
   .prose :global(h4) {
-    @apply text-gray-900 dark:text-gray-100;
+    margin-top: 1.6em;
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+
+  .prose :global(h2 + *),
+  .prose :global(h3 + *),
+  .prose :global(h4 + *) {
+    margin-top: 0.6em;
   }
 
   .prose :global(a) {
-    @apply text-blue-600 dark:text-blue-400 no-underline hover:underline;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--pink);
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.16em;
   }
 
-  .prose :global(code) {
-    @apply bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm;
+  .prose :global(a:hover) {
+    background: var(--yellow);
+    color: var(--fixed-ink);
+    text-decoration-style: wavy;
   }
 
-  .prose :global(pre) {
-    @apply bg-gray-900 dark:bg-gray-950 rounded-lg p-4 overflow-x-auto;
+  .prose :global(strong) {
+    font-weight: 800;
   }
 
-  .prose :global(pre code) {
-    @apply bg-transparent p-0 text-gray-100;
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.4em;
+  }
+
+  .prose :global(li + li) {
+    margin-top: 0.45em;
+  }
+
+  .prose :global(li::marker) {
+    color: var(--pink);
+    font-weight: 900;
   }
 
   .prose :global(blockquote) {
-    @apply border-l-4 border-blue-600 dark:border-blue-400 pl-4 italic;
+    padding: 18px 22px;
+    background: var(--surface);
+    border: var(--border) solid var(--line);
+    box-shadow: 6px 6px 0 var(--teal);
+    font-weight: 600;
+  }
+
+  .prose :global(img),
+  .prose :global(video) {
+    height: auto;
+    margin-inline: auto;
+    border: var(--border) solid var(--line);
+    box-shadow: 8px 8px 0 var(--hard);
+  }
+
+  .prose :global(iframe) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: var(--border) solid var(--line);
+  }
+
+  .prose :global(hr) {
+    border: 0;
+    height: 24px;
+    background: radial-gradient(circle, var(--pink) 5px, transparent 5.5px) center / 28px 24px repeat-x;
+    margin-block: 2.4em;
+  }
+
+  .prose :global(code) {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+  }
+
+  .prose :global(:not(pre) > code) {
+    background: var(--code-inline);
+    padding: 0.1em 0.35em;
+    border: 2px solid var(--line);
+  }
+
+  .prose :global(pre) {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    padding: 18px 20px;
+    border: var(--border) solid var(--line);
+    box-shadow: 6px 6px 0 var(--purple);
+    overflow-x: auto;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    display: block;
+    overflow-x: auto;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    text-align: left;
+    padding: 10px 12px;
+    border: 2px solid var(--line);
+  }
+
+  .prose :global(th) {
+    background: var(--yellow);
+    color: var(--fixed-ink);
+    font-weight: 900;
+  }
+
+  .more {
+    max-width: var(--read);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: clamp(56px, 7vw, 80px) auto 0;
+  }
+
+  .more-link {
+    display: block;
+    padding: 18px 20px;
+    background: var(--tone);
+    color: var(--on-tone);
+    border: var(--border) solid var(--fixed-ink);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    transition: transform 240ms var(--spring), box-shadow 240ms var(--spring);
+  }
+
+  .more-link:hover {
+    transform: translate(-3px, -3px) rotate(-1deg);
+    box-shadow: 9px 9px 0 var(--hard);
+  }
+
+  .to-newer {
+    text-align: right;
+  }
+
+  .to-newer .more-label {
+    justify-content: flex-end;
+  }
+
+  .more-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .more-title {
+    display: block;
+    margin-top: 6px;
+    font-weight: 800;
+    font-size: 1.1875rem;
+    line-height: 1.2;
+  }
+
+  .share {
+    max-width: var(--read);
+    display: flex;
+    gap: 24px;
+    margin: 22px auto 0;
+    font-weight: 800;
+    font-size: 0.9375rem;
+  }
+
+  .share a {
+    padding-block: 8px;
+    text-decoration-color: var(--pink);
+  }
+
+  @media (max-width: 640px) {
+    .more {
+      grid-template-columns: 1fr;
+    }
+
+    .to-newer {
+      text-align: left;
+    }
+
+    .to-newer .more-label {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .more-link {
+      transition: none;
+    }
+
+    .more-link:hover {
+      transform: none;
+    }
   }
 </style>

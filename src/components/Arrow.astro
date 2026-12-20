@@ -1,0 +1,54 @@
+---
+type ArrowDirection = 'left' | 'right';
+
+interface Props {
+  direction: ArrowDirection;
+  size: number;
+}
+
+const { direction, size } = Astro.props;
+---
+
+<svg
+  class:list={['arrow-icon', `arrow-${direction}`]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="3"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d="M4 12h15" />
+  <path d="M13 6l6 6-6 6" />
+</svg>
+
+<style>
+  .arrow-icon {
+    display: inline-block;
+    flex: none;
+    transition: transform 220ms var(--spring);
+  }
+
+  .arrow-left {
+    transform: scaleX(-1);
+  }
+
+  :global(a:hover) > .arrow-right,
+  :global(a:hover) .arrow-right {
+    transform: translateX(3px);
+  }
+
+  :global(a:hover) > .arrow-left,
+  :global(a:hover) .arrow-left {
+    transform: scaleX(-1) translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrow-icon {
+      transition: none;
+    }
+  }
+</style>

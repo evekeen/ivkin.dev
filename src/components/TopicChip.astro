@@ -1,0 +1,16 @@
+---
+import type { Topic } from '../lib/topics';
+
+interface Props {
+  topic: Topic;
+  linked: boolean;
+}
+
+const { topic, linked } = Astro.props;
+---
+
+{linked ? (
+  <a class={`chip tone-${topic.tone}`} href={`/blog/tag/${topic.topicTag}`}>{topic.name}</a>
+) : (
+  <span class={`chip tone-${topic.tone}`}>{topic.name}</span>
+)}

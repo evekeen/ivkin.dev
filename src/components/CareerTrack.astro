@@ -1,0 +1,91 @@
+---
+import { CAREER_STOPS } from '../lib/career';
+import { toneAt } from '../lib/topics';
+---
+
+<ol class="track" aria-label="Career, oldest to newest" style={`--stops: ${CAREER_STOPS.length}`}>
+  {CAREER_STOPS.map((stop, index) => (
+    <li class={`stop tone-${toneAt(index)} status-${stop.status}`}>
+      <span class="name">{stop.name}</span>
+      <span class="years tabular">{stop.years}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .track {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .stop {
+    position: relative;
+    padding: 16px 16px 18px;
+    background: var(--tone);
+    color: var(--on-tone);
+    border: var(--border) solid var(--fixed-ink);
+    box-shadow: 5px 5px 0 var(--hard);
+  }
+
+  .stop:nth-child(odd) {
+    transform: rotate(-2deg);
+  }
+
+  .stop:nth-child(even) {
+    transform: rotate(2deg) translateY(10px);
+  }
+
+  .stop:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -17px;
+    top: 50%;
+    width: 16px;
+    height: 4px;
+    background: var(--line);
+  }
+
+  .status-current {
+    outline: 3px dashed var(--line);
+    outline-offset: 6px;
+  }
+
+  .name {
+    display: block;
+    font-weight: 900;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+  }
+
+  .years {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 860px) {
+    .track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stop::after {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .track {
+      grid-template-columns: 1fr;
+    }
+
+    .stop:nth-child(even) {
+      transform: rotate(1deg);
+    }
+  }
+</style>

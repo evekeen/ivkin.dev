@@ -1,6 +1,6 @@
 # Alexander Ivkin
 
-> CTO, engineering leader, and independent consultant. 15+ years building and shipping products end to end — from JVM testing at Sun Microsystems to production AI agents today. Led engineering teams of 3–6, owned product roadmaps, hired and mentored engineers. Founded Ace Trace (6K paying subscribers, acquired 2025). Co-founded Enabled Health as CTO (raised $200K, 2 hospital pilots). Currently helping companies ship agentic AI applications.
+> Head of AI Labs at Fairmarkit. Founder of Ace Trace, acquired in 2025. Product engineer based in Barcelona. Previously co-founded Enabled Health as CTO and led AI agent development at Winrate.
 
 ## Identity
 
@@ -15,7 +15,7 @@
 
 ## What I Do Now
 
-Independent consultant helping companies ship production agentic AI applications and re-imagine their product vision. Full-stack: LLM agent architecture, evaluation systems, React frontends, cloud infrastructure — end to end. Current engagements: Fairmarkit (Bid Pulse + Fair Platform) and Zumbach Electronic (industrial UX modernization).
+I lead AI Labs and AI transformation at Fairmarkit. We build AI agents for procurement and explore how engineering teams can delegate implementation and verification to agents.
 
 ## Currently Building
 
@@ -69,7 +69,9 @@ A system for testing image stabilization algorithms: parameterized video sequenc
 
 ## Work Experience
 
-### Fairmarkit — Independent Contractor (Jan 2026 – present)
+### Fairmarkit (Jan 2026 – present)
+
+Current role: Head of AI Labs, leading AI transformation.
 
 Project: Bid Pulse — Agentic RFQ monitoring system for a procurement marketplace.
 
@@ -440,7 +442,7 @@ Alexander studied Electronics and Microelectronics at SPbGETU "LETI" (Bachelor's
 
 He joined ALM Works in April 2015 as lead software developer, building Structure for Jira through to 5,000+ customers and the Tempo acquisition in 2021. Built Structure.Gantt from scratch leading a team of 4, then moved to the Labs team (Structure Innovations) doing user research, prototyping, and shipping Cross-Team PI Planner. Left after 7 years in March 2022.
 
-Went indie in March 2022, founding Ivkin LLC. Built Ace Trace (6K+ paying subscribers, 10K monthly installs, acquired 2025), co-founded Enabled Health as CTO ($200K pre-seed, 2 hospital pilots, closed Feb 2026), built the full AI agent stack at Winrate as Head of Product Development (6 agents, transcript ingestion, evaluation framework, 96% Lambda waste reduction), and now consults independently on production AI systems (Fairmarkit/Bid Pulse, Zumbach Electronic).
+Went indie in March 2022, founding Ivkin LLC. Built Ace Trace (6K+ paying subscribers, 10K monthly installs, acquired 2025), co-founded Enabled Health as CTO ($200K pre-seed, 2 hospital pilots, closed Feb 2026), built the full AI agent stack at Winrate as Head of Product Development (6 agents, transcript ingestion, evaluation framework, 96% Lambda waste reduction), and now leads AI Labs and AI transformation at Fairmarkit.
 
 The thread connecting everything: building complete, working products end to end — and making things that last. A testing framework built in 2011 still runs in production. A neural network detects 4-pixel objects in video. A rate limiting system cut waste by 96%. Every project ships to real users.
 

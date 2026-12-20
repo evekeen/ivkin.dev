@@ -1,28 +1,71 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import Arrow from '../components/Arrow.astro';
+import Shape from '../components/Shape.astro';
 ---
 
-<BaseLayout title="404 - Page Not Found">
-  <div class="flex flex-col min-h-screen">
-    <Header />
-
-    <main class="flex-1 flex items-center justify-center">
-      <div class="text-center px-4">
-        <h1 class="text-6xl font-bold mb-4">404</h1>
-        <p class="text-xl text-gray-600 dark:text-gray-400 mb-8">
-          Page not found
-        </p>
-        <a
-          href="/"
-          class="inline-block px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-colors"
-        >
-          Go home
-        </a>
+<BaseLayout title="404 - Page Not Found" description="This page does not exist.">
+  <section class="lost dots">
+    <Shape kind="circle" color="yellow" size={130} style="left: 8%; top: 14%" delay={100} />
+    <Shape kind="triangle" color="teal" size={120} style="right: 10%; top: 18%" delay={250} />
+    <Shape kind="squiggle" color="pink" size={170} style="right: 18%; bottom: 14%" delay={400} />
+    <Shape kind="cross" color="ink" size={80} style="left: 16%; bottom: 16%" delay={550} />
+    <div class="container inner">
+      <p class="code display" aria-hidden="true">404</p>
+      <h1 class="display">This page wandered off</h1>
+      <p class="copy">The link may be old, or there's a typo in it. Try the home page or the list of posts.</p>
+      <div class="action-row">
+        <a class="button button-primary" href="/">Go home <Arrow direction="right" size={18} /></a>
+        <a class="button" href="/blog">Browse all posts</a>
       </div>
-    </main>
-
-    <Footer />
-  </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .lost {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(56px, 10vw, 140px);
+  }
+
+  .lost::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 70% at 50% 50%, var(--bg) 45%, transparent 80%);
+  }
+
+  .inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .code {
+    font-size: clamp(6rem, 22vw, 14rem);
+    line-height: 0.85;
+    color: var(--pink);
+    -webkit-text-stroke: 5px var(--line);
+    paint-order: stroke fill;
+    text-shadow: 12px 12px 0 var(--blue);
+  }
+
+  h1 {
+    margin-top: 24px;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .copy {
+    margin-top: 14px;
+    max-width: 40ch;
+    font-weight: 600;
+  }
+
+  .action-row {
+    justify-content: center;
+  }
+</style>

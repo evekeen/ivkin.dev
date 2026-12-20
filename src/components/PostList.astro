@@ -1,0 +1,230 @@
+---
+import TopicChip from './TopicChip.astro';
+import Arrow from './Arrow.astro';
+import type { PostSummary } from '../lib/posts';
+import { formatDate, isoDate, transitionName } from '../lib/posts';
+import { toneAt } from '../lib/topics';
+
+type HeadingLevel = 'h2' | 'h3';
+
+interface Props {
+  posts: PostSummary[];
+  headingLevel: HeadingLevel;
+  groupByYear: boolean;
+  label: string;
+}
+
+const { posts, headingLevel: Heading, groupByYear, label } = Astro.props;
+
+interface PostGroup {
+  heading: string | null;
+  posts: PostSummary[];
+}
+
+function groupPosts(items: PostSummary[]): PostGroup[] {
+  if (!groupByYear) {
+    return [{ heading: null, posts: items }];
+  }
+  const byYear: PostGroup[] = [];
+  for (const post of items) {
+    const heading = String(post.date.getFullYear());
+    const last = byYear[byYear.length - 1];
+    if (last && last.heading === heading) {
+      last.posts.push(post);
+    } else {
+      byYear.push({ heading, posts: [post] });
+    }
+  }
+  return byYear;
+}
+
+const groups = groupPosts(posts);
+---
+
+<div class="post-list" aria-label={label} role="region">
+  {groups.map((group, groupIndex) => (
+    <section class="group">
+      {group.heading && (
+        <h2 class={`year display tone-${toneAt(groupIndex)}`}>{group.heading}</h2>
+      )}
+      <ol class="rows">
+        {group.posts.map((post, index) => (
+          <li class={`row tone-${post.tone}`}>
+            <svg class="bullet" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+              {index % 3 === 0 && <circle cx="20" cy="20" r="17" />}
+              {index % 3 === 1 && <rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)" />}
+              {index % 3 === 2 && <path d="M20 4 L37 34 H3 Z" />}
+            </svg>
+            <div class="row-body">
+              <p class="meta tabular">
+                <time datetime={isoDate(post.date)}>{formatDate(post.date)}</time>
+                <span aria-hidden="true">·</span>
+                <span>{post.minutes} min read</span>
+              </p>
+              <Heading class="row-title" style={`view-transition-name: ${transitionName(post.slug)}`}>
+                <a href={post.href}>{post.title}</a>
+              </Heading>
+              <p class="desc">{post.description}</p>
+              {post.topics.length > 0 && (
+                <div class="chips">
+                  {post.topics.map((topic) => <TopicChip topic={topic} linked={true} />)}
+                </div>
+              )}
+            </div>
+            <span class="go" aria-hidden="true"><Arrow direction="right" size={22} /></span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>
+
+<style>
+  .group + .group {
+    margin-top: 48px;
+  }
+
+  .year {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--tone);
+    color: var(--on-tone);
+    border: var(--border) solid var(--fixed-ink);
+    font-size: 1.5rem;
+    line-height: 1;
+    transform: rotate(-3deg);
+    box-shadow: 4px 4px 0 var(--hard);
+    margin-bottom: 18px;
+  }
+
+  .rows {
+    list-style: none;
+    padding: 0;
+    border-top: var(--border) solid var(--line);
+  }
+
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 760px) auto;
+    justify-content: start;
+    column-gap: 24px;
+    align-items: start;
+    padding: 24px 16px 26px 12px;
+    border-bottom: var(--border) solid var(--line);
+    background-image: linear-gradient(var(--tone), var(--tone));
+    background-size: 0% 100%;
+    background-repeat: no-repeat;
+    transition: background-size 380ms var(--ease-out), color 200ms var(--ease-out);
+  }
+
+  .row:hover,
+  .row:focus-within {
+    background-size: 100% 100%;
+    color: var(--on-tone);
+  }
+
+  .bullet {
+    margin-top: 4px;
+    fill: var(--tone);
+    stroke: var(--line);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    transition: transform 420ms var(--spring);
+  }
+
+  .row:hover .bullet {
+    transform: rotate(90deg) scale(1.1);
+    stroke: var(--fixed-ink);
+  }
+
+  .meta {
+    display: flex;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    opacity: 0.85;
+  }
+
+  .row-title {
+    margin-top: 4px;
+    font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  .row-title a {
+    text-decoration: none;
+  }
+
+  .row-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .desc {
+    margin-top: 8px;
+    max-width: 62ch;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .chips {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .go {
+    align-self: center;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: var(--yellow);
+    color: var(--fixed-ink);
+    border: var(--border) solid var(--fixed-ink);
+    border-radius: 50%;
+    box-shadow: 4px 4px 0 var(--hard);
+    transition: transform 260ms var(--spring);
+  }
+
+  .row:hover .go {
+    transform: translateX(6px) rotate(-8deg);
+  }
+
+  @media (max-width: 640px) {
+    .row {
+      grid-template-columns: 32px minmax(0, 1fr);
+      column-gap: 14px;
+      padding-inline: 4px 8px;
+    }
+
+    .bullet {
+      width: 30px;
+      height: 30px;
+    }
+
+    .go {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row,
+    .bullet,
+    .go {
+      transition: none;
+    }
+
+    .row:hover .bullet,
+    .row:hover .go {
+      transform: none;
+    }
+  }
+</style>

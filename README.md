@@ -1,21 +1,20 @@
 # ivkin.dev
 
-Modern personal landing page and blog built with Astro and TailwindCSS.
+Personal site and blog built with Astro. Design system: see DESIGN.md.
 
 ## Tech Stack
 
 - **Astro 5.0** - Modern static site generator
-- **TailwindCSS 3** - Utility-first CSS framework
+- **Plain CSS** - Design tokens in `src/styles/global.css`
 - **TypeScript** - Type-safe development
 - **MDX** - Markdown with JSX components
 
 ## Features
 
 - ⚡ Lightning-fast performance with zero JavaScript by default
-- 🎨 Modern, minimalist design
+- 🎨 Memphis pop design: bold shapes, hard outlines, playful motion
 - 🌓 Dark mode support
 - 📱 Fully responsive
-- 📝 13 blog posts migrated from Hugo
 - 🔍 SEO optimized
 - 📡 RSS feed
 - 🗺️ Sitemap generation
