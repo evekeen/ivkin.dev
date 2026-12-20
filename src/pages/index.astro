@@ -29,15 +29,15 @@ const featuredPosts = allPosts.slice(0, 6);
             />
           </div>
 
-          <div class="flex-1 min-w-[300px]">
+          <div class="w-full sm:flex-1 sm:min-w-0">
             <div class="inline-block mb-3 text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/30 px-3 py-1.5 rounded-full border border-blue-200 dark:border-blue-900">
-              Hacking with AI
+              Head of AI Labs at Fairmarkit
             </div>
             <h1 class="text-5xl sm:text-6xl font-bold mb-6 text-gray-900 dark:text-white leading-tight">
               Alexander Ivkin
             </h1>
             <p class="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-6 max-w-2xl">
-              <span id="typing-text" data-text="Helping companies ship production agentic AI apps and re-imagine their product vision. Co-founded Enabled Health Inc. Exit: built and sold Ace Trace."></span><span id="typing-cursor" class="animate-pulse">|</span>
+              I lead AI Labs at Fairmarkit, where we build AI agents for procurement teams. I also founded Ace Trace, a golf video app I grew to 6,000 paying subscribers and sold in 2025.
             </p>
 
             <div class="flex gap-4 flex-wrap">
@@ -159,13 +159,13 @@ const featuredPosts = allPosts.slice(0, 6);
           <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">About</h2>
           <div class="prose prose-lg dark:prose-invert max-w-none">
             <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-              I've spent my career building software products and leading teams. Built Structure.Gantt from scratch and led engineering teams at ALM Works. Founded and sold Ace Trace — a mobile app with 6K paying subscribers. Led AI agent development at Winrate.com. Co-founded Enabled Health Inc.
+              One question drives my work at Fairmarkit: how far can an AI agent take a feature from a written spec to working software? I lead our AI transformation, exploring how teams plan work, delegate it to agents, and verify the result.
             </p>
             <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-              Now based in Barcelona. Building something new and open for connections.
+              I’ve spent 15+ years building products. At ALM Works, I built Structure.Gantt from scratch. At Winrate, I led development of AI agents for sales teams. As co-founder and CTO of Enabled Health, I helped bring a bedside exercise coach to two US hospitals.
             </p>
             <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
-              This is where I document the journey—the wins, the lessons, and everything in between.
+              I live in Barcelona with my wife and son. I play jazz saxophone and ultimate frisbee, ride motorcycles, and used to run a film club in Boston. If you’re working on a problem you know inside out and want to turn it into a product, <a href="/consulting" class="underline underline-offset-4">let’s talk</a>.
             </p>
           </div>
 
@@ -247,119 +247,9 @@ const featuredPosts = allPosts.slice(0, 6);
     transform: translateY(0);
   }
 
-  /* Typing cursor blink */
-  #typing-cursor {
-    display: inline-block;
-    animation: blink 1s step-end infinite;
-  }
-
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-  }
-
-  /* Glowing text animation - optimized for performance and word wrapping */
-  :global(.glow-char) {
-    /* Keep as inline to allow natural word wrapping */
-    animation: textGlow 1.5s ease-out !important;
-  }
-
-  @keyframes textGlow {
-    0%, 20% {
-      text-shadow:
-        0 0 10px rgba(59, 130, 246, 1),
-        0 0 20px rgba(59, 130, 246, 0.8),
-        0 0 40px rgba(147, 51, 234, 0.6);
-      color: #3b82f6 !important;
-    }
-    50% {
-      text-shadow:
-        0 0 15px rgba(59, 130, 246, 1),
-        0 0 30px rgba(59, 130, 246, 0.9),
-        0 0 50px rgba(147, 51, 234, 0.7);
-      color: #60a5fa !important;
-    }
-    100% {
-      text-shadow: none !important;
-      color: inherit !important;
-    }
-  }
-
-  /* Dark mode adjustments for glow */
-  :global(.dark) :global(.glow-char) {
-    animation: textGlowDark 1.5s ease-out !important;
-  }
-
-  @keyframes textGlowDark {
-    0%, 20% {
-      text-shadow:
-        0 0 10px rgba(96, 165, 250, 1),
-        0 0 20px rgba(96, 165, 250, 0.9),
-        0 0 40px rgba(168, 85, 247, 0.7);
-      color: #93c5fd !important;
-    }
-    50% {
-      text-shadow:
-        0 0 15px rgba(96, 165, 250, 1),
-        0 0 30px rgba(96, 165, 250, 1),
-        0 0 50px rgba(168, 85, 247, 0.8);
-      color: #60a5fa !important;
-    }
-    100% {
-      text-shadow: none !important;
-      color: inherit !important;
-    }
-  }
 </style>
 
 <script>
-  // Typing animation with glow effect
-  const typingText = document.getElementById('typing-text');
-  const cursor = document.getElementById('typing-cursor');
-
-  console.log('Typing animation initialized:', { typingText, cursor });
-
-  if (typingText && cursor) {
-    const fullText = typingText.getAttribute('data-text') || '';
-    let currentIndex = 0;
-    let typedText = '';
-
-    console.log('Starting typing animation for:', fullText);
-
-    function typeCharacter() {
-      if (!typingText) return;
-
-      if (currentIndex < fullText.length) {
-        const char = fullText[currentIndex];
-        typedText += char;
-
-        // Build content: typed text + glowing current char
-        typingText.innerHTML = typedText.slice(0, -1) +
-          '<span class="glow-char">' + (char === ' ' ? '&nbsp;' : char) + '</span>';
-
-        console.log('Typed character:', char, 'at index:', currentIndex);
-
-        currentIndex++;
-        setTimeout(typeCharacter, 30);
-      } else {
-        // Typing complete - show final text without glow
-        typingText.textContent = fullText;
-        console.log('Typing complete');
-        if (cursor) {
-          setTimeout(() => {
-            cursor.style.display = 'none';
-          }, 500);
-        }
-      }
-    }
-
-    // Start typing after a brief delay
-    setTimeout(typeCharacter, 500);
-  } else {
-    console.error('Could not find typing elements');
-  }
-
-  // Scroll-triggered animations using Intersection Observer
   const observerOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -50px 0px'
