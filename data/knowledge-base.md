@@ -486,6 +486,5 @@ Deeply engaged with the AI builder community through Sundai Club hackathons in B
 | [Ace Trace Update](https://ivkin.dev/blog/ace-trace-update) | Jul 24, 2022 | Automatic tracking, pricing |
 | [SF Startup Conference](https://ivkin.dev/blog/sf-startup-conference) | Apr 28, 2022 | Startup Grind Global |
 | [Matrix Transformations](https://ivkin.dev/blog/matrix-transformations) | Apr 7, 2022 | Camera pose estimation / SLAM |
-| [Speedgun](https://ivkin.dev/blog/speedgun) | Mar 20, 2022 | Tennis speed tracking tool |
 | [MIT Reality Hack: Getting Ready](https://ivkin.dev/blog/mit-reality-hack-getting-ready) | Mar 20, 2022 | VR game prep |
 | [I quit my job](https://ivkin.dev/blog/first-post) | Mar 15, 2022 | Going indie |

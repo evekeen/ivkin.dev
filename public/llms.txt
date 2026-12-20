@@ -463,7 +463,6 @@ Deeply engaged with the AI builder community through Sundai Club hackathons in B
 - Ace Trace Update (Jul 24, 2022): https://ivkin.dev/blog/ace-trace-update
 - SF Startup Conference (Apr 28, 2022): https://ivkin.dev/blog/sf-startup-conference
 - Matrix Transformations (Apr 7, 2022): https://ivkin.dev/blog/matrix-transformations
-- Speedgun (Mar 20, 2022): https://ivkin.dev/blog/speedgun
 - MIT Reality Hack: Getting Ready (Mar 20, 2022): https://ivkin.dev/blog/mit-reality-hack-getting-ready
 - I quit my job (Mar 15, 2022): https://ivkin.dev/blog/first-post
 
