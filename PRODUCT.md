@@ -42,7 +42,7 @@ A builder who ships end to end and writes about it from the inside: built and so
 ## Evidence on Hand
 
 - Career facts and numbers: `public/llms.txt`, `src/pages/consulting.astro`, `cv/`.
-- Portraits: `public/images/ava-pro-300.jpg`, `public/images/avatars/` (professional shoot and casual photos).
+- Portraits: `public/images/alex-portrait.jpg` (home hero), `public/images/alex-about.jpg` (home About, owner-picked), `public/images/ava-pro-300.jpg`, `public/images/avatars/` (professional shoot and casual photos).
 - Post imagery: `public/images/` (acquisition illustrations, hackathon photos, Ace Trace GIFs and videos).
 - No testimonials, client logos, or press quotes on hand; do not invent them.
 - Personal facts (owner-written, origin/master 3f81cbb): lives in Barcelona with wife and son, plays jazz saxophone and ultimate frisbee, rides motorcycles, used to run a film club in Boston.
