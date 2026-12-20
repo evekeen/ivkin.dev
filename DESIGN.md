@@ -174,7 +174,7 @@ Flat Memphis primaries on a pink-cream ground, held together by one ink.
 
 ### Primary
 - **Memphis Blue** (#2d5bff, `--blue`): the primary action (`.button-primary`), the AI topic, the focus ring in light mode. The only tone that takes white text.
-- **Memphis Pink** (#ff5c8a, `--pink`): the Startups topic, the logo mark, outlined display words (`.pop`), link underlines and list markers in prose, the portrait frame shadow, and every hard shadow in the night club.
+- **Memphis Pink** (#ff5c8a, `--pink`): the Startups topic, the logo mark, link underlines and list markers in prose, the portrait frame shadow, and every hard shadow in the night club.
 
 ### Secondary
 - **Memphis Teal** (#00a396, `--teal`): the Hackathons topic, the hero highlight box (`.hl`), blockquote shadows.

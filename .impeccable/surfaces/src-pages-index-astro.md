@@ -21,7 +21,7 @@ OWN-WORLD: Pink-cream ground (#fff1f6) with an ink dot grid, ink #141414 outline
 
 STORY: Visitors meet Alex in one headline and a photo, read the latest post, browse New drops and the archive, see the road so far, and book a call or email from Work with me.
 
-FIRST VIEWPORT: Header with tilted pink "AI" mark, "ALEX IVKIN", Writing / Work with me pills and a theme toggle. Left: h1 "I ship [AI products] end to end, then write down [what happened.]" with a teal boxed highlight and pink outlined words, a lede card with a purple hard shadow, then a blue "Read the latest post" button and "Work with me". Right: portrait in a pink offset frame with "15+ yrs" and "Est. BCN" badges, with shapes around it.
+FIRST VIEWPORT: Header with tilted pink "AI" mark, "ALEX IVKIN", Writing / Work with me pills and a theme toggle. Left: h1 "I ship [AI products] end to end." with a teal boxed highlight, a lede card with a purple hard shadow, then a blue "Read the latest post" button and "Work with me". Right: portrait in a pink offset frame with "15+ yrs" and "Est. BCN" badges, with shapes around it.
 
 FORM: seed: none (pinned) "2 memphis pop" — owner picked Memphis pop from five full-fidelity playful previews after asking for "playful" with "5 different ideas around it".
 
