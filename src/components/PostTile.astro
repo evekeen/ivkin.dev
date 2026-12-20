@@ -1,0 +1,98 @@
+---
+import type { PostSummary } from '../lib/posts';
+import { formatMonth, transitionName } from '../lib/posts';
+
+interface Props {
+  post: PostSummary;
+  featured: boolean;
+}
+
+const { post, featured } = Astro.props;
+const topicLabel = post.topics.map((topic) => topic.name).join(' · ');
+---
+
+<article class:list={['tile', `tone-${post.tone}`, { featured }]}>
+  <a href={post.href} class="tile-link">
+    {featured && <span class="badge display" aria-hidden="true">New!</span>}
+    <h3 class="tile-title display" style={`view-transition-name: ${transitionName(post.slug)}`}>{post.title}</h3>
+    <p class="tile-desc">{post.description}</p>
+    <p class="tile-meta tabular">
+      {formatMonth(post.date)}{topicLabel ? ` · ${topicLabel}` : ''} · {post.minutes} min
+    </p>
+  </a>
+</article>
+
+<style>
+  .tile {
+    position: relative;
+    background: var(--tone);
+    color: var(--on-tone);
+    border: var(--border-bold) solid var(--line);
+    transition: transform 260ms var(--spring), box-shadow 260ms var(--spring);
+  }
+
+  .tile:hover {
+    transform: translate(-4px, -4px) rotate(-1deg);
+    box-shadow: 10px 10px 0 var(--band-ink);
+  }
+
+  .tile-link {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    min-height: 290px;
+    padding: 26px 24px 22px;
+    text-decoration: none;
+  }
+
+  .badge {
+    position: absolute;
+    right: -14px;
+    top: -18px;
+    padding: 8px 14px;
+    background: var(--yellow);
+    color: var(--fixed-ink);
+    border: var(--border) solid var(--fixed-ink);
+    font-size: 0.875rem;
+    transform: rotate(8deg);
+  }
+
+  .tone-yellow .badge {
+    background: var(--pink);
+  }
+
+  .tile-title {
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    line-height: 1.12;
+  }
+
+  .tile-desc {
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    font-weight: 600;
+  }
+
+  .tile-meta {
+    margin-top: auto;
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tile :focus-visible {
+    outline-color: var(--band-ink);
+    outline-offset: -8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile {
+      transition: none;
+    }
+
+    .tile:hover {
+      transform: none;
+    }
+  }
+</style>

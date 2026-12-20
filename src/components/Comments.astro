@@ -3,38 +3,62 @@
 // https://giscus.app/
 ---
 
-<div class="giscus-wrapper mt-24 pt-16 border-t border-gray-200 dark:border-gray-800">
-  <h3 class="text-2xl font-bold mb-8 text-gray-900 dark:text-white">Comments</h3>
+<section class="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title" class="display">Comments</h2>
 
-  <div id="giscus-container">
-    <script
-      src="https://giscus.app/client.js"
-      data-repo="evekeen/ivkin.dev"
-      data-repo-id="R_kgDOMwdTVw"
-      data-category="General"
-      data-category-id="DIC_kwDOMwdTVw"
-      data-mapping="pathname"
-      data-strict="0"
-      data-reactions-enabled="1"
-      data-emit-metadata="0"
-      data-input-position="top"
-      data-theme="preferred_color_scheme"
-      data-lang="en"
-      data-loading="lazy"
-      crossorigin="anonymous"
-      async
-      is:inline>
-    </script>
-  </div>
+  <div id="giscus-container"></div>
+  <script is:inline>
+    (() => {
+      const themeFor = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      const script = document.createElement('script');
+      const config = {
+        src: 'https://giscus.app/client.js',
+        'data-repo': 'evekeen/ivkin.dev',
+        'data-repo-id': 'R_kgDOMwdTVw',
+        'data-category': 'General',
+        'data-category-id': 'DIC_kwDOMwdTVw',
+        'data-mapping': 'pathname',
+        'data-strict': '0',
+        'data-reactions-enabled': '1',
+        'data-emit-metadata': '0',
+        'data-input-position': 'top',
+        'data-theme': themeFor(),
+        'data-lang': 'en',
+        'data-loading': 'lazy',
+        crossorigin: 'anonymous',
+      };
+      Object.entries(config).forEach(([key, value]) => script.setAttribute(key, value));
+      script.async = true;
+      document.getElementById('giscus-container')?.appendChild(script);
+      document.addEventListener('themechange', () => {
+        const frame = document.querySelector('iframe.giscus-frame');
+        frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme: themeFor() } } }, 'https://giscus.app');
+      });
+    })();
+  </script>
 
   <noscript>
-    <p class="text-gray-600 dark:text-gray-400">
-      Please enable JavaScript to view comments.
-    </p>
+    <p class="noscript">Comments use GitHub Discussions and need JavaScript.</p>
   </noscript>
-</div>
+</section>
 
 <style>
+  .comments {
+    max-width: var(--read);
+    margin: clamp(56px, 7vw, 88px) auto 0;
+    padding-top: 28px;
+    border-top: var(--border) solid var(--line);
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+  }
+
+  .noscript {
+    color: var(--muted);
+  }
+
   :global(.giscus, .giscus-frame) {
     width: 100%;
   }

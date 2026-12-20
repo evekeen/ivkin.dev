@@ -1,55 +1,194 @@
 ---
+interface NavItem {
+  href: string;
+  label: string;
+  matches: (path: string) => boolean;
+}
+
 const currentPath = Astro.url.pathname;
+
+const navItems: NavItem[] = [
+  { href: '/blog', label: 'Writing', matches: (path) => path.startsWith('/blog') },
+  { href: '/consulting', label: 'Work with me', matches: (path) => path.startsWith('/consulting') },
+];
 ---
 
-<header class="sticky top-0 z-50 backdrop-blur-sm bg-white/80 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-800">
-  <nav class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-16">
-      <a href="/" class="font-bold text-xl hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-        Alexander Ivkin
-      </a>
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="logo" aria-label="Alexander Ivkin, home">
+      <span class="logo-mark" aria-hidden="true">AI</span>
+      <span class="logo-name">Alex Ivkin</span>
+    </a>
 
-      <div class="flex items-center gap-6">
+    <nav class="nav" aria-label="Main">
+      {navItems.map((item) => (
         <a
-          href="/"
-          class={`hover:text-blue-600 dark:hover:text-blue-400 transition-colors ${currentPath === '/' ? 'text-blue-600 dark:text-blue-400 font-semibold' : ''}`}
+          href={item.href}
+          class:list={['pill', { active: item.matches(currentPath) }]}
+          aria-current={item.matches(currentPath) ? 'page' : undefined}
         >
-          Home
+          {item.label}
         </a>
-        <a
-          href="/blog"
-          class={`hover:text-blue-600 dark:hover:text-blue-400 transition-colors ${currentPath.startsWith('/blog') ? 'text-blue-600 dark:text-blue-400 font-semibold' : ''}`}
-        >
-          Blog
-        </a>
-        <a
-          href="/consulting"
-          class={`hover:text-blue-600 dark:hover:text-blue-400 transition-colors ${currentPath.startsWith('/consulting') ? 'text-blue-600 dark:text-blue-400 font-semibold' : ''}`}
-        >
-          Connect
-        </a>
-        <button
-          id="theme-toggle"
-          class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-          aria-label="Toggle theme"
-        >
-          <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
-          </svg>
-          <svg class="w-5 h-5 dark:hidden" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </nav>
+      ))}
+      <button id="theme-toggle" class="pill toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon-moon" width="20" height="20" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+        </svg>
+        <svg class="icon-sun" width="20" height="20" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
 </header>
 
 <script>
-  const themeToggle = document.getElementById('theme-toggle');
+  const toggle = document.getElementById('theme-toggle');
 
-  themeToggle?.addEventListener('click', () => {
+  function syncPressed(): void {
+    const isDark = document.documentElement.classList.contains('dark');
+    toggle?.setAttribute('aria-pressed', String(isDark));
+    document.getElementById('theme-color')?.setAttribute('content', isDark ? '#141414' : '#fff1f6');
+  }
+
+  syncPressed();
+
+  toggle?.addEventListener('click', () => {
     const isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    } catch (error) {
+      console.warn('Theme preference not saved', error);
+    }
+    syncPressed();
+    document.dispatchEvent(new CustomEvent('themechange'));
   });
 </script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 10;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-block: 22px;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: var(--pink);
+    color: var(--fixed-ink);
+    border: var(--border) solid var(--fixed-ink);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    transform: rotate(-6deg);
+    box-shadow: 3px 3px 0 var(--fixed-ink);
+    transition: transform 300ms var(--spring);
+  }
+
+  .logo:hover .logo-mark {
+    transform: rotate(8deg) scale(1.08);
+  }
+
+  .logo-name {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: var(--border) solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font);
+    font-weight: 800;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 220ms var(--spring), background-color 160ms var(--ease-out);
+  }
+
+  .pill:hover {
+    transform: rotate(-3deg);
+  }
+
+  .pill.active {
+    background: var(--yellow);
+    color: var(--fixed-ink);
+    border-color: var(--fixed-ink);
+  }
+
+  .toggle {
+    width: 44px;
+    padding: 0;
+  }
+
+  .icon-sun {
+    display: none;
+  }
+
+  :global(.dark) .icon-sun {
+    display: block;
+  }
+
+  :global(.dark) .icon-moon {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .logo-name {
+      font-size: 1rem;
+    }
+
+    .nav {
+      width: 100%;
+    }
+
+    .nav .pill:not(.toggle) {
+      flex: 1;
+      padding-inline: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill,
+    .logo-mark {
+      transition: none;
+    }
+
+    .pill:hover,
+    .logo:hover .logo-mark {
+      transform: none;
+    }
+  }
+</style>

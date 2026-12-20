@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import tailwind from '@astrojs/tailwind';
 import mermaid from 'astro-mermaid';
+import { remarkDemoteHeadings } from './src/plugins/remark-demote-headings';
 
 export default defineConfig({
   site: 'https://ivkin.dev',
@@ -10,10 +10,10 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap(),
-    tailwind(),
     mermaid(),
   ],
   markdown: {
+    remarkPlugins: [remarkDemoteHeadings],
     shikiConfig: {
       theme: 'github-dark',
       wrap: true

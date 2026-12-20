@@ -1,276 +1,495 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import Arrow from '../components/Arrow.astro';
+import Shape from '../components/Shape.astro';
+import CareerTrack from '../components/CareerTrack.astro';
+import { ROLES, SKILLS } from '../lib/career';
+import { toneAt, type Tone } from '../lib/topics';
 
-const experiences = [
+interface Service {
+  title: string;
+  body: string;
+  tone: Tone;
+}
+
+const services: Service[] = [
   {
-    period: "January 2026 – Present",
-    company: "Fairmarkit",
-    role: "Head of AI Labs",
-    description: "I lead AI Labs and AI transformation at Fairmarkit. We build agents for procurement teams and help engineers use AI throughout product development.",
-    achievements: [
-      "Bid Pulse: built end-to-end agentic system that discovers RFQs, matches them against 2.5M+ supplier products via three-tier engine (MPN exact match → keyword scoring → pgvector semantic search) with dual-evaluator LLM verification",
-      "Fair Platform: AI-assisted IDE with live preview, git-based template scaffolding, one-click publishing, and per-app Kubernetes isolation — so PMs and sales can ship to clients without engineering capacity",
-      "Security hardening for Fair Platform: Squid egress proxy with FQDN allow-list, Falco runtime threat detection with tiered alerts, NetworkPolicy blocking metadata access, Okta OIDC with JIT provisioning",
-      "Stack: FastAPI, Next.js, React 19, PostgreSQL/pgvector, Kubernetes (DOKS), Terraform/OpenTofu, ArgoCD, OpenAI, Anthropic Claude Opus, Langfuse"
-    ]
+    title: 'Agentic AI Apps',
+    body: 'Production-ready AI agents — orchestration, evals, observability, and computer vision. From rapid prototype to scalable system. LangGraph, LLMs, RAG.',
+    tone: 'blue',
   },
   {
-    period: "September 2025 – Present",
-    company: "Zumbach Electronic",
-    role: "Independent Consultant",
-    description: "Modernizing the UX of a Swiss industrial measurement system whose interfaces had been frozen in the 90s. Conducted user research with factory floor operators, then designed and built a new web-based monitoring product from scratch — replacing legacy USYS hardware displays.",
-    achievements: [
-      "Real-time live dashboard with 4-channel measurement grid and dual view modes; ZeroMQ pub/sub streaming from device → FastAPI → WebSocket to React",
-      "Visual centering guidance for 1/2/3-axis laser configurations with adaptive geometry and interactive flip view",
-      "Touch-screen-optimized tolerance configuration and product-recipe editing for factory operators",
-      "Multi-arch Docker builds (amd64, arm64, arm/v7 for Raspberry Pi) and a custom monorepo UI component library shipped via tsup + Storybook"
-    ]
+    title: 'Full-Stack Development',
+    body: 'Native iOS/Android, React, TypeScript, real-time streaming. Modernize interfaces across mobile and web. Built apps with 6K+ paying subscribers.',
+    tone: 'yellow',
   },
   {
-    period: "August 2025 – January 2026",
-    company: "Winrate.com",
-    role: "Head of Product Development",
-    description: "Built the entire AI agent stack, call transcript ingestion, evaluation framework, and distributed infrastructure for a B2B sales platform from scratch. Managed a team of four engineers with full ownership of product management, roadmap, and delivery.",
-    achievements: [
-      "Built ICP creation, ICP scoring, account research, research-document, meeting-prep, and general-chat agents on LangGraph with PostgreSQL checkpointing and human-in-the-loop interrupts",
-      "Call transcript ingestion across Gong and Fireflies — three-stage pipeline (poller → SQS → processor) with chunking, embedding (OpenAI text-embedding-3-small), and pgvector storage",
-      "Evaluation framework with multi-model comparison (Claude-3.5 vs GPT-4) and dataset-driven repetitions, integrated with LangSmith",
-      "Reduced wasted Lambda invocations by 96% — from ~30x to 1.1x per job at 15K jobs/day — via Redis Lua token-bucket rate limiting and a backpressure-aware singleton dispatcher"
-    ]
+    title: 'Product & Technical Leadership',
+    body: 'End-to-end product development, team building, and engineering process. Founded startups, led cross-functional teams, shipped products from zero to thousands of users. Fundraising and go-to-market strategy.',
+    tone: 'pink',
   },
-  {
-    period: "January 2024 – February 2026",
-    company: "Enabled Health Inc",
-    role: "Co-founder, CTO",
-    description: "AI physical therapy for hospitals. Raised $200K pre-seed, won MA Digital Health Sandbox grant, launched two hospital pilots. Closed in February 2026 after concluding the team could not establish sustainable revenue against long hospital sales cycles; returned remaining capital to investors.",
-    achievements: [
-      "iOS bedside trainer integrating computer vision–based engagement tracking and exercise guidance for hospitalized patients",
-      "Voice AI agent in production to communicate with patients, deliver exercise prompts, and collect feedback",
-      "Led R&D of computer vision algorithms for body-pose estimation and motion tracking",
-      "Managed a mixed remote and on-site team of engineers, UX and motion designers, and data analysts",
-      "Conducted hospital staff and patient interviews to validate features"
-    ]
-  },
-  {
-    period: "2021 – August 2025 (Acquired)",
-    company: "Ace Trace",
-    role: "Founder & CEO",
-    description: "Mobile sports video editor and shot-tracer app for golf, disc golf, and baseball. Built solo and sold in 2025 to an Italian app portfolio company through Flippa, with full upfront payment via escrow.com.",
-    achievements: [
-      "Grew to 6,000 paying subscribers, $15K MRR, ~10,000 monthly installs, 4.4-star App Store rating, #2 on App Store for \"golf tracer\"",
-      "Custom UNet-RCNN neural network detecting 4-pixel objects in video, deployed on-device via iOS On-Demand Resources",
-      "Physics-based trajectory fitting with NLopt + Boost/odeint compiled as iOS DyLib; OpenCV video stabilization; visual SLAM camera pose estimation",
-      "Hired and managed contractors for UX, ML research, and QA; ran weekly QA testing meetings and extensive A/B tests on retention, pricing, and onboarding"
-    ]
-  },
-  {
-    period: "April 2015 – March 2022",
-    company: "ALM Works",
-    role: "Lead Software Developer",
-    description: "One of the early engineers building Structure for Jira — the flagship enterprise project portfolio plugin. ALM Works grew to 5,000+ customers and was acquired by Tempo Software in 2021. Led a team of four building Structure.Gantt from scratch.",
-    achievements: [
-      "Built Structure.Gantt from initial concept to 5,000+ installations with full architectural ownership; led a team of four engineers",
-      "Joined the Labs team (Structure Innovations) — researched new product ideas, ran customer interviews, prototyped MVPs, and shipped Cross-Team PI Planner",
-      "Established new development processes, interviewed engineering candidates, and mentored junior developers across seven years",
-      "Served as technical escalation point for complex support issues; presented company products at international conferences"
-    ]
-  }
 ];
 
-const skills = {
-  "AI & Machine Learning": [
-    "Agentic AI systems and multi-agent workflows",
-    "LangGraph/LangChain for AI workflows",
-    "Computer vision (pose estimation, object tracking)",
-    "Voice agents and chatbots using LLMs",
-    "PyTorch"
-  ],
-  "Mobile Development": [
-    "Swift, SwiftUI",
-    "Kotlin, Jetpack Compose",
-    "React Native, Flutter",
-    "iOS and Android native development"
-  ],
-  "Backend & Cloud": [
-    "Python, Java, Kotlin",
-    "Node.js, TypeScript",
-    "AWS (Lambda, CDK, API Gateway)",
-    "Google Cloud, Firebase",
-    "PostgreSQL, MongoDB",
-    "Docker, REST APIs",
-    "Scalable serverless architecture"
-  ],
-  "Frontend": [
-    "React, Redux",
-    "TypeScript",
-    "Real-time streaming interfaces",
-    "Modern responsive design",
-    "UX design"
-  ]
-};
+const CALENDLY_URL = 'https://calendly.com/ivkindev/1-hour';
 ---
 
 <BaseLayout
-  title="Book Consulting - Alexander Ivkin"
+  title="Work with me - Alexander Ivkin"
   description="Consulting with Alexander Ivkin on AI agents, engineering teams, and launching software products."
 >
-  <div class="flex flex-col min-h-screen bg-gray-50 dark:bg-[#0a0a0a]">
-    <Header />
+  <section class="hero dots" aria-labelledby="work-title">
+    <Shape kind="circle" color="teal" size={120} style="right: 8%; top: 10%" delay={100} />
+    <Shape kind="squiggle" color="pink" size={160} style="right: 24%; top: 54%" delay={250} />
+    <Shape kind="stripes" color="yellow" size={180} style="right: 5%; bottom: 10%" delay={400} />
+    <div class="container inner">
+      <h1 class="display">Work <span>with me</span></h1>
+      <p class="lede-card shadow-teal">
+        I lead AI Labs at Fairmarkit and built and sold Ace Trace. I can help you decide what to automate, evaluate an AI prototype, or take a product from its first users to paying customers.
+      </p>
+      <div class="action-row">
+        <a class="button button-primary" href="#book">Book a 1-hour call <Arrow direction="right" size={18} /></a>
+      </div>
+    </div>
+  </section>
 
-    <main class="flex-1">
-      <!-- Hero Section -->
-      <section class="max-w-6xl mx-auto px-6 py-20">
-        <div class="max-w-4xl">
-          <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 text-gray-900 dark:text-white leading-tight">
-            Let's Build Something<br/>Amazing Together
-          </h1>
-          <p class="text-xl sm:text-2xl text-gray-700 dark:text-gray-300 leading-relaxed mb-8 max-w-3xl">
-            I lead AI Labs at Fairmarkit and built and sold Ace Trace. I can help you decide what to automate, evaluate an AI prototype, or take a product from its first users to paying customers.
-          </p>
-          <div class="flex gap-4 flex-wrap">
-            <a
-              href="https://calendly.com/ivkindev/1-hour"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group inline-flex items-center gap-2 px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-semibold rounded-xl hover:scale-105 transition-transform shadow-lg text-lg"
-            >
-              Get in Touch
-              <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-              </svg>
-            </a>
-            <a
-              href="/"
-              class="inline-flex items-center gap-2 px-8 py-4 border-2 border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:border-gray-900 dark:hover:border-white hover:text-gray-900 dark:hover:text-white transition-colors text-lg"
-            >
-              ← Back Home
-            </a>
+  <section class="container block" aria-labelledby="bring-title">
+    <h2 id="bring-title" class="section-title">What I bring</h2>
+    <ul class="services">
+      {services.map((service) => (
+        <li class={`service tone-${service.tone}`}>
+          <h3 class="display">{service.title}</h3>
+          <p>{service.body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container block" aria-labelledby="road-title">
+    <h2 id="road-title" class="section-title">The road so far</h2>
+    <div class="road">
+      <CareerTrack />
+    </div>
+  </section>
+
+  <section class="container block" aria-labelledby="experience-title">
+    <h2 id="experience-title" class="section-title">Experience</h2>
+    <ol class="roles">
+      {ROLES.map((role, index) => (
+        <li class={`role tone-${toneAt(index)}`}>
+          <div class="role-rail">
+            <p class:list={['period', 'tabular', { now: role.current }]}>{role.period}</p>
+            <h3>{role.role}</h3>
+            <p class="company">{role.company}</p>
           </div>
-        </div>
-      </section>
-
-      <!-- Expertise Section -->
-      <section class="max-w-6xl mx-auto px-6 py-16">
-        <div class="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950/20 dark:to-purple-950/20 rounded-3xl p-8 sm:p-12 border-2 border-gray-200 dark:border-gray-800 shadow-xl">
-          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-8">What I Bring to the Table</h2>
-          <div class="grid md:grid-cols-3 gap-8">
-            <div>
-              <svg class="w-10 h-10 mb-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
-              </svg>
-              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Agentic AI Apps</h3>
-              <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
-                Production-ready AI agents — orchestration, evals, observability, and computer vision. From rapid prototype to scalable system. LangGraph, LLMs, RAG.
-              </p>
-            </div>
-            <div>
-              <svg class="w-10 h-10 mb-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
-              </svg>
-              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Full-Stack Development</h3>
-              <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
-                Native iOS/Android, React, TypeScript, real-time streaming. Modernize interfaces across mobile and web. Built apps with 6K+ paying subscribers.
-              </p>
-            </div>
-            <div>
-              <svg class="w-10 h-10 mb-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
-              </svg>
-              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Product & Technical Leadership</h3>
-              <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
-                End-to-end product development, team building, and engineering process. Founded startups, led cross-functional teams, shipped products from zero to thousands of users. Fundraising and go-to-market strategy.
-              </p>
-            </div>
+          <div class="role-body">
+            <p class="role-desc">{role.description}</p>
+            <ul class="achievements">
+              {role.achievements.map((achievement) => <li>{achievement}</li>)}
+            </ul>
           </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container block" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="section-title">Technical skills</h2>
+    <div class="skills">
+      {Object.entries(SKILLS).map(([category, items], index) => (
+        <div class={`skill-group tone-${toneAt(index)}`}>
+          <h3>{category}</h3>
+          <ul>
+            {items.map((skill) => <li>{skill}</li>)}
+          </ul>
         </div>
-      </section>
+      ))}
+    </div>
+  </section>
 
-      <!-- Experience Timeline -->
-      <section class="max-w-6xl mx-auto px-6 py-16">
-        <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-12">Experience</h2>
-        <div class="space-y-8">
-          {experiences.map((exp) => (
-            <div class="bg-white dark:bg-gray-900 rounded-2xl p-8 border-2 border-gray-200 dark:border-gray-800 shadow-lg hover:shadow-xl transition-shadow">
-              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4 gap-2">
-                <div>
-                  <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">{exp.role}</h3>
-                  <p class="text-lg text-blue-600 dark:text-blue-400 font-semibold">{exp.company}</p>
-                </div>
-                <span class="text-sm font-mono text-gray-600 dark:text-gray-400 whitespace-nowrap">{exp.period}</span>
-              </div>
-              <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                {exp.description}
-              </p>
-              <div class="space-y-2">
-                {exp.achievements.map((achievement) => (
-                  <div class="flex items-start gap-3">
-                    <svg class="w-5 h-5 text-green-500 dark:text-green-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                    </svg>
-                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">{achievement}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+  <section id="book" class="container block" aria-labelledby="book-title">
+    <div class="book">
+      <Shape kind="triangle" color="pink" size={90} style="right: 12px; top: -46px" delay={0} />
+      <div class="book-copy">
+        <h2 id="book-title" class="section-title">Book a consultation</h2>
+        <p>
+          Schedule a 1-hour consultation to discuss your project. Whether you need help with AI integration, mobile app development, or product strategy, I'm here to help.
+        </p>
+      </div>
+      <div class="calendly-slot">
+        <div class="calendly-fallback">
+          <p class="fallback-copy">Pick a time that works for you. The scheduler loads here, or open it in a new tab.</p>
+          <p class="fallback-meta">1-hour call · booked through Calendly</p>
+          <a class="button button-primary" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
+            Open the booking page <Arrow direction="right" size={18} />
+          </a>
         </div>
-      </section>
-
-      <!-- Technical Skills -->
-      <section class="max-w-6xl mx-auto px-6 py-16">
-        <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-12">Technical Skills</h2>
-        <div class="grid md:grid-cols-2 gap-8">
-          {Object.entries(skills).map(([category, items]) => (
-            <div class="bg-white dark:bg-gray-900 rounded-2xl p-8 border-2 border-gray-200 dark:border-gray-800 shadow-lg">
-              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6">{category}</h3>
-              <ul class="space-y-3">
-                {items.map((skill) => (
-                  <li class="flex items-start gap-3">
-                    <svg class="w-5 h-5 text-blue-500 dark:text-blue-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
-                    </svg>
-                    <span class="text-gray-700 dark:text-gray-300">{skill}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <!-- Booking Section -->
-      <section class="max-w-6xl mx-auto px-6 py-16 mb-16">
-        <div class="bg-white dark:bg-gray-900 rounded-3xl p-8 sm:p-12 shadow-2xl border-2 border-gray-200 dark:border-gray-800">
-          <div class="text-center mb-12">
-            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-6">Book a Consultation</h2>
-            <p class="text-xl text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
-              Schedule a 1-hour consultation to discuss your project. Whether you need help with AI integration, mobile app development, or product strategy, I'm here to help.
-            </p>
-          </div>
-
-          <!-- Calendly inline widget begin -->
-          <div class="calendly-inline-widget" data-url="https://calendly.com/ivkindev/1-hour" style="min-width:320px;height:700px;"></div>
-          <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-          <!-- Calendly inline widget end -->
-
-          <div class="text-center mt-8 pt-8 border-t border-gray-200 dark:border-gray-800">
-            <p class="text-gray-600 dark:text-gray-400 mb-4">Or reach out directly:</p>
-            <a
-              href="mailto:alex@ivkin.dev"
-              class="group inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline text-lg font-semibold"
-            >
-              alex@ivkin.dev
-              <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <Footer />
-  </div>
+        <div class="calendly-inline-widget" data-url={CALENDLY_URL}></div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  const slot = document.querySelector('.calendly-slot');
+
+  function loadCalendly(): void {
+    if (document.querySelector('script[data-calendly]')) {
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://assets.calendly.com/assets/external/widget.js';
+    script.async = true;
+    script.dataset.calendly = 'true';
+    script.addEventListener('load', () => slot?.classList.add('loaded'));
+    document.body.appendChild(script);
+  }
+
+  if (slot) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          loadCalendly();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    observer.observe(slot);
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(36px, 6vw, 80px) clamp(44px, 6vw, 80px);
+    border-bottom: var(--border-bold) solid var(--line);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 55% 80% at 25% 50%, var(--bg) 45%, transparent 80%);
+  }
+
+  .inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 9vw, 6.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+
+  h1 span {
+    display: inline-block;
+    padding: 0 0.14em;
+    background: var(--yellow);
+    color: var(--fixed-ink);
+    border: var(--border-bold) solid var(--fixed-ink);
+    transform: rotate(-2deg);
+  }
+
+
+
+  .block {
+    padding-top: clamp(64px, 8vw, 104px);
+  }
+
+  .services {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1.15fr;
+    gap: 26px;
+    margin-top: 32px;
+    align-items: start;
+  }
+
+  .service {
+    padding: 26px 24px 28px;
+    background: var(--tone);
+    color: var(--on-tone);
+    border: var(--border-bold) solid var(--fixed-ink);
+    box-shadow: var(--shadow);
+  }
+
+  .service:nth-child(1) { transform: rotate(-1.5deg); }
+  .service:nth-child(2) { transform: translateY(28px) rotate(1deg); }
+  .service:nth-child(3) { transform: rotate(-0.5deg); }
+
+  .service h3 {
+    font-size: 1.25rem;
+    line-height: 1.15;
+  }
+
+  .service p {
+    margin-top: 12px;
+    line-height: 1.55;
+    font-weight: 500;
+  }
+
+  .road {
+    margin-top: 36px;
+  }
+
+  .roles {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 32px;
+    margin-top: 32px;
+  }
+
+  .role {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    background: var(--surface);
+    border: var(--border-bold) solid var(--line);
+    box-shadow: 10px 10px 0 var(--hard);
+  }
+
+  .role:nth-child(odd) {
+    transform: rotate(-0.4deg);
+  }
+
+  .role:nth-child(even) {
+    transform: rotate(0.4deg);
+  }
+
+  .role-rail {
+    position: relative;
+    padding: 26px 24px 28px;
+    background: var(--tone);
+    color: var(--on-tone);
+    border-right: var(--border-bold) solid var(--line);
+  }
+
+  .role-rail::after {
+    content: "";
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    width: 34px;
+    height: 34px;
+    border: var(--border) solid var(--fixed-ink);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .role:nth-child(3n + 2) .role-rail::after {
+    border-radius: 0;
+    transform: rotate(45deg) scale(0.85);
+  }
+
+  .role:nth-child(3n) .role-rail::after {
+    width: 0;
+    height: 0;
+    border: 0;
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-bottom: 30px solid var(--fixed-ink);
+    border-radius: 0;
+    background: none;
+  }
+
+  .role h3 {
+    margin-top: 12px;
+    font-size: clamp(1.375rem, 2.4vw, 1.625rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .company {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 2px 10px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--fixed-ink);
+    font-weight: 800;
+  }
+
+  .period {
+    display: inline-block;
+    padding: 4px 10px;
+    background: var(--fixed-ink);
+    color: var(--fixed-cream);
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
+
+  .period.now {
+    background: var(--fixed-cream);
+    color: var(--fixed-ink);
+    border: 2px solid var(--fixed-ink);
+  }
+
+  .role-body {
+    padding: 26px 28px 30px;
+  }
+
+  .role-desc {
+    max-width: 64ch;
+  }
+
+  .achievements {
+    margin-top: 14px;
+    padding: 0;
+    list-style: none;
+    max-width: 64ch;
+    color: var(--muted);
+  }
+
+  .achievements li {
+    position: relative;
+    padding-left: 26px;
+  }
+
+  .achievements li + li {
+    margin-top: 10px;
+  }
+
+  .achievements li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 12px;
+    height: 12px;
+    background: var(--tone);
+    border: 2px solid var(--line);
+    transform: rotate(45deg);
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .skill-group h3 {
+    display: inline-block;
+    padding: 6px 12px;
+    background: var(--tone);
+    color: var(--on-tone);
+    border: var(--border) solid var(--fixed-ink);
+    font-size: 1rem;
+    font-weight: 900;
+  }
+
+  .skill-group ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 14px;
+  }
+
+  .skill-group li {
+    padding-block: 6px;
+    border-bottom: 2px dashed var(--line);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .book {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+    padding: clamp(24px, 4vw, 44px);
+    background: var(--yellow);
+    color: var(--fixed-ink);
+    border: var(--border-bold) solid var(--fixed-ink);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .book-copy .section-title {
+    font-size: clamp(1.75rem, 3vw, 2.375rem);
+    overflow-wrap: anywhere;
+  }
+
+  .book-copy p {
+    margin-top: 14px;
+    font-weight: 500;
+  }
+
+
+
+  .calendly-slot {
+    align-self: start;
+    background: var(--fixed-ink);
+    border: var(--border) solid var(--fixed-ink);
+    overflow: hidden;
+  }
+
+  .calendly-fallback {
+    padding: 28px;
+    background: var(--fixed-ink);
+    color: var(--fixed-cream);
+  }
+
+  .fallback-copy {
+    font-weight: 800;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    max-width: 34ch;
+  }
+
+  .fallback-meta {
+    margin: 8px 0 20px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--band-muted);
+  }
+
+  .calendly-inline-widget {
+    min-width: 280px;
+    height: 0;
+  }
+
+  .loaded .calendly-inline-widget {
+    height: 700px;
+  }
+
+  .loaded .calendly-fallback {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    .services,
+    .book {
+      grid-template-columns: 1fr;
+    }
+
+    .service:nth-child(2) {
+      transform: rotate(1deg);
+    }
+
+    .skills {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .role {
+      grid-template-columns: 1fr;
+    }
+
+    .role-rail {
+      border-right: 0;
+      border-bottom: var(--border-bold) solid var(--line);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .skills {
+      grid-template-columns: 1fr;
+    }
+
+    .role {
+      box-shadow: 6px 6px 0 var(--hard);
+    }
+  }
+</style>
