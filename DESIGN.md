@@ -174,7 +174,7 @@ Flat Memphis primaries on a pink-cream ground, held together by one ink.
 
 ### Primary
 - **Memphis Blue** (#2d5bff, `--blue`): the primary action (`.button-primary`), the AI topic, the focus ring in light mode. The only tone that takes white text.
-- **Memphis Pink** (#ff5c8a, `--pink`): the Startups topic, the logo mark, link underlines and list markers in prose, the portrait frame shadow, and every hard shadow in the night club.
+- **Memphis Pink** (#ff5c8a, `--pink`): the Startups topic, the logo initial tiles, link underlines and list markers in prose, the portrait frame shadow, and every hard shadow in the night club.
 
 ### Secondary
 - **Memphis Teal** (#00a396, `--teal`): the Hackathons topic, the hero highlight box (`.hl`), blockquote shadows.
@@ -237,7 +237,7 @@ No blur anywhere. Depth is a hard offset shadow, flat colour, zero blur, cast do
 - `--shadow` (6px 6px 0 var(--hard)): buttons, service cards, prev/next cards.
 - `--shadow-lg` (10px 10px 0 var(--hard)): booking panels, experience roles.
 - Hover lift: 8px 8px 0 var(--hard) on buttons; press drops to 2px 2px.
-- Small stickers: 3px 3px 0 #141414 (logo mark, post-header chips), 4px 4px 0 var(--hard) (year stickers, arrow buttons), 5px 5px 0 var(--hard) (career stops).
+- Small stickers: 3px 3px 0 #141414 (logo initial tiles, post-header chips), 4px 4px 0 var(--hard) (year stickers, arrow buttons), 5px 5px 0 var(--hard) (career stops).
 - Coloured casts: 8px 8px 0 var(--purple) on the hero lede card and 6px 6px 0 var(--purple) on code blocks; 8px 8px 0 var(--teal) on the Work with me lede; 6px 6px 0 var(--teal) on blockquotes; 14px 14px 0 var(--pink) on the hero portrait.
 - Post tiles have no resting shadow and lift to 10px 10px 0 var(--band-ink) on hover.
 
