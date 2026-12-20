@@ -36,7 +36,7 @@ A builder who ships end to end and writes about it from the inside: built and so
 ## Brand Commitments
 
 - Name: Alexander Ivkin. Legal owner shown in footer: Ivkin Labs LLC.
-- Contact: alex@ivkin.dev, Twitter/X @alexivkin, GitHub evekeen, LinkedIn evekeen.
+- Contact: Calendly booking, Twitter/X @alexivkin, GitHub evekeen, LinkedIn evekeen. The owner's email address is never shown on the site (owner decision, 2026-12-20).
 - Must not feel austere (plain text résumé) or like agency gloss (slick marketing, big claims, stock imagery).
 
 ## Evidence on Hand

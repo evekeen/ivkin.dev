@@ -11,7 +11,7 @@ Scope: home, blog index, tag pages, post pages, Work with me (/consulting), 404,
 Mode: Persuade on home and Work with me; Read on blog index, tag pages, and posts.
 Audience and job: see PRODUCT.md (three equal audiences; home's first job is getting a visitor into a post).
 Proof: real numbers from llms.txt and consulting.astro; real photos from public/images/avatars; no testimonials or logos.
-Constraints: keep all factual copy and the full experience list; keep Calendly and email; keep Giscus comments; keep light/dark toggle (OS default); URLs unchanged; morphing page transitions approved by the owner.
+Constraints: keep all factual copy and the full experience list; keep Calendly; never show the email address (owner decision); keep Giscus comments; keep light/dark toggle (OS default); URLs unchanged; morphing page transitions approved by the owner.
 
 ## Direction contract
 
