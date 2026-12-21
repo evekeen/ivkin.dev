@@ -15,14 +15,14 @@ Constraints: keep all factual copy and the full experience list; keep Calendly; 
 
 ## Direction contract
 
-THESIS: An 80s Memphis pop personal site: loud geometry, hard ink outlines, and a real photo of Alex, so the builder reads as a confident, playful person. It refuses the dark dev-portfolio, the austere résumé, and agency gloss.
+THESIS: The Pink-Marker Build Log: a calm, technical personal site with a little Memphis left in it. Ink type, pale topic tints, mono data labels, small hard shadows, one pink marker and a real photo of Alex, so the builder reads as precise and warm. It refuses the loud sticker sheet it grew out of, the dark dev-portfolio, the austere résumé, and agency gloss.
 
-OWN-WORLD: Pink-cream ground (#fff1f6) with an ink dot grid, ink #141414 outlines (3-4px) and hard offset shadows. Flat Memphis colours: blue #2d5bff, pink #ff5c8a, teal #00a396, yellow #ffd000, purple #8b5cf6. Rubik Mono One for display caps, Rubik for text. Shapes (squiggle, zigzag, circle, triangle, cross, stripes) pop in on load. Dark theme is the night club: ink ground, cream lines, pink shadows.
+OWN-WORLD: Blush ground (#fff7fa) with a faint dot grid on page heads, ink #141414 type and 2px outlines, 8px corners (6px on stickers), zero-blur offset shadows of 3px and 6px (10px on the portraits). Topic colours blue #2d5bff, pink #ff5c8a, teal #00a396, yellow #ffd000 arrive as 16% tints with a saturated edge; saturated fills only on small stickers. Inter Tight 700 in sentence case for headings, Inter for text, JetBrains Mono 500 for dates, tags and data. No tilts and no confetti except the 404. Dark theme is the night club: ink ground, cream lines, pink shadows.
 
-STORY: Visitors meet Alex in one headline and a photo, read the latest post, browse New drops and the archive, see the road so far, and book a call or email from Work with me.
+STORY: Visitors meet Alex in one headline and a photo, read the latest post, browse New drops and the archive, see the road so far, and book a call from Work with me. Story moments carry the motion: the hero marker draws in, the logo folds into an "AI" plate, the Ace Trace saga rail moves its marker between posts, the "Rolled back" stamp lands on scroll, and the 404 detector hunts for a golf ball.
 
-FIRST VIEWPORT: Header with "ALEX IVKIN" whose A and I sit on tilted pink sticker tiles, Writing / Work with me pills and a theme toggle. Left: h1 "I ship [AI products] end to end." with a teal boxed highlight, a lede card with a purple hard shadow, then a blue "Read the latest post" button and "Work with me". Right: portrait in a pink offset frame with "15+ yrs" and "Est. BCN" badges, with shapes around it.
+FIRST VIEWPORT: Header with "Alex Ivkin" whose A and I sit on pink initial tiles, Writing / Work with me pills (the active one ink) and a theme toggle. Left: h1 "I ship [AI products] end to end." with a pink marker underline that draws in, a paper lede card with a hairline edge, then an ink "Read the latest post" button and "Work with me". Right: portrait with a 10px pink hard shadow and level mono badges "Head of AI Labs · Fairmarkit" (teal) and "Est. BCN" (yellow).
 
-FORM: seed: none (pinned) "2 memphis pop" — owner picked Memphis pop from five full-fidelity playful previews after asking for "playful" with "5 different ideas around it".
+FORM: seed: none (pinned) "2 memphis pop", refined: the owner first picked Memphis pop from five playful previews, then asked for a calmer, more professional pass "between calm Memphis and a clean technical studio"; the shipped build is that refinement.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

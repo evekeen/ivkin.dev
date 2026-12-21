@@ -4,8 +4,10 @@ date: 2023-04-26T21:53:12-04:00
 description: "2022 recap: hiring ML engineers, YC Startup School learnings, and building a social feed for Ace Trace"
 tags: ["acetrace"]
 ---
+import RolledBack from '../../components/RolledBack.astro';
+
 ## 2022 summary
-![](/images/biceps.png)
+![Flexed biceps emoji in a yellow circle](/images/biceps.png)
 
 - A lot of things have happened in the last year:
 - I've hired several **ML** engineers to help me with the object-tracking algorithm.
@@ -35,13 +37,13 @@ It took me a couple of months to develop my own "Instagram" for Ace Trace videos
 
 ### Gamification
 The idea was to allow users to post videos within the platform for free and engage them with gamification.
-![](/images/coins.png)
+![Ace Trace screen: You've earned 1000 coins, to spend on video exports and other premium features](/images/coins.png)
 For example, users earn coins for every post they make and for every comment they leave for someone else's posts.
 They can spend such coins to download videos from the platform, which is usually only possible with a paid subscription.
 Also, the more traces you create, the more advanced your character becomes.
 Your character is a bird that grows from a goldfinch to an albatross - the most valuable bird in the golf game.
 I've hired my friends - graphic designers from Saint Petersburg, to create the bird characters.
-![](/images/profile.png)
+![Ace Trace profile screen with the Albatros bird rank, 10000 coins and a grid of posted golf swing videos](/images/profile.png)
 
 For this project, I found several QA engineers that wanted to learn how to test software and organized weekly meetings with them.
 During that time, I was releasing updates and fixing issues they found in it.
@@ -55,7 +57,7 @@ This is not something many people have done before, and there was not much docum
 I created a method channel and sent messages back and forward between the native and hybrid parts of the app.  
 
 [More info about the platform channels](https://docs.flutter.dev/platform-integration/platform-channels?tab=type-mappings-swift-tab)  
-![](/images/FlutterPlatformChannels.png)
+![Diagram: Flutter app state talks over MethodChannel to iOS and Android hosts, which call platform and third-party APIs](/images/FlutterPlatformChannels.png)
 A lot of corner cases caused bugs, of course - thanks to the QA team, we managed to find most of them before rolling the app out to production.
 
 ### Firebase
@@ -68,7 +70,7 @@ There is no way to pass an authentication token from one instance of Firebase to
 The only way of doing it right was to move all the Firebase code to either the native or the hybrid side, which was way too much work. 
 So, in the end, I came up with a hack to allow users to authenticate on the Flutter side and use all the API from the native side with no authorization checks. 
 It was a security hole for sure; however, in my case, for a short-time experiment, the risk was worth it. 
-![](/images/security-hole.png)
+![Firestore security rules with the auth checks faded out, next to a red question mark and a screaming emoji](/images/security-hole.png)
 It would not be reasonable to spend extra weeks of development to make it secure, and now that I know I had to roll the whole experiment back, it's enjoyable that I didn't do it.
 
 ### Hosting and playing videos
@@ -88,15 +90,18 @@ I had to create some new graphics, and this time I didn't have a designer workin
 However, it felt terrific to use my art skills and create something on my own. 
 So I rolled up my sleeves and opened Figma.
 I've managed pretty quickly to draw a few illustrations using primitives like rectangles, circles, and bezier paths.
-![](/images/sign-in.png)
+![Ace Trace sign-in screen with a Figma-drawn mountain and trace illustration and Apple and Facebook sign-in buttons](/images/sign-in.png)
 Figma is an insanely great tool that enabled my inner artist.
 I added some simple images for my signup screen. Now I repurposed these ideas for my paywall screen in the app.
-![](/images/paywall.png)
+![Ace Trace Upgrade to Silver paywall reusing the same illustration, priced at $11.99 per year](/images/paywall.png)
 
 ## Results
 As usual, I ran an A/B test to measure if there was any difference in user retention - that was my number one goal - to increase retention.
 Unfortunately, the test didn't show any significant improvement in retention; however, it did show degradation in conversion.
 So eventually, I had to terminate the experiment and roll everything back to how it was before that.
+
+<RolledBack />
+
 I'm glad I didn't waste too much time on this experiment, and was able to learn a lot from it.
 
 After all I think this was an artificial way to keep users engaged which felt wrong to me since the beginning.

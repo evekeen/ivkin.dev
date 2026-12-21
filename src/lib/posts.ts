@@ -68,6 +68,10 @@ export function formatMonth(date: Date): string {
   return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
 }
 
+export function monthAbbrev(date: Date): string {
+  return date.toLocaleDateString('en-US', { month: 'short' });
+}
+
 export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }

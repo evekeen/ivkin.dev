@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
 import Shape from '../components/Shape.astro';
+import BallFinder from '../components/BallFinder.astro';
 ---
 
 <BaseLayout title="404 - Page Not Found" description="This page does not exist.">
@@ -10,6 +11,7 @@ import Shape from '../components/Shape.astro';
     <Shape kind="triangle" color="teal" size={120} style="right: 10%; top: 18%" delay={250} />
     <Shape kind="squiggle" color="pink" size={170} style="right: 18%; bottom: 14%" delay={400} />
     <Shape kind="cross" color="ink" size={80} style="left: 16%; bottom: 16%" delay={550} />
+    <BallFinder />
     <div class="container inner">
       <p class="code display" aria-hidden="true">404</p>
       <h1 class="display">This page wandered off</h1>
@@ -45,13 +47,22 @@ import Shape from '../components/Shape.astro';
     align-items: center;
   }
 
+  .lost :global(.shape) {
+    animation: pop 700ms var(--spring) both;
+    animation-delay: var(--delay);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lost :global(.shape) {
+      animation: none;
+    }
+  }
+
   .code {
-    font-size: clamp(6rem, 22vw, 14rem);
-    line-height: 0.85;
+    font-size: clamp(6rem, 22vw, 13rem);
+    line-height: 0.9;
     color: var(--pink);
-    -webkit-text-stroke: 5px var(--line);
-    paint-order: stroke fill;
-    text-shadow: 12px 12px 0 var(--blue);
+    letter-spacing: -0.06em;
   }
 
   h1 {

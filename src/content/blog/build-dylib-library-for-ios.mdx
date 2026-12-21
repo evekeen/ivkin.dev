@@ -7,10 +7,10 @@ tags: ["ios", "acetrace"]
 ---
 In [Ace Trace App](https://acetrace.app), I apply different curve fitting algorithms to create a smooth line and draw it in a video.  
 In order to draw a realistic ball golf trajectory, it needs to follow the physics of the ball flight.
-![](/images/golf_ball_forces.jpg)
+![Golf ball in flight with arrows for lift, drag, gravity, spin and ball direction](/images/golf_ball_forces.jpg)
 
 There are many articles about specific forces affecting the ball. In the end, calculating coordinates at a time point comes down to solving differential equations with these forces and predicting the trajectory by experimental data.
-![](/images/golf_ball_trajectories.png)
+![Golf ball backspin model plot: spin from 90 to 150 rad/s gives progressively higher and longer trajectories](/images/golf_ball_trajectories.png)
 It's common to experiment with data and algorithms using Python and tools like SciPy; however, to run these algorithms on a mobile device, they must be written in a native language.  
 My primary platform is iOS, and there is no good tool available for curve fitting either in the standard library or in some package on Github. I came across a few  C++ libraries that can be very useful for curve fitting.
 
@@ -67,7 +67,7 @@ Here we successfully used `integrate_times` - a function from the Boost library.
 ## Fitting a function parameters using the minimization technique
 The best tool outside of the Python world that I've found for that problem is the [NLopt](https://nlopt.readthedocs.io/en/latest/) library. It's perfect for solving the minimization problem and is similar to the Python's alternative interface.
 
-![](/images/Nlopt-logo.png)
+![NLopt logo: a curve with arrows descending to its minimum point](/images/Nlopt-logo.png)
 
 ### Cooking the ios framework
 

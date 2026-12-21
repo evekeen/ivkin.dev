@@ -1,0 +1,201 @@
+<div class="finder" aria-hidden="true" hidden>
+  <span class="corner tl"></span>
+  <span class="corner tr"></span>
+  <span class="corner bl"></span>
+  <span class="corner br"></span>
+  <span class="tag"></span>
+</div>
+
+<script>
+  interface Guess {
+    target: Element;
+    label: string;
+  }
+
+  interface FinderFrame {
+    left: string;
+    top: string;
+    width: string;
+    height: string;
+  }
+
+  const HOP_MS = 520;
+  const HOLD_MS = 380;
+  const PAD = 10;
+
+  function requireElement<T extends Element>(root: ParentNode, selector: string): T {
+    const element = root.querySelector<T>(selector);
+    if (!element) {
+      throw new Error(`BallFinder needs ${selector}`);
+    }
+    return element;
+  }
+
+  function frameFor(target: Element, stage: Element): FinderFrame {
+    const box = target.getBoundingClientRect();
+    const origin = stage.getBoundingClientRect();
+    return {
+      left: `${box.left - origin.left - PAD}px`,
+      top: `${box.top - origin.top - PAD}px`,
+      width: `${box.width + PAD * 2}px`,
+      height: `${box.height + PAD * 2}px`,
+    };
+  }
+
+  function place(finder: HTMLElement, frame: FinderFrame): void {
+    Object.assign(finder.style, frame);
+  }
+
+  function springEasing(): string {
+    const easing = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim();
+    if (!easing) {
+      throw new Error('BallFinder needs the --spring token');
+    }
+    return easing;
+  }
+
+  function markFound(finder: HTMLElement, tag: HTMLElement, final: Guess): void {
+    tag.textContent = final.label;
+    finder.classList.add('found');
+  }
+
+  async function hop(finder: HTMLElement, frame: FinderFrame): Promise<void> {
+    const keyframe: Keyframe = { ...frame };
+    const animation = finder.animate([keyframe], { duration: HOP_MS, easing: springEasing(), fill: 'forwards' });
+    await animation.finished;
+    animation.commitStyles();
+    animation.cancel();
+  }
+
+  function wait(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  async function hunt(finder: HTMLElement, tag: HTMLElement, stage: Element, guesses: Guess[], final: Guess): Promise<void> {
+    const [first] = guesses;
+    if (!first) {
+      throw new Error('BallFinder needs at least one guess');
+    }
+    place(finder, frameFor(first.target, stage));
+    finder.hidden = false;
+    for (const guess of guesses) {
+      await hop(finder, frameFor(guess.target, stage));
+      tag.textContent = guess.label;
+      finder.classList.add('miss');
+      await wait(HOLD_MS);
+      finder.classList.remove('miss');
+    }
+    await hop(finder, frameFor(final.target, stage));
+    markFound(finder, tag, final);
+  }
+
+  const finder = requireElement<HTMLElement>(document, '.finder');
+  const stage = finder.parentElement;
+  if (!stage) {
+    throw new Error('BallFinder needs a parent stage');
+  }
+  const tag = requireElement<HTMLElement>(finder, '.tag');
+  const guesses: Guess[] = [
+    { target: requireElement(stage, '.shape-circle'), label: 'golf ball? 0.31' },
+    { target: requireElement(stage, '.shape-triangle'), label: 'not a ball 0.04' },
+    { target: requireElement(stage, '.shape-cross'), label: 'not a ball 0.02' },
+  ];
+  const final: Guess = { target: requireElement(stage, '.code'), label: 'object not found 0.99' };
+
+  const settle = (): void => {
+    place(finder, frameFor(final.target, stage));
+    markFound(finder, tag, final);
+    finder.hidden = false;
+  };
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    settle();
+  } else {
+    setTimeout(() => void hunt(finder, tag, stage, guesses, final), 900);
+  }
+
+  window.addEventListener('resize', () => {
+    if (finder.classList.contains('found')) {
+      settle();
+    }
+  });
+</script>
+
+<style>
+  .finder {
+    --corner: 22px;
+    --stroke: calc(var(--border) * 2);
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .finder[hidden] {
+    display: none;
+  }
+
+  .corner {
+    position: absolute;
+    width: var(--corner);
+    height: var(--corner);
+    border: 0 solid var(--teal);
+    filter: drop-shadow(2px 2px 0 var(--fixed-ink));
+    transition: border-color 160ms var(--ease-out);
+  }
+
+  .tl { left: 0; top: 0; border-left-width: var(--stroke); border-top-width: var(--stroke); }
+  .tr { right: 0; top: 0; border-right-width: var(--stroke); border-top-width: var(--stroke); }
+  .bl { left: 0; bottom: 0; border-left-width: var(--stroke); border-bottom-width: var(--stroke); }
+  .br { right: 0; bottom: 0; border-right-width: var(--stroke); border-bottom-width: var(--stroke); }
+
+  .tag {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 8px);
+    padding: 4px 10px;
+    background: var(--teal);
+    color: var(--fixed-ink);
+    border: var(--border) solid var(--fixed-ink);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tag:empty {
+    display: none;
+  }
+
+  .miss .corner {
+    border-color: var(--yellow);
+  }
+
+  .miss .tag {
+    background: var(--yellow);
+  }
+
+  .found .corner {
+    border-color: var(--pink);
+  }
+
+  .found .tag {
+    background: var(--pink);
+    transform: rotate(-3deg);
+    animation: tag-slap 360ms var(--spring);
+  }
+
+  @keyframes tag-slap {
+    from {
+      transform: scale(1.6) rotate(-10deg);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .found .tag {
+      animation: none;
+    }
+  }
+</style>

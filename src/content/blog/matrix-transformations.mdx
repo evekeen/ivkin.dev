@@ -6,7 +6,7 @@ tags: ["tracking", "ar", "acetrace"]
 ---
 ## Camera pose estimation
 One of the essential features of [Ace Trace app](https://acetrace.app) (a video editor) is to figure the camera motion as well as zoom changes.
-![](/images/ace-trace-animation.gif)
+<video src="/images/ace-trace-animation.mp4" controls poster="/images/ace-trace-animation-poster.jpg" width="600" height="480" autoplay muted loop playsinline preload="none" aria-label="Ace Trace video of an indoor frisbee throw, the flight trace staying pinned in place as the camera pans"></video>
 
 This enables the app to pin an object trajectory to a certain point in the physical world coordinate system vs working in the camera viewport.
 
@@ -19,7 +19,7 @@ I'm going to show you how matrix transformations can be used in this process.
 It's not a secret you can use simple linear algebra to manipulate images, and layers, place objects into a 3D scene, and so on.
 I'm not going to explain the math behind it, there is an unlimited amount of [information on the internet](http://motion.cs.illinois.edu/RoboticSystems/CoordinateTransformations.html) already.
 Look at [this playground](https://tinylittlemaggie.github.io/transformation-matrix-playground), I like their visualization, it's super easy to understand how transformations work:
-![](/images/matrix-playground.jpg)
+![Transformation matrix playground rotating a letter F by 42 degrees, showing the rotation matrix and resulting equations](/images/matrix-playground.jpg)
 
 It's worth adopting this mindset: every time you want to move or rotate something, you should use matrix transformations.
 Any standard library normally includes tools to execute matrix operations, and some APIs are only talking matrices -
