@@ -2,7 +2,7 @@
 title: "Summer status update"
 date: 2022-07-24T14:47:47-04:00
 description: "Finding product-market fit for Ace Trace: UX experiments, pricing strategies, and cofounder search"
-tags: ["startup"]
+tags: ["startup", "acetrace"]
 ---
 For the past few months I've been working non-stop on two things:
 1. Finding product-market-fit for [Ace Trace](https://acetrace.app)
@@ -23,7 +23,7 @@ The major change was to remove extra step in the trajectory creation. Normally i
 
 Step #3 here seems to be completely redundant - why not just add a point immediately as soon as users stopped moving the cursor while selecting the disc? No extra taps - the simpler the interface, the happier is the user.
 
-![](/images/design-20.gif)
+<video src="/images/design-20.mp4" controls poster="/images/design-20-poster.jpg" width="480" height="854" autoplay muted loop playsinline preload="none" aria-label="Ace Trace editor drawing a disc flight trace point by point as the cursor rests on the disc, with no plus button"></video>
 
 Surprisingly, it seems to work backward - users got confused, they wanted to tap a [+] button, and they could not find it. The conversion rates were significantly reduced.
 
@@ -41,7 +41,7 @@ Also, it only made sense to raise the subscription prices in this case and targe
 
 Raising the prices lead to adding a free video per 35 days, otherwise, I was afraid that people will start to decline purchasing due to a sense of unfairness. A free video per 35 days required even more complicated backend development.
 
-![](/images/paywall-bundles.png)
+![Ace Trace paywall offering 5 videos for $4.99 or 15 videos for $11.99, plus a Go unlimited option](/images/paywall-bundles.png)
 
 So I did all the backend development along with updated app screens and workflows. I was very excited to roll out the first version of it.
 
@@ -68,7 +68,7 @@ I finally created a python backed on AWS EC2, after giving up on the idea of run
 Overall, super overrated feature, I have barely 60 videos being automatically tracked per day, which is significantly less than the number of videos tracked manually.
 
 Anyway, it looks cool however, works only for frisbees right now.
-![](/images/automatic-tracking.gif)
+<video src="/images/automatic-tracking.mp4" controls poster="/images/automatic-tracking-poster.jpg" width="480" height="1038" autoplay muted loop playsinline preload="none" aria-label="Ace Trace automatic tracking: the user boxes the frisbee, taps Start tracking, and the app follows its flight"></video>
 
 ## Golf interface
 
@@ -83,6 +83,6 @@ My first contractor tried to do the simplest possible detection-based algorithm.
 I quickly realize that it was going to take way longer than I expected to add something good for golfers, so I decided to engineer a simple manual interface. At least this way they will be able to trace something, and it hopefully will still be much more convenient than the original disc golf interface. After a couple of weeks of prototyping, I decided to go with the simple Bezier curve fitting interface.
 
 The user gets 4 points to move around and create a smooth curve with them. The problem was timing - how to fit the timing so it resembles the actual golf ball flight? I've tried different functions - quadratic curve, log, exp. IN the end, I decided to give users a handle to adjust the log function sharpness. It's not very accurate, but it's good enough I believe.
-![](/images/golf-interface.gif)
+<video src="/images/golf-interface.mp4" controls poster="/images/golf-interface-poster.jpg" width="480" height="854" autoplay muted loop playsinline preload="none" aria-label="Ace Trace golf editor: dragging Bezier control points to shape a ball trace, then tuning timing with the acceleration tool"></video>
 
 Learn what happens next - in the next episode of [ivkin.dev](https://ivkin.dev)

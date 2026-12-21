@@ -16,8 +16,8 @@ const navItems: NavItem[] = [
 <header class="site-header">
   <div class="container bar">
     <a href="/" class="logo" aria-label="Alexander Ivkin, home">
-      <span class="logo-mark" aria-hidden="true">AI</span>
-      <span class="logo-name">Alex Ivkin</span>
+      <span class="logo-word"><span class="initial">A</span><span class="tail"><span>lex</span></span></span>
+      <span class="logo-word"><span class="initial">I</span><span class="tail"><span>vkin</span></span></span>
     </a>
 
     <nav class="nav" aria-label="Main">
@@ -48,7 +48,7 @@ const navItems: NavItem[] = [
   function syncPressed(): void {
     const isDark = document.documentElement.classList.contains('dark');
     toggle?.setAttribute('aria-pressed', String(isDark));
-    document.getElementById('theme-color')?.setAttribute('content', isDark ? '#141414' : '#fff1f6');
+    document.getElementById('theme-color')?.setAttribute('content', isDark ? '#141414' : '#fff7fa');
   }
 
   syncPressed();
@@ -83,34 +83,63 @@ const navItems: NavItem[] = [
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    min-height: 44px;
+    color: var(--ink);
     text-decoration: none;
   }
 
-  .logo-mark {
-    width: 44px;
-    height: 44px;
-    display: grid;
+  .logo-word {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .logo-word + .logo-word {
+    margin-left: 0.4em;
+    transition: margin-left 360ms var(--spring);
+  }
+
+  .initial {
+    position: relative;
+    width: 1.5em;
+    height: 1.5em;
+    display: inline-grid;
     place-items: center;
     background: var(--pink);
     color: var(--fixed-ink);
     border: var(--border) solid var(--fixed-ink);
-    font-family: var(--font-display);
-    font-size: 0.9375rem;
-    transform: rotate(-6deg);
-    box-shadow: 3px 3px 0 var(--fixed-ink);
-    transition: transform 300ms var(--spring);
+    border-radius: var(--radius-sm);
+    box-shadow: 2px 2px 0 var(--fixed-ink);
   }
 
-  .logo:hover .logo-mark {
-    transform: rotate(8deg) scale(1.08);
+  .logo-word + .logo-word .initial {
+    z-index: 1;
   }
 
-  .logo-name {
-    font-family: var(--font-display);
-    font-size: 1.125rem;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
+  .tail {
+    display: inline-grid;
+    grid-template-columns: 1fr;
+    margin-left: 0.14em;
+    transition: grid-template-columns 360ms var(--spring), margin-left 360ms var(--spring);
+  }
+
+  .tail > span {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .logo:hover .tail,
+  .logo:focus-visible .tail {
+    grid-template-columns: 0fr;
+    margin-left: 0;
+  }
+
+  .logo:hover .logo-word + .logo-word,
+  .logo:focus-visible .logo-word + .logo-word {
+    margin-left: calc(var(--border) * -1);
   }
 
   .nav {
@@ -124,28 +153,28 @@ const navItems: NavItem[] = [
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    padding: 8px 18px;
+    padding: 8px 16px;
     border: var(--border) solid var(--line);
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);
     font-family: var(--font);
-    font-weight: 800;
+    font-weight: 600;
     font-size: 0.9375rem;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
-    transition: transform 220ms var(--spring), background-color 160ms var(--ease-out);
+    transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
   }
 
   .pill:hover {
-    transform: rotate(-3deg);
+    transform: translateY(-1px);
   }
 
   .pill.active {
-    background: var(--yellow);
-    color: var(--fixed-ink);
-    border-color: var(--fixed-ink);
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
   }
 
   .toggle {
@@ -166,8 +195,8 @@ const navItems: NavItem[] = [
   }
 
   @media (max-width: 640px) {
-    .logo-name {
-      font-size: 1rem;
+    .logo {
+      font-size: 1.125rem;
     }
 
     .nav {
@@ -182,12 +211,12 @@ const navItems: NavItem[] = [
 
   @media (prefers-reduced-motion: reduce) {
     .pill,
-    .logo-mark {
+    .tail,
+    .logo-word + .logo-word {
       transition: none;
     }
 
-    .pill:hover,
-    .logo:hover .logo-mark {
+    .pill:hover {
       transform: none;
     }
   }

@@ -1,5 +1,4 @@
 ---
-import Shape from './Shape.astro';
 
 interface FooterLink {
   href: string;
@@ -16,7 +15,6 @@ const links: FooterLink[] = [
 ---
 
 <footer class="footer">
-  <Shape kind="zigzag" color="yellow" size={130} style="right: 6%; top: -26px" delay={0} />
   <div class="container inner">
     <p class="sign display">See you<br />in Barcelona.</p>
     <ul class="links">
@@ -42,7 +40,7 @@ const links: FooterLink[] = [
     margin-top: clamp(72px, 9vw, 128px);
     background: var(--band);
     color: var(--band-ink);
-    border-top: var(--border-bold) solid var(--line);
+    border-top: var(--border) solid var(--line);
   }
 
   .inner {
@@ -74,8 +72,8 @@ const links: FooterLink[] = [
     min-height: 44px;
     padding: 6px 16px;
     border: var(--border) solid var(--band-ink);
-    border-radius: 999px;
-    font-weight: 800;
+    border-radius: var(--radius);
+    font-weight: 600;
     font-size: 0.9375rem;
     text-decoration: none;
     transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);

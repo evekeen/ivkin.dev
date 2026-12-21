@@ -1,0 +1,185 @@
+---
+interface Screen {
+  src: string;
+  label: string;
+}
+
+interface Finding {
+  metric: string;
+  result: string;
+}
+
+const SCREENS: readonly Screen[] = [
+  { src: '/images/coins.png', label: 'Coins for posts and comments' },
+  { src: '/images/profile.png', label: 'Bird levels, goldfinch to albatross' },
+];
+
+const FINDINGS: readonly Finding[] = [
+  { metric: 'Retention', result: 'no significant change' },
+  { metric: 'Conversion', result: 'went down' },
+];
+---
+
+<figure class="rolled-back">
+  <div class="stage">
+    {SCREENS.map((screen, index) => (
+      <div class="screen" style={`--i: ${index}`}>
+        <img src={screen.src} alt="" width="393" height="852" loading="lazy" decoding="async" />
+        <span class="screen-label">{screen.label}</span>
+      </div>
+    ))}
+    <span class="stamp" aria-hidden="true">Rolled back</span>
+  </div>
+  <figcaption>
+    <span class="caption-title">The social feed experiment, after the A/B test</span>
+    <span class="findings">
+      {FINDINGS.map((finding) => (
+        <span class="finding"><b>{finding.metric}:</b> {finding.result}</span>
+      ))}
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .rolled-back {
+    margin-block: 40px;
+    padding: 24px 20px 20px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    display: grid;
+    gap: 22px;
+    overflow: clip;
+  }
+
+  .stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: clamp(20px, 6vw, 56px);
+    padding-block: 8px 4px;
+  }
+
+  .screen {
+    --tilt: calc(-7deg + var(--i) * 14deg);
+    width: min(36%, 150px);
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    rotate: var(--tilt);
+    filter: grayscale(0.85);
+  }
+
+  .screen img {
+    width: 100%;
+    height: auto;
+    border: var(--border) solid var(--fixed-ink);
+    border-radius: 14px;
+    background: var(--fixed-ink);
+  }
+
+  .screen-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .stamp {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    translate: -50% -50%;
+    rotate: -12deg;
+    padding: 10px 18px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1rem, 3.4vw, 1.5rem);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background: var(--pink);
+    color: var(--fixed-ink);
+    border: var(--border) solid var(--fixed-ink);
+    border-radius: var(--radius-sm);
+    box-shadow: 3px 3px 0 var(--fixed-ink);
+  }
+
+  figcaption {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .caption-title {
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  .findings {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 10px;
+  }
+
+  .finding {
+    padding: 4px 12px;
+    font-size: 0.875rem;
+    border: var(--border) solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .screen {
+        animation: archive linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 32%;
+      }
+
+      .stamp {
+        animation: slap linear both;
+        animation-timeline: view();
+        animation-range: cover 30% cover 40%;
+      }
+    }
+  }
+
+  @keyframes archive {
+    from {
+      rotate: 0deg;
+      filter: grayscale(0);
+      translate: 0 -12px;
+    }
+
+    to {
+      rotate: var(--tilt);
+      filter: grayscale(0.85);
+      translate: 0 0;
+    }
+  }
+
+  @keyframes slap {
+    from {
+      opacity: 0;
+      scale: 2.8;
+      rotate: -30deg;
+    }
+
+    65% {
+      opacity: 1;
+      scale: 0.9;
+    }
+
+    to {
+      opacity: 1;
+      scale: 1;
+      rotate: -12deg;
+    }
+  }
+</style>

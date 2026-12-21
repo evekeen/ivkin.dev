@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Arrow from '../../components/Arrow.astro';
 import Comments from '../../components/Comments.astro';
-import Shape from '../../components/Shape.astro';
+import SagaRail from '../../components/SagaRail.astro';
 import TopicChip from '../../components/TopicChip.astro';
 import { getCollection } from 'astro:content';
 import { formatDate, getPublishedPosts, isPublished, isoDate, toSummary, transitionName, type BlogPost } from '../../lib/posts';
@@ -32,19 +32,18 @@ const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(sum
 <BaseLayout title={`${summary.title} - Alexander Ivkin`} description={summary.description}>
   <article class={`post tone-${summary.tone}`}>
     <header class="post-head">
-      <Shape kind="circle" color={summary.tone === 'yellow' ? 'pink' : 'yellow'} size={96} style="right: 6%; top: 18px" delay={100} />
-      <Shape kind="squiggle" color="ink" size={120} style="right: 14%; bottom: 22px" delay={250} />
       <div class="container head-inner">
         <a class="back-link" href="/blog"><Arrow direction="left" size={16} /> All posts</a>
         <h1 class="display" style={`view-transition-name: ${transitionName(post.slug)}`}>{summary.title}</h1>
         <p class="dek">{summary.description}</p>
         <div class="meta">
-          <span class="when tabular">
-            <time datetime={isoDate(summary.date)}>{formatDate(summary.date)}</time> · {summary.minutes} min read
+          <span class="chip chip-ink tabular">
+            <span><time datetime={isoDate(summary.date)}>{formatDate(summary.date)}</time> · {summary.minutes} min read</span>
           </span>
           {summary.topics.map((topic) => <TopicChip topic={topic} linked={true} />)}
           {extraTags.map((tag) => <a class="chip tone-plain" href={`/blog/tag/${tag}`}>#{tag}</a>)}
         </div>
+        <SagaRail slug={post.slug} />
       </div>
     </header>
 
@@ -78,19 +77,24 @@ const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(sum
   </article>
 </BaseLayout>
 
+<script>
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const video of document.querySelectorAll<HTMLVideoElement>('.prose video[autoplay]')) {
+      video.autoplay = false;
+      video.pause();
+    }
+  }
+</script>
+
 <style>
   .post-head {
-    position: relative;
-    overflow: hidden;
     background: var(--tone);
     color: var(--on-tone);
-    border-block: var(--border-bold) solid var(--line);
+    border-block: var(--border) solid var(--tone-strong);
     padding-block: clamp(32px, 5vw, 64px) clamp(36px, 5vw, 60px);
   }
 
   .head-inner {
-    position: relative;
-    z-index: 2;
     max-width: calc(860px + 2 * var(--gutter));
   }
 
@@ -98,8 +102,8 @@ const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(sum
   h1 {
     margin-top: 24px;
     font-size: clamp(2rem, 4.6vw, 3.5rem);
-    line-height: 1.06;
-    letter-spacing: -0.025em;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
   }
 
   .dek {
@@ -107,7 +111,7 @@ const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(sum
     max-width: 40em;
     font-size: 1.25rem;
     line-height: 1.5;
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .meta {
@@ -118,22 +122,11 @@ const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(sum
     margin-top: 26px;
   }
 
-  .meta :global(.chip) {
-    box-shadow: 3px 3px 0 var(--fixed-ink);
-  }
-
-  .when {
-    padding: 6px 12px;
-    background: var(--fixed-ink);
-    color: var(--fixed-cream);
-    font-weight: 800;
-    font-size: 0.875rem;
-  }
 
   .prose {
     max-width: var(--read);
     margin: clamp(40px, 5vw, 64px) auto 0;
-    font-size: 1.1875rem;
+    font-size: 1.125rem;
     line-height: 1.72;
   }
 
@@ -143,9 +136,10 @@ const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(sum
 
   .prose :global(h2) {
     margin-top: 2.1em;
+    font-family: var(--font-display);
     font-size: 1.75rem;
-    font-weight: 900;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.03em;
   }
 
   .prose :global(h2 > *),
@@ -156,23 +150,24 @@ const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(sum
   .prose :global(h2)::before {
     content: "";
     display: block;
-    width: 64px;
-    height: 10px;
+    width: 40px;
+    height: 4px;
     margin-bottom: 14px;
-    background: var(--tone);
-    border: 2px solid var(--line);
+    background: var(--tone-strong);
+    border-radius: 2px;
   }
 
   .prose :global(h3) {
     margin-top: 1.8em;
     font-size: 1.375rem;
-    font-weight: 800;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   .prose :global(h4) {
     margin-top: 1.6em;
     font-size: 1.125rem;
-    font-weight: 800;
+    font-weight: 700;
   }
 
   .prose :global(h2 + *),
@@ -185,18 +180,17 @@ const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(sum
     color: var(--ink);
     text-decoration: underline;
     text-decoration-color: var(--pink);
-    text-decoration-thickness: 4px;
-    text-underline-offset: 0.16em;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-thickness 160ms var(--ease-out);
   }
 
   .prose :global(a:hover) {
-    background: var(--yellow);
-    color: var(--fixed-ink);
-    text-decoration-style: wavy;
+    text-decoration-thickness: 4px;
   }
 
   .prose :global(strong) {
-    font-weight: 800;
+    font-weight: 700;
   }
 
   .prose :global(ul),
@@ -210,56 +204,61 @@ const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(sum
 
   .prose :global(li::marker) {
     color: var(--pink);
-    font-weight: 900;
+    font-weight: 700;
   }
 
   .prose :global(blockquote) {
-    padding: 18px 22px;
-    background: var(--surface);
-    border: var(--border) solid var(--line);
-    box-shadow: 6px 6px 0 var(--teal);
-    font-weight: 600;
+    padding: 4px 0 4px 20px;
+    border-left: 3px solid var(--teal);
+    color: var(--ink);
+    font-size: 1.1875rem;
   }
 
   .prose :global(img),
   .prose :global(video) {
     height: auto;
     margin-inline: auto;
-    border: var(--border) solid var(--line);
-    box-shadow: 8px 8px 0 var(--hard);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+  }
+
+  .prose :global(img.inset) {
+    float: left;
+    width: min(300px, 45%);
+    margin: 0.35em 24px 12px 0;
   }
 
   .prose :global(iframe) {
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
-    border: var(--border) solid var(--line);
+    border: 0;
+    border-radius: var(--radius);
   }
 
   .prose :global(hr) {
     border: 0;
-    height: 24px;
-    background: radial-gradient(circle, var(--pink) 5px, transparent 5.5px) center / 28px 24px repeat-x;
+    height: 8px;
+    background: radial-gradient(circle, var(--pink) 3px, transparent 3.5px) center / 20px 8px repeat-x;
     margin-block: 2.4em;
   }
 
   .prose :global(code) {
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 0.88em;
   }
 
   .prose :global(:not(pre) > code) {
     background: var(--code-inline);
     padding: 0.1em 0.35em;
-    border: 2px solid var(--line);
+    border-radius: 4px;
   }
 
   .prose :global(pre) {
     background: var(--code-bg);
     color: var(--code-ink);
     padding: 18px 20px;
-    border: var(--border) solid var(--line);
-    box-shadow: 6px 6px 0 var(--purple);
+    border-radius: var(--radius);
     overflow-x: auto;
     font-size: 0.9375rem;
     line-height: 1.55;
@@ -278,13 +277,12 @@ const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(sum
   .prose :global(td) {
     text-align: left;
     padding: 10px 12px;
-    border: 2px solid var(--line);
+    border-bottom: 1px solid var(--hairline);
   }
 
   .prose :global(th) {
-    background: var(--yellow);
-    color: var(--fixed-ink);
-    font-weight: 900;
+    border-bottom: var(--border) solid var(--line);
+    font-weight: 700;
   }
 
   .more {
@@ -300,15 +298,15 @@ const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(sum
     padding: 18px 20px;
     background: var(--tone);
     color: var(--on-tone);
-    border: var(--border) solid var(--fixed-ink);
-    box-shadow: var(--shadow);
+    border: var(--border) solid var(--tone-strong);
+    border-radius: var(--radius);
     text-decoration: none;
-    transition: transform 240ms var(--spring), box-shadow 240ms var(--spring);
+    transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
   }
 
   .more-link:hover {
-    transform: translate(-3px, -3px) rotate(-1deg);
-    box-shadow: 9px 9px 0 var(--hard);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow);
   }
 
   .to-newer {
@@ -323,16 +321,15 @@ const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(sum
     display: flex;
     align-items: center;
     gap: 8px;
+    font-family: var(--font-mono);
     font-size: 0.8125rem;
-    font-weight: 900;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: 500;
   }
 
   .more-title {
     display: block;
     margin-top: 6px;
-    font-weight: 800;
+    font-weight: 700;
     font-size: 1.1875rem;
     line-height: 1.2;
   }
@@ -342,7 +339,7 @@ const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(sum
     display: flex;
     gap: 24px;
     margin: 22px auto 0;
-    font-weight: 800;
+    font-weight: 600;
     font-size: 0.9375rem;
   }
 
@@ -352,6 +349,12 @@ const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(sum
   }
 
   @media (max-width: 640px) {
+    .prose :global(img.inset) {
+      float: none;
+      width: 100%;
+      margin: 0;
+    }
+
     .more {
       grid-template-columns: 1fr;
     }

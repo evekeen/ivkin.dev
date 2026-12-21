@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostList from '../../components/PostList.astro';
-import Shape from '../../components/Shape.astro';
 import TopicChip from '../../components/TopicChip.astro';
 import { TOPICS } from '../../lib/topics';
 import { getPublishedPosts } from '../../lib/posts';
@@ -14,9 +13,6 @@ const otherTags = [...new Set(posts.flatMap((post) => post.tags))]
 
 <BaseLayout title="Writing - Alexander Ivkin" description="Posts on building AI products, startups, an app acquisition, and hackathons, written from the inside.">
   <header class="page-head dots">
-    <Shape kind="circle" color="pink" size={110} style="right: 8%; top: 12%" delay={100} />
-    <Shape kind="zigzag" color="blue" size={150} style="right: 4%; top: 42%" delay={250} />
-    <Shape kind="triangle" color="yellow" size={90} style="left: 62%; top: 8%" delay={400} />
     <div class="container inner">
       <h1 class="display">Writing</h1>
       <p class="lede">{posts.length} posts on building AI products, startups, selling an app, and hackathons. Newest first.</p>
@@ -38,35 +34,22 @@ const otherTags = [...new Set(posts.flatMap((post) => post.tags))]
 
 <style>
   .page-head {
-    position: relative;
-    overflow: hidden;
     padding-block: clamp(36px, 6vw, 72px) clamp(40px, 6vw, 64px);
-    border-bottom: var(--border-bold) solid var(--line);
+    border-bottom: var(--border) solid var(--line);
   }
 
-  .page-head::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 55% 80% at 25% 50%, var(--bg) 45%, transparent 80%);
-  }
-
-  .inner {
-    position: relative;
-    z-index: 2;
-  }
 
   h1 {
     font-size: clamp(3rem, 10vw, 7rem);
-    line-height: 0.9;
-    letter-spacing: -0.04em;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
   }
 
   .lede {
     margin-top: 18px;
     max-width: 40em;
     font-size: 1.1875rem;
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .topics {

@@ -1,23 +1,23 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T16:15:52.618175+00:00",
+  "generatedAt": "2026-12-21T09:47:21.476588+00:00",
   "title": "Design System: ivkin.dev",
   "extensions": {
     "colorMeta": {
-      "pink-cream": {
+      "blush-ground": {
         "role": "neutral",
-        "displayName": "Pink-cream",
-        "canonical": "#fff1f6",
-        "cssVar": "--bg (light), --band-ink",
+        "displayName": "Blush ground",
+        "canonical": "#fff7fa",
+        "cssVar": "--bg (light)",
         "tonalRamp": [
-          "#0c0b0b",
-          "#2a2527",
-          "#4b4245",
-          "#6e6267",
-          "#92858a",
-          "#b4abae",
-          "#d5cfd1",
-          "#f0eeee"
+          "#140b0e",
+          "#33232a",
+          "#56404a",
+          "#7b626c",
+          "#a18a93",
+          "#c5b5bb",
+          "#e6dcdf",
+          "#fff7fa"
         ]
       },
       "paper": {
@@ -37,10 +37,10 @@
         ]
       },
       "ink": {
-        "role": "neutral",
+        "role": "primary",
         "displayName": "Ink",
         "canonical": "#141414",
-        "cssVar": "--ink, --line, --hard, --band (light); --bg (dark)",
+        "cssVar": "--ink, --line, --hard, --band, --fixed-ink (light); --bg (dark)",
         "tonalRamp": [
           "#0b0b0b",
           "#262626",
@@ -55,7 +55,7 @@
       "muted-ink": {
         "role": "neutral",
         "displayName": "Muted ink",
-        "canonical": "#4a4548",
+        "canonical": "#4f4a4d",
         "cssVar": "--muted (light)",
         "tonalRamp": [
           "#0b0b0b",
@@ -68,11 +68,43 @@
           "#efeeef"
         ]
       },
-      "memphis-blue": {
-        "role": "primary",
-        "displayName": "Memphis Blue",
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(20, 20, 20, 0.12)",
+        "cssVar": "--hairline (light), --dot (light)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#fff1f6",
+        "cssVar": "--fixed-cream, --band-ink; --ink (dark)",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#2a2527",
+          "#4b4245",
+          "#6e6267",
+          "#92858a",
+          "#b4abae",
+          "#d5cfd1",
+          "#f0eeee"
+        ]
+      },
+      "signal-blue": {
+        "role": "secondary",
+        "displayName": "Signal Blue",
         "canonical": "#2d5bff",
-        "cssVar": "--blue",
+        "cssVar": "--blue, --focus (light)",
         "tonalRamp": [
           "#050a1b",
           "#0a1d60",
@@ -84,9 +116,9 @@
           "#e3efff"
         ]
       },
-      "memphis-pink": {
+      "marker-pink": {
         "role": "primary",
-        "displayName": "Memphis Pink",
+        "displayName": "Marker Pink",
         "canonical": "#ff5c8a",
         "cssVar": "--pink; --hard (dark)",
         "tonalRamp": [
@@ -100,9 +132,9 @@
           "#ffe7eb"
         ]
       },
-      "memphis-teal": {
+      "studio-teal": {
         "role": "secondary",
-        "displayName": "Memphis Teal",
+        "displayName": "Studio Teal",
         "canonical": "#00a396",
         "cssVar": "--teal",
         "tonalRamp": [
@@ -116,9 +148,9 @@
           "#e3f2f0"
         ]
       },
-      "memphis-yellow": {
+      "sun-yellow": {
         "role": "secondary",
-        "displayName": "Memphis Yellow",
+        "displayName": "Sun Yellow",
         "canonical": "#ffd000",
         "cssVar": "--yellow; --focus (dark)",
         "tonalRamp": [
@@ -130,22 +162,6 @@
           "#cbab41",
           "#e1d09b",
           "#f5eedb"
-        ]
-      },
-      "memphis-purple": {
-        "role": "tertiary",
-        "displayName": "Memphis Purple",
-        "canonical": "#8b5cf6",
-        "cssVar": "--purple",
-        "tonalRamp": [
-          "#0c0818",
-          "#2a1654",
-          "#4e209b",
-          "#703bd5",
-          "#9264ff",
-          "#b299ff",
-          "#d2c7ff",
-          "#efebff"
         ]
       },
       "band-muted": {
@@ -199,7 +215,7 @@
       "night-surface": {
         "role": "neutral",
         "displayName": "Night surface",
-        "canonical": "#222022",
+        "canonical": "#1f1d1f",
         "cssVar": "--surface (dark)",
         "tonalRamp": [
           "#0b0b0b",
@@ -212,11 +228,27 @@
           "#efeeef"
         ]
       },
+      "night-line": {
+        "role": "neutral",
+        "displayName": "Night line",
+        "canonical": "#e9dfe4",
+        "cssVar": "--line (dark)",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#2a2527",
+          "#4b4245",
+          "#6e6267",
+          "#92858a",
+          "#b4abae",
+          "#d5cfd1",
+          "#f0eeee"
+        ]
+      },
       "night-muted": {
         "role": "neutral",
         "displayName": "Night muted",
         "canonical": "#cfc5ca",
-        "cssVar": "--muted, --band-muted (dark)",
+        "cssVar": "--muted (dark), --band-muted (dark)",
         "tonalRamp": [
           "#0c0b0b",
           "#292527",
@@ -226,6 +258,22 @@
           "#b3acaf",
           "#d4d0d2",
           "#efeeef"
+        ]
+      },
+      "night-hairline": {
+        "role": "neutral",
+        "displayName": "Night hairline",
+        "canonical": "rgba(255, 241, 246, 0.14)",
+        "cssVar": "--hairline (dark)",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#2a2527",
+          "#4b4245",
+          "#6e6267",
+          "#92858a",
+          "#b4abae",
+          "#d5cfd1",
+          "#f0eeee"
         ]
       },
       "night-band": {
@@ -262,52 +310,123 @@
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "Home h1 and post titles, Rubik Mono One uppercase."
+      "display-404": {
+        "displayName": "Display 404",
+        "purpose": "The pink 404 numeral only."
       },
       "display-xl": {
         "displayName": "Display XL",
-        "purpose": "Page names on Writing, Work with me and tag pages."
+        "purpose": "The Writing page name."
+      },
+      "display-lg": {
+        "displayName": "Display LG",
+        "purpose": "The Work with me page name."
+      },
+      "display-tag": {
+        "displayName": "Display Tag",
+        "purpose": "Tag page names."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "The home h1, with the pink marker on its highlight."
+      },
+      "display-post": {
+        "displayName": "Display Post",
+        "purpose": "Post titles; shares a view-transition-name with tiles and rows."
       },
       "headline": {
         "displayName": "Headline",
         "purpose": "Every section heading (.section-title)."
       },
-      "title-caps": {
-        "displayName": "Title caps",
-        "purpose": "Post tile titles, service titles, footer sign, sticker badges."
+      "headline-sm": {
+        "displayName": "Headline Sm",
+        "purpose": "Footer sign and 404 h1."
+      },
+      "headline-panel": {
+        "displayName": "Headline Panel",
+        "purpose": "Work with me booking title."
+      },
+      "title-lg": {
+        "displayName": "Title LG",
+        "purpose": "The road so far heading on home."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Post list rows and role titles in Rubik 800 to 900."
+        "purpose": "Post list row titles; prose h2 at a fixed 1.75rem."
+      },
+      "title-role": {
+        "displayName": "Title Role",
+        "purpose": "Experience role titles."
+      },
+      "title-tile": {
+        "displayName": "Title Tile",
+        "purpose": "Post tile titles."
+      },
+      "title-sm": {
+        "displayName": "Title Sm",
+        "purpose": "Service titles; prose h3 at the same size in Inter."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "The Rolled back stamp, the only uppercase text."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Post deks, the About lead, the Calendly fallback line."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Page ledes, blockquotes, prev/next titles."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Default running text."
+        "purpose": "Default running text and the lede card."
       },
       "prose": {
         "displayName": "Prose",
         "purpose": "Post bodies at a 680px measure."
       },
+      "body-sm": {
+        "displayName": "Body Sm",
+        "purpose": "Tile and row descriptions, career stop names."
+      },
       "button": {
         "displayName": "Button",
-        "purpose": "Button labels in Rubik 900."
+        "purpose": "Buttons."
+      },
+      "ui": {
+        "displayName": "Ui",
+        "purpose": "Nav pills, back link, footer links, share links, captions."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Legal line and A/B findings."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Chips, tile meta, career years, prev/next labels; uppercase, 0.06em."
+        "purpose": "Chips, badges, dates, periods, meta, career years (JetBrains Mono)."
+      },
+      "label-sm": {
+        "displayName": "Label Sm",
+        "purpose": "Phone-screen captions."
+      },
+      "label-xs": {
+        "displayName": "Label Xs",
+        "purpose": "Saga rail dates."
       }
     },
     "themes": {
       "light": {
-        "--bg": "#fff1f6",
+        "--bg": "#fff7fa",
         "--surface": "#ffffff",
         "--ink": "#141414",
-        "--muted": "#4a4548",
+        "--muted": "#4f4a4d",
         "--line": "#141414",
+        "--hairline": "rgba(20, 20, 20, 0.12)",
         "--hard": "#141414",
-        "--dot": "rgba(20, 20, 20, 0.9)",
+        "--dot": "rgba(20, 20, 20, 0.12)",
+        "--fixed-ink": "#141414",
+        "--fixed-cream": "#fff1f6",
         "--band": "#141414",
         "--band-ink": "#fff1f6",
         "--band-muted": "#d8cfd3",
@@ -318,12 +437,13 @@
       },
       "dark-night-club": {
         "--bg": "#141414",
-        "--surface": "#222022",
+        "--surface": "#1f1d1f",
         "--ink": "#fff1f6",
         "--muted": "#cfc5ca",
-        "--line": "#fff1f6",
+        "--line": "#e9dfe4",
+        "--hairline": "rgba(255, 241, 246, 0.14)",
         "--hard": "#ff5c8a",
-        "--dot": "rgba(255, 241, 246, 0.5)",
+        "--dot": "rgba(255, 241, 246, 0.1)",
         "--band": "#000000",
         "--band-ink": "#fff1f6",
         "--band-muted": "#cfc5ca",
@@ -339,22 +459,27 @@
     },
     "tones": {
       "tone-blue": {
-        "--tone": "var(--blue)",
-        "--on-tone": "#ffffff"
+        "--tone-strong": "var(--blue)",
+        "--tone": "color-mix(in srgb, var(--tone-strong) 16%, var(--bg))",
+        "--on-tone": "var(--ink)"
       },
       "tone-pink": {
-        "--tone": "var(--pink)",
-        "--on-tone": "#141414"
+        "--tone-strong": "var(--pink)",
+        "--tone": "color-mix(in srgb, var(--tone-strong) 16%, var(--bg))",
+        "--on-tone": "var(--ink)"
       },
       "tone-teal": {
-        "--tone": "var(--teal)",
-        "--on-tone": "#141414"
+        "--tone-strong": "var(--teal)",
+        "--tone": "color-mix(in srgb, var(--tone-strong) 16%, var(--bg))",
+        "--on-tone": "var(--ink)"
       },
       "tone-yellow": {
-        "--tone": "var(--yellow)",
-        "--on-tone": "#141414"
+        "--tone-strong": "var(--yellow)",
+        "--tone": "color-mix(in srgb, var(--tone-strong) 16%, var(--bg))",
+        "--on-tone": "var(--ink)"
       },
       "tone-plain": {
+        "--tone-strong": "var(--line)",
         "--tone": "var(--surface)",
         "--on-tone": "var(--ink)"
       },
@@ -362,8 +487,7 @@
         "AI": "blue",
         "Startups": "pink",
         "Hackathons": "teal",
-        "Ace Trace": "yellow",
-        "fallback": "pink"
+        "Ace Trace": "yellow"
       },
       "cycle": [
         "blue",
@@ -375,102 +499,117 @@
     "borders": [
       {
         "name": "border",
-        "value": "3px",
-        "purpose": "Controls, chips, cards, stickers, list rules."
+        "value": "2px",
+        "purpose": "The single outline weight: controls, chips, cards, tiles, panels, photos, stickers, list rules, band edges."
       },
       {
-        "name": "border-bold",
-        "value": "4px",
-        "purpose": "Tiles, panels, photos, band edges, highlight boxes."
+        "name": "hairline",
+        "value": "1px solid var(--hairline)",
+        "purpose": "Quiet edges: lede card, prose media, table rows, skill lists, Rolled back figure, Work with me hero."
       }
     ],
     "shadows": [
       {
         "name": "shadow",
-        "value": "6px 6px 0 var(--hard)",
-        "purpose": "Buttons, service cards, prev/next cards at rest."
+        "value": "3px 3px 0 var(--hard)",
+        "purpose": "Buttons and post tiles at rest, experience roles, prev/next cards on hover."
       },
       {
         "name": "shadow-hover",
-        "value": "8px 8px 0 var(--hard)",
-        "purpose": "Button hover lift."
+        "value": "4px 4px 0 var(--hard)",
+        "purpose": "Button hover lift (translate -1px -1px)."
       },
       {
         "name": "shadow-press",
-        "value": "2px 2px 0 var(--hard)",
-        "purpose": "Button active press."
-      },
-      {
-        "name": "shadow-lg",
-        "value": "10px 10px 0 var(--hard)",
-        "purpose": "Booking panels and experience roles."
-      },
-      {
-        "name": "shadow-sticker",
-        "value": "4px 4px 0 var(--hard)",
-        "purpose": "Year stickers and round arrow buttons."
-      },
-      {
-        "name": "shadow-lede-purple",
-        "value": "8px 8px 0 var(--purple)",
-        "purpose": "Home hero lede card."
-      },
-      {
-        "name": "shadow-lede-teal",
-        "value": "8px 8px 0 var(--teal)",
-        "purpose": "Work with me lede card."
-      },
-      {
-        "name": "shadow-portrait",
-        "value": "14px 14px 0 var(--pink)",
-        "purpose": "Home hero portrait frame."
+        "value": "1px 1px 0 var(--hard)",
+        "purpose": "Button active press (translate 2px 2px)."
       },
       {
         "name": "shadow-tile-hover",
-        "value": "10px 10px 0 var(--band-ink)",
-        "purpose": "Post tile hover on the ink band."
+        "value": "5px 5px 0 var(--hard)",
+        "purpose": "Post tile hover (translate -2px -2px)."
+      },
+      {
+        "name": "shadow-lg",
+        "value": "6px 6px 0 var(--hard)",
+        "purpose": "Booking panels."
+      },
+      {
+        "name": "shadow-sticker",
+        "value": "2px 2px 0 #141414",
+        "purpose": "Logo initial tiles, saga marker, detector corners (as drop-shadow)."
+      },
+      {
+        "name": "shadow-stamp",
+        "value": "3px 3px 0 #141414",
+        "purpose": "The Rolled back stamp."
+      },
+      {
+        "name": "shadow-portrait",
+        "value": "10px 10px 0 var(--pink)",
+        "purpose": "Home hero portrait; draws in from 0 on load."
+      },
+      {
+        "name": "shadow-about",
+        "value": "10px 10px 0 var(--yellow)",
+        "purpose": "About photo."
       }
     ],
     "motion": [
       {
-        "name": "spring",
-        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
-        "purpose": "Pops, tilts, lifts, view transitions."
-      },
-      {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Colour fills and background floods."
+        "purpose": "Default: lifts, fills, colour, view transitions."
+      },
+      {
+        "name": "spring",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "Small story moves only: logo fold, arrow nudge, detector hops, found tag, 404 shapes."
       },
       {
         "name": "button-lift",
-        "value": "220ms var(--spring)",
-        "purpose": "Buttons, pills, arrows."
+        "value": "180ms var(--ease-out)",
+        "purpose": "Buttons; pills and chips at 160ms."
       },
       {
         "name": "row-flood",
         "value": "380ms var(--ease-out)",
-        "purpose": "Post list row tone flood."
+        "purpose": "Post list row tint flood."
       },
       {
-        "name": "shape-pop",
-        "value": "700ms var(--spring), scale 0 rotate -25deg to scale 1",
-        "purpose": "Shapes popping in on load, staggered by delay."
+        "name": "logo-fold",
+        "value": "360ms var(--spring)",
+        "purpose": "Name tails collapse into the AI plate on hover/focus."
       },
       {
-        "name": "shape-drift",
-        "value": "9s ease-in-out infinite alternate, translateY -14px rotate 14deg",
-        "purpose": "Circles and crosses after their pop."
+        "name": "marker-draw",
+        "value": "700ms var(--ease-out) 250ms, background-size 0% to 100%",
+        "purpose": "Hero highlight marker draws in on load."
+      },
+      {
+        "name": "portrait-shadow-in",
+        "value": "700ms var(--ease-out) 150ms, box-shadow 0 to 10px",
+        "purpose": "Hero portrait shadow arrives on load."
       },
       {
         "name": "view-transition",
-        "value": "420ms var(--spring)",
-        "purpose": "Cross-page morph of post titles via view-transition-name."
+        "value": "360ms var(--ease-out)",
+        "purpose": "Cross-page morph of post titles and the saga-marker."
+      },
+      {
+        "name": "rolled-back",
+        "value": "animation-timeline: view(), archive entry 10% to cover 32%, slap cover 30% to 40%",
+        "purpose": "Screens tilt and grey out, then the stamp slaps down."
+      },
+      {
+        "name": "ball-finder",
+        "value": "520ms hops, 380ms holds, spring easing",
+        "purpose": "404 detector hunts the shapes then locks onto the numeral."
       },
       {
         "name": "reduced-motion",
         "value": "none",
-        "purpose": "All transforms, transitions, shape animation and view transitions removed."
+        "purpose": "Transforms, transitions, load animations and view transitions removed; the detector settles immediately."
       }
     ],
     "breakpoints": [
@@ -505,8 +644,9 @@
       "onBands": "var(--yellow) in the footer, var(--band-ink) inset -8px on tiles"
     },
     "texture": {
-      "dots": "radial-gradient(var(--dot) 1.6px, transparent 1.8px) at 26px 26px",
-      "copyMask": "radial-gradient(ellipse, var(--bg) 40-45%, transparent 75-80%) behind hero copy"
+      "dots": "radial-gradient(var(--dot) 1.6px, transparent 1.8px) at 26px 26px on page heads",
+      "marker": "linear-gradient(var(--pink), var(--pink)) 0 88% / 100% 0.24em no-repeat (yellow on Work with me)",
+      "hrDots": "radial-gradient(circle, var(--pink) 3px, transparent 3.5px) center / 20px 8px repeat-x"
     }
   },
   "components": [
@@ -514,104 +654,112 @@
       "name": "Button",
       "kind": "button",
       "refersTo": "button",
-      "description": "Default sticker slab button on paper.",
+      "description": "Default paper button with a short hard shadow.",
       "html": "<a class=\"ds-btn\" href=\"#\">Work with me</a>",
-      "css": ":host{--bg:#fff1f6;--surface:#ffffff;--ink:#141414;--line:#141414;--hard:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--purple:#8b5cf6;--font-display:'Rubik Mono One','Rubik',ui-sans-serif,system-ui,sans-serif;--font:'Rubik',ui-sans-serif,system-ui,sans-serif;--border:3px;--border-bold:4px;--shadow:6px 6px 0 var(--hard);--shadow-lg:10px 10px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 24px;border:var(--border) solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--font);font-weight:900;font-size:1.0625rem;line-height:1.2;text-decoration:none;box-shadow:var(--shadow);transition:transform 220ms var(--spring),box-shadow 220ms var(--spring);cursor:pointer;} .ds-btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--hard);} .ds-btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--hard);} .ds-btn:focus-visible{outline:4px solid var(--blue);outline-offset:3px;} "
+      "css": ":host{--bg:#fff7fa;--surface:#ffffff;--ink:#141414;--muted:#4f4a4d;--line:#141414;--hairline:rgba(20,20,20,0.12);--hard:#141414;--fixed-ink:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--font-display:'Inter Tight','Inter',ui-sans-serif,system-ui,sans-serif;--font:'Inter',ui-sans-serif,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;--border:2px;--radius:8px;--radius-sm:6px;--shadow:3px 3px 0 var(--hard);--shadow-lg:6px 6px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);display:block;font-family:var(--font);color:var(--ink);} .ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border:var(--border) solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-family:var(--font);font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;box-shadow:var(--shadow);transition:transform 180ms var(--ease-out),box-shadow 180ms var(--ease-out);cursor:pointer;} .ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--hard);} .ds-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--hard);} .ds-btn:focus-visible{outline:4px solid var(--blue);outline-offset:3px;} .ds-btn svg{transition:transform 220ms var(--spring);} .ds-btn:hover svg{transform:translateX(3px);}"
     },
     {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The main action: blue with white text and a fixed ink outline.",
-      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Read the latest post <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15\"/><path d=\"M13 6l6 6-6 6\"/></svg></a>",
-      "css": ":host{--bg:#fff1f6;--surface:#ffffff;--ink:#141414;--line:#141414;--hard:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--purple:#8b5cf6;--font-display:'Rubik Mono One','Rubik',ui-sans-serif,system-ui,sans-serif;--font:'Rubik',ui-sans-serif,system-ui,sans-serif;--border:3px;--border-bold:4px;--shadow:6px 6px 0 var(--hard);--shadow-lg:10px 10px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 24px;border:var(--border) solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--font);font-weight:900;font-size:1.0625rem;line-height:1.2;text-decoration:none;box-shadow:var(--shadow);transition:transform 220ms var(--spring),box-shadow 220ms var(--spring);cursor:pointer;} .ds-btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--hard);} .ds-btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--hard);} .ds-btn:focus-visible{outline:4px solid var(--blue);outline-offset:3px;} .ds-btn-primary{background:var(--blue);color:#ffffff;border-color:#141414;}"
+      "description": "Ink main action; inverts to cream in the night club.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Read the latest post <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ":host{--bg:#fff7fa;--surface:#ffffff;--ink:#141414;--muted:#4f4a4d;--line:#141414;--hairline:rgba(20,20,20,0.12);--hard:#141414;--fixed-ink:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--font-display:'Inter Tight','Inter',ui-sans-serif,system-ui,sans-serif;--font:'Inter',ui-sans-serif,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;--border:2px;--radius:8px;--radius-sm:6px;--shadow:3px 3px 0 var(--hard);--shadow-lg:6px 6px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);display:block;font-family:var(--font);color:var(--ink);} .ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border:var(--border) solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-family:var(--font);font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;box-shadow:var(--shadow);transition:transform 180ms var(--ease-out),box-shadow 180ms var(--ease-out);cursor:pointer;} .ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--hard);} .ds-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--hard);} .ds-btn:focus-visible{outline:4px solid var(--blue);outline-offset:3px;} .ds-btn svg{transition:transform 220ms var(--spring);} .ds-btn:hover svg{transform:translateX(3px);} .ds-btn-primary{background:var(--ink);color:var(--bg);border-color:var(--ink);}"
     },
     {
       "name": "Sun Button",
       "kind": "button",
       "refersTo": "button-sun",
-      "description": "Yellow secondary action used on the ink band.",
-      "html": "<a class=\"ds-btn ds-btn-sun\" href=\"#\">All 14 posts <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15\"/><path d=\"M13 6l6 6-6 6\"/></svg></a>",
-      "css": ":host{--bg:#fff1f6;--surface:#ffffff;--ink:#141414;--line:#141414;--hard:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--purple:#8b5cf6;--font-display:'Rubik Mono One','Rubik',ui-sans-serif,system-ui,sans-serif;--font:'Rubik',ui-sans-serif,system-ui,sans-serif;--border:3px;--border-bold:4px;--shadow:6px 6px 0 var(--hard);--shadow-lg:10px 10px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 24px;border:var(--border) solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--font);font-weight:900;font-size:1.0625rem;line-height:1.2;text-decoration:none;box-shadow:var(--shadow);transition:transform 220ms var(--spring),box-shadow 220ms var(--spring);cursor:pointer;} .ds-btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--hard);} .ds-btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--hard);} .ds-btn:focus-visible{outline:4px solid var(--blue);outline-offset:3px;} .ds-btn-sun{background:var(--yellow);color:#141414;border-color:#141414;}"
+      "description": "Yellow button for ink grounds: New drops band and Calendly fallback.",
+      "html": "<div class=\"ds-band\"><a class=\"ds-btn ds-btn-sun\" href=\"#\">All 24 posts <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ":host{--bg:#fff7fa;--surface:#ffffff;--ink:#141414;--muted:#4f4a4d;--line:#141414;--hairline:rgba(20,20,20,0.12);--hard:#141414;--fixed-ink:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--font-display:'Inter Tight','Inter',ui-sans-serif,system-ui,sans-serif;--font:'Inter',ui-sans-serif,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;--border:2px;--radius:8px;--radius-sm:6px;--shadow:3px 3px 0 var(--hard);--shadow-lg:6px 6px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);display:block;font-family:var(--font);color:var(--ink);} .ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border:var(--border) solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-family:var(--font);font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;box-shadow:var(--shadow);transition:transform 180ms var(--ease-out),box-shadow 180ms var(--ease-out);cursor:pointer;} .ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--hard);} .ds-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--hard);} .ds-btn:focus-visible{outline:4px solid var(--blue);outline-offset:3px;} .ds-btn svg{transition:transform 220ms var(--spring);} .ds-btn:hover svg{transform:translateX(3px);} .ds-band{--line:var(--band-ink);--hard:var(--pink);background:var(--band);padding:24px;border-radius:var(--radius);} .ds-btn-sun{background:var(--yellow);color:#141414;border-color:#141414;}"
     },
     {
       "name": "Nav Pills",
       "kind": "nav",
       "refersTo": "pill",
-      "description": "Header navigation pills; the active page is yellow.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-pill ds-pill-active\" href=\"#\">Writing</a><a class=\"ds-pill\" href=\"#\">Work with me</a></nav>",
-      "css": ":host{--bg:#fff1f6;--surface:#ffffff;--ink:#141414;--line:#141414;--hard:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--purple:#8b5cf6;--font-display:'Rubik Mono One','Rubik',ui-sans-serif,system-ui,sans-serif;--font:'Rubik',ui-sans-serif,system-ui,sans-serif;--border:3px;--border-bold:4px;--shadow:6px 6px 0 var(--hard);--shadow-lg:10px 10px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-nav{display:flex;gap:10px;} .ds-pill{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:var(--border) solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:var(--font);font-weight:800;font-size:0.9375rem;text-decoration:none;transition:transform 220ms var(--spring);} .ds-pill:hover{transform:rotate(-3deg);} .ds-pill:focus-visible{outline:4px solid var(--blue);outline-offset:3px;} .ds-pill:active{transform:rotate(0);} .ds-pill-active{background:var(--yellow);color:#141414;border-color:#141414;}"
+      "description": "Header navigation; the active page is an ink pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-pill ds-active\" href=\"#\" aria-current=\"page\">Writing</a><a class=\"ds-pill\" href=\"#\">Work with me</a></nav>",
+      "css": ":host{--bg:#fff7fa;--surface:#ffffff;--ink:#141414;--muted:#4f4a4d;--line:#141414;--hairline:rgba(20,20,20,0.12);--hard:#141414;--fixed-ink:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--font-display:'Inter Tight','Inter',ui-sans-serif,system-ui,sans-serif;--font:'Inter',ui-sans-serif,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;--border:2px;--radius:8px;--radius-sm:6px;--shadow:3px 3px 0 var(--hard);--shadow-lg:6px 6px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);display:block;font-family:var(--font);color:var(--ink);} .ds-nav{display:flex;gap:10px;} .ds-pill{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:var(--border) solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-weight:600;font-size:0.9375rem;text-decoration:none;transition:transform 160ms var(--ease-out),background-color 160ms var(--ease-out);} .ds-pill:hover{transform:translateY(-1px);} .ds-pill:focus-visible{outline:4px solid var(--blue);outline-offset:3px;} .ds-active{background:var(--ink);color:var(--bg);border-color:var(--ink);}"
+    },
+    {
+      "name": "Logo",
+      "kind": "custom",
+      "refersTo": "logo-tile",
+      "description": "Pink A and I tiles that fold the name into an AI plate on hover or focus.",
+      "html": "<a class=\"ds-logo\" href=\"#\" aria-label=\"Alexander Ivkin, home\"><span class=\"ds-word\"><span class=\"ds-init\">A</span><span class=\"ds-tail\"><span>lex</span></span></span><span class=\"ds-word\"><span class=\"ds-init\">I</span><span class=\"ds-tail\"><span>vkin</span></span></span></a>",
+      "css": ":host{--bg:#fff7fa;--surface:#ffffff;--ink:#141414;--muted:#4f4a4d;--line:#141414;--hairline:rgba(20,20,20,0.12);--hard:#141414;--fixed-ink:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--font-display:'Inter Tight','Inter',ui-sans-serif,system-ui,sans-serif;--font:'Inter',ui-sans-serif,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;--border:2px;--radius:8px;--radius-sm:6px;--shadow:3px 3px 0 var(--hard);--shadow-lg:6px 6px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);display:block;font-family:var(--font);color:var(--ink);} .ds-logo{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-weight:700;font-size:1.25rem;letter-spacing:-0.02em;color:var(--ink);text-decoration:none;} .ds-word{display:inline-flex;align-items:center;} .ds-word+.ds-word{margin-left:0.4em;transition:margin-left 360ms var(--spring);} .ds-init{position:relative;width:1.5em;height:1.5em;display:inline-grid;place-items:center;background:var(--pink);color:#141414;border:var(--border) solid #141414;border-radius:var(--radius-sm);box-shadow:2px 2px 0 #141414;} .ds-word+.ds-word .ds-init{z-index:1;} .ds-tail{display:inline-grid;grid-template-columns:1fr;margin-left:0.14em;transition:grid-template-columns 360ms var(--spring),margin-left 360ms var(--spring);} .ds-tail>span{min-width:0;overflow:hidden;} .ds-logo:hover .ds-tail,.ds-logo:focus-visible .ds-tail{grid-template-columns:0fr;margin-left:0;} .ds-logo:hover .ds-word+.ds-word,.ds-logo:focus-visible .ds-word+.ds-word{margin-left:-2px;} .ds-logo:focus-visible{outline:4px solid var(--blue);outline-offset:3px;}"
     },
     {
       "name": "Topic Chips",
       "kind": "chip",
       "refersTo": "chip-linked",
-      "description": "Square topic stickers in the topic's tone.",
+      "description": "Mono topic labels: a 16% tint with a saturated 2px edge.",
       "html": "<div class=\"ds-chips\"><a class=\"ds-chip ds-blue\" href=\"#\">AI</a><a class=\"ds-chip ds-pink\" href=\"#\">Startups</a><a class=\"ds-chip ds-teal\" href=\"#\">Hackathons</a><a class=\"ds-chip ds-yellow\" href=\"#\">Ace Trace</a></div>",
-      "css": ":host{--bg:#fff1f6;--surface:#ffffff;--ink:#141414;--line:#141414;--hard:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--purple:#8b5cf6;--font-display:'Rubik Mono One','Rubik',ui-sans-serif,system-ui,sans-serif;--font:'Rubik',ui-sans-serif,system-ui,sans-serif;--border:3px;--border-bold:4px;--shadow:6px 6px 0 var(--hard);--shadow-lg:10px 10px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-chips{display:flex;flex-wrap:wrap;gap:10px;} .ds-chip{display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border:var(--border) solid #141414;font-family:var(--font);font-weight:800;font-size:0.8125rem;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;line-height:1.1;transition:transform 200ms var(--spring);} .ds-chip:hover{transform:rotate(-3deg) scale(1.05);} .ds-chip:active{transform:scale(0.98);} .ds-chip:focus-visible{outline:4px solid var(--blue);outline-offset:3px;} .ds-blue{background:var(--blue);color:#fff;} .ds-pink{background:var(--pink);color:#141414;} .ds-teal{background:var(--teal);color:#141414;} .ds-yellow{background:var(--yellow);color:#141414;}"
+      "css": ":host{--bg:#fff7fa;--surface:#ffffff;--ink:#141414;--muted:#4f4a4d;--line:#141414;--hairline:rgba(20,20,20,0.12);--hard:#141414;--fixed-ink:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--font-display:'Inter Tight','Inter',ui-sans-serif,system-ui,sans-serif;--font:'Inter',ui-sans-serif,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;--border:2px;--radius:8px;--radius-sm:6px;--shadow:3px 3px 0 var(--hard);--shadow-lg:6px 6px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);display:block;font-family:var(--font);color:var(--ink);} .ds-blue{--tone-strong:var(--blue);} .ds-pink{--tone-strong:var(--pink);} .ds-teal{--tone-strong:var(--teal);} .ds-yellow{--tone-strong:var(--yellow);} .ds-blue,.ds-pink,.ds-teal,.ds-yellow{--tone:color-mix(in srgb,var(--tone-strong) 16%,var(--bg));--on-tone:var(--ink);} .ds-chips{display:flex;flex-wrap:wrap;gap:10px;} .ds-chip{display:inline-flex;align-items:center;min-height:40px;padding:4px 10px;border:var(--border) solid var(--tone-strong);border-radius:var(--radius-sm);background:var(--tone);color:var(--on-tone);font-family:var(--font-mono);font-weight:500;font-size:0.8125rem;line-height:1.1;text-decoration:none;transition:transform 160ms var(--ease-out);} .ds-chip:hover{transform:translateY(-1px);} .ds-chip:focus-visible{outline:4px solid var(--blue);outline-offset:3px;}"
     },
     {
       "name": "Post Tile",
       "kind": "card",
       "refersTo": "post-tile",
-      "description": "New drops card on the ink band, with the New! sticker on the newest post.",
-      "html": "<div class=\"ds-band\"><article class=\"ds-tile\"><a class=\"ds-tile-link\" href=\"#\"><span class=\"ds-badge\">New!</span><h3 class=\"ds-tile-title\">Rate limiting and job orchestration at scale</h3><p class=\"ds-tile-desc\">Building distributed rate limiting with Redis and Lua.</p><p class=\"ds-tile-meta\">Dec 2025 · AI · 5 min</p></a></article></div>",
-      "css": ":host{--bg:#fff1f6;--surface:#ffffff;--ink:#141414;--line:#141414;--hard:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--purple:#8b5cf6;--font-display:'Rubik Mono One','Rubik',ui-sans-serif,system-ui,sans-serif;--font:'Rubik',ui-sans-serif,system-ui,sans-serif;--border:3px;--border-bold:4px;--shadow:6px 6px 0 var(--hard);--shadow-lg:10px 10px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-band{--line:var(--band-ink);background:var(--band);padding:40px 28px;} .ds-tile{position:relative;max-width:340px;background:var(--yellow);color:#141414;border:var(--border-bold) solid var(--line);transition:transform 260ms var(--spring),box-shadow 260ms var(--spring);} .ds-tile:hover{transform:translate(-4px,-4px) rotate(-1deg);box-shadow:10px 10px 0 var(--band-ink);} .ds-tile:active{transform:none;box-shadow:none;} .ds-tile-link{display:flex;flex-direction:column;gap:12px;min-height:290px;padding:26px 24px 22px;color:inherit;text-decoration:none;font-family:var(--font);} .ds-tile-link:focus-visible{outline:4px solid var(--band-ink);outline-offset:-8px;} .ds-badge{position:absolute;right:-14px;top:-18px;padding:8px 14px;background:var(--pink);border:var(--border) solid #141414;font-family:var(--font-display);font-size:0.875rem;text-transform:uppercase;transform:rotate(8deg);} .ds-tile-title{margin:0;font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:1.5rem;line-height:1.12;} .ds-tile-desc{margin:0;font-size:1.0625rem;line-height:1.45;font-weight:600;} .ds-tile-meta{margin:auto 0 0;font-size:0.8125rem;font-weight:900;letter-spacing:0.06em;text-transform:uppercase;}"
+      "description": "New drops card on the ink band, tinted by topic, with the New! badge on the newest.",
+      "html": "<div class=\"ds-band\"><article class=\"ds-tile ds-yellow\"><a class=\"ds-tile-link\" href=\"#\"><span class=\"ds-badge\">New!</span><h3 class=\"ds-tile-title\">How I sold Ace Trace</h3><p class=\"ds-tile-desc\">From a solo golf app to an acquisition.</p><p class=\"ds-tile-meta\">Mar 2025 · 8 min</p></a></article></div>",
+      "css": ":host{--bg:#fff7fa;--surface:#ffffff;--ink:#141414;--muted:#4f4a4d;--line:#141414;--hairline:rgba(20,20,20,0.12);--hard:#141414;--fixed-ink:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--font-display:'Inter Tight','Inter',ui-sans-serif,system-ui,sans-serif;--font:'Inter',ui-sans-serif,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;--border:2px;--radius:8px;--radius-sm:6px;--shadow:3px 3px 0 var(--hard);--shadow-lg:6px 6px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);display:block;font-family:var(--font);color:var(--ink);} .ds-blue{--tone-strong:var(--blue);} .ds-pink{--tone-strong:var(--pink);} .ds-teal{--tone-strong:var(--teal);} .ds-yellow{--tone-strong:var(--yellow);} .ds-blue,.ds-pink,.ds-teal,.ds-yellow{--tone:color-mix(in srgb,var(--tone-strong) 16%,var(--bg));--on-tone:var(--ink);} .ds-band{--line:var(--band-ink);--hard:var(--pink);background:var(--band);padding:28px 24px;border-radius:var(--radius);} .ds-tile{position:relative;max-width:340px;background:var(--tone);color:var(--on-tone);border:var(--border) solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform 200ms var(--ease-out),box-shadow 200ms var(--ease-out);} .ds-tile:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--hard);} .ds-tile-link{display:flex;flex-direction:column;gap:12px;min-height:260px;padding:24px 22px 20px;color:inherit;text-decoration:none;} .ds-tile-link:focus-visible{outline:4px solid var(--band-ink);outline-offset:-8px;} .ds-badge{position:absolute;right:14px;top:-14px;padding:4px 10px;background:var(--yellow);color:#141414;border:var(--border) solid #141414;border-radius:var(--radius-sm);font-family:var(--font-display);font-weight:700;font-size:0.8125rem;} .ds-tile-title{margin:0;font-family:var(--font-display);font-weight:700;letter-spacing:-0.035em;font-size:1.5rem;line-height:1.15;} .ds-tile-desc{margin:0;font-size:1.0625rem;line-height:1.5;font-weight:500;} .ds-tile-meta{margin:auto 0 0;font-family:var(--font-mono);font-size:0.8125rem;font-weight:500;}"
     },
     {
       "name": "Lede Card",
       "kind": "card",
       "refersTo": "lede-card",
-      "description": "Hero intro paragraph on paper with a coloured hard shadow.",
-      "html": "<p class=\"ds-lede\">Built and sold Ace Trace (6,000 paying subscribers). Now shipping agentic systems from Barcelona.</p>",
-      "css": ":host{--bg:#fff1f6;--surface:#ffffff;--ink:#141414;--line:#141414;--hard:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--purple:#8b5cf6;--font-display:'Rubik Mono One','Rubik',ui-sans-serif,system-ui,sans-serif;--font:'Rubik',ui-sans-serif,system-ui,sans-serif;--border:3px;--border-bold:4px;--shadow:6px 6px 0 var(--hard);--shadow-lg:10px 10px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-lede{max-width:34em;margin:0;padding:18px 22px;background:var(--surface);color:var(--ink);border:var(--border) solid var(--line);box-shadow:8px 8px 0 var(--purple);font-family:var(--font);font-size:1.1875rem;line-height:1.5;}"
+      "description": "Hero intro paragraph on paper with a hairline edge.",
+      "html": "<p class=\"ds-lede\">I lead AI Labs at Fairmarkit, where we build AI agents for procurement teams.</p>",
+      "css": ":host{--bg:#fff7fa;--surface:#ffffff;--ink:#141414;--muted:#4f4a4d;--line:#141414;--hairline:rgba(20,20,20,0.12);--hard:#141414;--fixed-ink:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--font-display:'Inter Tight','Inter',ui-sans-serif,system-ui,sans-serif;--font:'Inter',ui-sans-serif,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;--border:2px;--radius:8px;--radius-sm:6px;--shadow:3px 3px 0 var(--hard);--shadow-lg:6px 6px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);display:block;font-family:var(--font);color:var(--ink);} .ds-lede{max-width:35em;margin:0;padding:18px 22px;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius);font-size:1.125rem;line-height:1.55;}"
     },
     {
       "name": "Booking Panel",
       "kind": "custom",
       "refersTo": "book-panel",
-      "description": "Closing yellow call to action with primary and white buttons.",
-      "html": "<section class=\"ds-book\"><div><h2 class=\"ds-book-title\">Book a consultation</h2><p class=\"ds-book-copy\">Schedule a 1-hour call to discuss your project.</p></div><div class=\"ds-actions\"><a class=\"ds-btn ds-btn-primary\" href=\"#\">Work with me <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15\"/><path d=\"M13 6l6 6-6 6\"/></svg></a></div></section>",
-      "css": ":host{--bg:#fff1f6;--surface:#ffffff;--ink:#141414;--line:#141414;--hard:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--purple:#8b5cf6;--font-display:'Rubik Mono One','Rubik',ui-sans-serif,system-ui,sans-serif;--font:'Rubik',ui-sans-serif,system-ui,sans-serif;--border:3px;--border-bold:4px;--shadow:6px 6px 0 var(--hard);--shadow-lg:10px 10px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 24px;border:var(--border) solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--font);font-weight:900;font-size:1.0625rem;line-height:1.2;text-decoration:none;box-shadow:var(--shadow);transition:transform 220ms var(--spring),box-shadow 220ms var(--spring);cursor:pointer;} .ds-btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--hard);} .ds-btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--hard);} .ds-btn:focus-visible{outline:4px solid var(--blue);outline-offset:3px;} .ds-book{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 48px;padding:40px;background:var(--yellow);color:#141414;border:var(--border-bold) solid #141414;box-shadow:var(--shadow-lg);font-family:var(--font);} .ds-book-title{margin:0;font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:2.5rem;line-height:1;letter-spacing:-0.02em;} .ds-book-copy{margin:12px 0 0;max-width:46ch;font-weight:600;} .ds-actions{display:flex;flex-wrap:wrap;gap:16px;} .ds-btn-primary{background:var(--blue);color:#fff;border-color:#141414;} .ds-btn-white{background:#fff;color:#141414;border-color:#141414;}"
+      "description": "Closing call to action on a pale yellow tint with the ink primary button.",
+      "html": "<section class=\"ds-book ds-yellow\"><div><h2 class=\"ds-book-title\">Book a consultation</h2><p class=\"ds-book-copy\">Schedule a 1-hour call to discuss your project.</p></div><a class=\"ds-btn ds-btn-primary\" href=\"#\">Work with me <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></section>",
+      "css": ":host{--bg:#fff7fa;--surface:#ffffff;--ink:#141414;--muted:#4f4a4d;--line:#141414;--hairline:rgba(20,20,20,0.12);--hard:#141414;--fixed-ink:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--font-display:'Inter Tight','Inter',ui-sans-serif,system-ui,sans-serif;--font:'Inter',ui-sans-serif,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;--border:2px;--radius:8px;--radius-sm:6px;--shadow:3px 3px 0 var(--hard);--shadow-lg:6px 6px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);display:block;font-family:var(--font);color:var(--ink);} .ds-blue{--tone-strong:var(--blue);} .ds-pink{--tone-strong:var(--pink);} .ds-teal{--tone-strong:var(--teal);} .ds-yellow{--tone-strong:var(--yellow);} .ds-blue,.ds-pink,.ds-teal,.ds-yellow{--tone:color-mix(in srgb,var(--tone-strong) 16%,var(--bg));--on-tone:var(--ink);} .ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border:var(--border) solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-family:var(--font);font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;box-shadow:var(--shadow);transition:transform 180ms var(--ease-out),box-shadow 180ms var(--ease-out);cursor:pointer;} .ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--hard);} .ds-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--hard);} .ds-btn:focus-visible{outline:4px solid var(--blue);outline-offset:3px;} .ds-btn svg{transition:transform 220ms var(--spring);} .ds-btn:hover svg{transform:translateX(3px);} .ds-btn-primary{background:var(--ink);color:var(--bg);border-color:var(--ink);} .ds-book{display:flex;justify-content:space-between;align-items:center;gap:28px 48px;flex-wrap:wrap;padding:clamp(28px,4vw,48px);background:var(--tone);color:var(--on-tone);border:var(--border) solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg);} .ds-book-title{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4.5vw,3.25rem);line-height:1.05;letter-spacing:-0.035em;} .ds-book-copy{margin:12px 0 0;max-width:46ch;font-weight:500;}"
     },
     {
       "name": "Post List Row",
       "kind": "card",
       "refersTo": "post-list-row",
-      "description": "Archive row whose tone floods in on hover, with a geometric bullet and round arrow.",
-      "html": "<ol class=\"ds-rows\"><li class=\"ds-row\"><svg class=\"ds-bullet\" viewBox=\"0 0 40 40\" width=\"40\" height=\"40\" aria-hidden=\"true\"><circle cx=\"20\" cy=\"20\" r=\"17\"/></svg><div><p class=\"ds-meta\">Mar 24, 2025 · 4 min read</p><h3 class=\"ds-row-title\"><a href=\"#\">Vibe debugging with memes</a></h3></div><span class=\"ds-go\" aria-hidden=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15\"/><path d=\"M13 6l6 6-6 6\"/></svg></span></li></ol>",
-      "css": ":host{--bg:#fff1f6;--surface:#ffffff;--ink:#141414;--line:#141414;--hard:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--purple:#8b5cf6;--font-display:'Rubik Mono One','Rubik',ui-sans-serif,system-ui,sans-serif;--font:'Rubik',ui-sans-serif,system-ui,sans-serif;--border:3px;--border-bold:4px;--shadow:6px 6px 0 var(--hard);--shadow-lg:10px 10px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-rows{list-style:none;margin:0;padding:0;border-top:var(--border) solid var(--line);font-family:var(--font);color:var(--ink);} .ds-row{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) auto;column-gap:24px;align-items:start;padding:24px 16px 26px 12px;border-bottom:var(--border) solid var(--line);background-image:linear-gradient(var(--blue),var(--blue));background-size:0% 100%;background-repeat:no-repeat;transition:background-size 380ms var(--ease-out),color 200ms var(--ease-out);} .ds-row:hover,.ds-row:focus-within{background-size:100% 100%;color:#fff;} .ds-bullet{fill:var(--blue);stroke:var(--line);stroke-width:3;transition:transform 420ms var(--spring);} .ds-row:hover .ds-bullet{transform:rotate(90deg) scale(1.1);} .ds-meta{margin:0;font-size:0.875rem;font-weight:700;} .ds-row-title{margin:4px 0 0;font-size:1.875rem;font-weight:800;letter-spacing:-0.02em;line-height:1.12;} .ds-row-title a{color:inherit;text-decoration:none;} .ds-row-title a::after{content:'';position:absolute;inset:0;} .ds-row-title a:focus-visible{outline:4px solid var(--blue);outline-offset:3px;} .ds-go{align-self:center;width:52px;height:52px;display:grid;place-items:center;background:var(--yellow);color:#141414;border:var(--border) solid #141414;border-radius:50%;box-shadow:4px 4px 0 var(--hard);transition:transform 260ms var(--spring);} .ds-row:hover .ds-go{transform:translateX(6px) rotate(-8deg);} .ds-row:active .ds-go{transform:translateX(2px);}"
+      "description": "Archive row whose tint floods in from the left on hover.",
+      "html": "<ul class=\"ds-rows\"><li class=\"ds-row ds-blue\"><svg class=\"ds-bullet\" width=\"48\" height=\"48\" viewBox=\"0 0 40 40\" aria-hidden=\"true\"><circle cx=\"20\" cy=\"20\" r=\"14\"/></svg><div><p class=\"ds-meta\">Feb 2025 · 6 min</p><h3 class=\"ds-row-title\"><a href=\"#\">Rate limiting at scale</a></h3><p class=\"ds-desc\">What broke when traffic grew tenfold.</p></div><span class=\"ds-go\" aria-hidden=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></li></ul>",
+      "css": ":host{--bg:#fff7fa;--surface:#ffffff;--ink:#141414;--muted:#4f4a4d;--line:#141414;--hairline:rgba(20,20,20,0.12);--hard:#141414;--fixed-ink:#141414;--band:#141414;--band-ink:#fff1f6;--blue:#2d5bff;--pink:#ff5c8a;--teal:#00a396;--yellow:#ffd000;--font-display:'Inter Tight','Inter',ui-sans-serif,system-ui,sans-serif;--font:'Inter',ui-sans-serif,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;--border:2px;--radius:8px;--radius-sm:6px;--shadow:3px 3px 0 var(--hard);--shadow-lg:6px 6px 0 var(--hard);--spring:cubic-bezier(0.34,1.56,0.64,1);--ease-out:cubic-bezier(0.16,1,0.3,1);display:block;font-family:var(--font);color:var(--ink);} .ds-blue{--tone-strong:var(--blue);} .ds-pink{--tone-strong:var(--pink);} .ds-teal{--tone-strong:var(--teal);} .ds-yellow{--tone-strong:var(--yellow);} .ds-blue,.ds-pink,.ds-teal,.ds-yellow{--tone:color-mix(in srgb,var(--tone-strong) 16%,var(--bg));--on-tone:var(--ink);} .ds-rows{list-style:none;margin:0;padding:0;border-top:var(--border) solid var(--line);} .ds-row{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) auto;column-gap:24px;align-items:start;padding:24px 16px 26px 12px;border-bottom:var(--border) solid var(--line);background-image:linear-gradient(var(--tone),var(--tone));background-size:0% 100%;background-repeat:no-repeat;transition:background-size 380ms var(--ease-out);} .ds-row:hover,.ds-row:focus-within{background-size:100% 100%;} .ds-bullet{margin-top:4px;fill:var(--tone-strong);stroke:var(--line);stroke-width:2;} .ds-meta{margin:0;font-family:var(--font-mono);font-size:0.8125rem;font-weight:500;color:var(--muted);} .ds-row-title{margin:4px 0 0;font-family:var(--font-display);font-size:1.75rem;font-weight:700;letter-spacing:-0.03em;line-height:1.15;} .ds-row-title a{color:inherit;text-decoration:none;} .ds-row-title a::after{content:'';position:absolute;inset:0;} .ds-row-title a:focus-visible{outline:4px solid var(--blue);outline-offset:3px;} .ds-desc{margin:8px 0 0;font-size:1.0625rem;line-height:1.5;} .ds-go{align-self:center;width:44px;height:44px;display:grid;place-items:center;border:var(--border) solid var(--line);border-radius:50%;transition:transform 200ms var(--ease-out),background-color 200ms var(--ease-out);} .ds-row:hover .ds-go{transform:translateX(4px);background:var(--ink);color:var(--bg);}"
     }
   ],
   "narrative": {
-    "northStar": "Memphis Pop",
-    "overview": "**Creative North Star: \"Memphis Pop\"**\n\nAn 80s Memphis pop room built for one person: loud flat colour, hard ink outlines, offset shadows with no blur, and geometric confetti (squiggle, zigzag, circle, triangle, cross, stripes) that pops in on load. The loudness carries a real photo of Alex and real numbers, so the builder reads as a confident, playful person who ships. Everything is drawn like a sticker sheet: square-cornered slabs, tilted badges, colour blocks that sit on a pink-cream ground with an ink dot grid.\n\nThe dark theme is the night club: the same sticker sheet switched onto an ink floor, with cream outlines and hot pink shadows. Nothing is redrawn for dark; the theme only swaps the custom properties that outlines, shadows and grounds read from.\n\nThe world rejects the dark dev-portfolio, the austere résumé, and agency gloss (slick gradients, soft shadows, stock imagery).",
+    "northStar": "The Pink-Marker Build Log",
+    "overview": "A builder's working notebook, kept neat: a blush ground, ink type set tight in Inter Tight, data written in JetBrains Mono, and one pink marker that underlines what matters. Colour arrives as pale topic tints with a saturated edge, never as a flood. Memphis survives as small things: 2px ink outlines, 6 to 8px corners, short zero-blur offset shadows and a few saturated stickers (the logo tiles, photo badges, the \"Rolled back\" stamp). The real photo of Alex and real numbers carry the page; the styling stays calm enough to read like a technical studio.\n\nThe dark theme is the night club: the same notebook on an ink floor, with soft cream outlines and hot pink shadows. Nothing is redrawn for dark; the theme swaps the custom properties that grounds, outlines, shadows and tints read from, and the tints re-mix themselves against the dark ground.\n\nMotion is for story, not decoration. The hero marker draws in, the logo folds its name into an \"AI\" plate, the Ace Trace saga marker travels between posts, the \"Rolled back\" stamp slaps down as you scroll, and on the 404 a detector box hunts the page for a golf ball. Everything else holds still.\n\nThe world rejects the loud sticker sheet it grew out of (caps display type, tilted cards, confetti everywhere), the dark dev-portfolio, the austere résumé, and agency gloss (gradients, blurred shadows, glass, stock imagery).",
     "keyCharacteristics": [
-      "Pink-cream ground with an ink dot grid behind hero areas; ink bands for featured content and the footer.",
-      "Every filled shape carries an ink outline (3px, 4px on large slabs) and, when it lifts, a zero-blur offset shadow.",
-      "Four tone colours (blue, pink, teal, yellow) fill topics, tiles, roles and stickers; purple is reserved for shadows and shapes.",
-      "Rubik Mono One in uppercase for display; Rubik at heavy weights for everything a person reads.",
-      "Springy motion: things pop, tilt and lift; reduced motion turns all of it off."
+      "Blush ground (#fff7fa) with a faint dot grid on page heads; ink bands for New drops and the footer.",
+      "Three type voices: Inter Tight 700 in sentence case for headings, Inter for reading and controls, JetBrains Mono 500 for dates, tags, periods and other data.",
+      "Topic colour as a 16% tint fill with a saturated 2px edge; saturated fills only on small stickers.",
+      "One 2px outline weight, 8px corners on containers and 6px on small stickers.",
+      "Short zero-blur offset shadows (3px, 6px, 10px on photos); springy easing only on small story moves; reduced motion removes all of it."
     ],
     "rules": [
       {
-        "name": "The Tone Pair Rule",
-        "body": "Colour fills come only from the `.tone-*` classes, which set `--tone` and its paired `--on-tone`: blue takes white (#ffffff), pink, teal and yellow take ink (#141414), and `tone-plain` falls back to surface and ink. Never set text on a Memphis colour without its pair.",
+        "name": "The Tint Not Fill Rule",
+        "body": "Topic colour reaches a surface only through a `.tone-*` class, which sets `--tone-strong` (the saturated colour, for borders, bullets, bars and dots), `--tone` (`color-mix(in srgb, var(--tone-strong) 16%, var(--bg))`) for the fill, and `--on-tone`, which is always `--ink`. `tone-plain` uses surface and `--line`. Saturated fills are kept for small stickers: logo tiles, photo badges, the \"New!\" badge, the current period, the stamp, the detector tag and `.button-sun`.",
         "section": "colors"
       },
       {
         "name": "The Topic Owns Its Colour Rule",
-        "body": "Topics map to tones in `src/lib/topics.ts`: AI is blue, Startups pink, Hackathons teal, Ace Trace yellow. A post takes the tone of its first topic (pink when it has none), and that tone colours its tile, list row hover, post header, h2 bars and prev/next cards. Sequences without a topic (years, career stops, roles, skills) cycle blue, pink, teal, yellow via `toneAt`.",
+        "body": "Topics map to tones in `src/lib/topics.ts`: AI is blue, Startups pink, Hackathons teal, Ace Trace yellow. A post takes the tone of its first topic, and that tone tints its tile, list row hover, post header, h2 bar and prev/next cards. Sequences without a topic (years, roles, skills) cycle blue, pink, teal, yellow via `toneAt`.",
         "section": "colors"
       },
       {
         "name": "The Fixed Ink Rule",
-        "body": "Outlines on tone fills, stickers and the photo frames stay ink (#141414) in both themes; only outlines on the ground (`var(--line)`) flip to cream in the night club.",
+        "body": "Text and outlines on a saturated sticker, and the outlines of photos, stay ink (#141414, `--fixed-ink`) in both themes; outlines on the ground (`var(--line)`) flip to Night line in the night club.",
         "section": "colors"
       },
       {
-        "name": "The Caps For Shouting Rule",
-        "body": "Rubik Mono One is for headings, stickers and short titles only. Anything longer than a tile title, and every paragraph, is set in Rubik.",
+        "name": "The Three Voices Rule",
+        "body": "Headings speak in Inter Tight 700, sentence case; reading and controls in Inter; anything that is data (a date, tag, period, count, score) in JetBrains Mono. Never set headings in caps and never set paragraphs in mono.",
         "section": "typography"
       },
       {
@@ -620,32 +768,41 @@
         "section": "layout"
       },
       {
-        "name": "The Hard Shadow Rule",
-        "body": "Every shadow is an offset with 0 blur and a flat colour. Elements lift by moving up-left as their shadow grows, and press by moving down-right as it shrinks.",
+        "name": "The Small Offset Rule",
+        "body": "Every shadow is a zero-blur offset in a flat colour, 6px or less on components and 10px only on the two portraits. Elements lift by moving up-left as their shadow grows and press by moving down-right as it shrinks.",
         "section": "elevation"
       },
       {
-        "name": "The Ink Outline Rule",
-        "body": "Every filled shape, card, photo and control carries an ink outline. A colour block without an outline is unfinished.",
+        "name": "The Two Radii Rule",
+        "body": "Containers are 8px, stickers are 6px, round things are 50%. A new component picks one of those three.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Story Tilt Rule",
+        "body": "Nothing rests at an angle except story props: the \"Rolled back\" stamp (-12deg) and its archived screens (±7deg), the saga finish flag (-4deg), and the detector's found tag (-3deg). Cards, chips, badges, photos and text are always level.",
         "section": "shapes"
       }
     ],
     "dos": [
-      "Do pull every colour fill from a `.tone-*` class so `--tone` and `--on-tone` stay paired.",
-      "Do give every filled element an ink outline: 3px (`--border`) on controls and stickers, 4px (`--border-bold`) on tiles, panels and photos.",
-      "Do cast shadows as zero-blur offsets: `--shadow` (6px 6px 0) or `--shadow-lg` (10px 10px 0), or a flat Memphis colour on paper cards.",
-      "Do re-scope `--line` and `--hard` on any new ink band instead of writing dark variants of components.",
-      "Do colour post surfaces by topic through `src/lib/topics.ts`, never by hand.",
-      "Do use `--spring` (cubic-bezier(0.34, 1.56, 0.64, 1)) for pops, tilts and lifts, `--ease-out` for fills and colour, and remove transforms and transitions under `prefers-reduced-motion`.",
-      "Do keep a radial ground-colour mask between the dot grid and any copy."
+      "**Do** colour every topic surface through a `.tone-*` class so the 16% `--tone` tint, the `--tone-strong` edge and the ink `--on-tone` stay together.",
+      "**Do** use one 2px outline (`--border`) and 1px `--hairline` for quiet edges.",
+      "**Do** round containers 8px (`--radius`), stickers 6px (`--radius-sm`) and round elements 50%.",
+      "**Do** set headings in Inter Tight 700, sentence case, tracked -0.035em to -0.045em, and every date, tag, period, year and count in JetBrains Mono 500.",
+      "**Do** cast shadows as zero-blur offsets: `--shadow` (3px 3px 0) or `--shadow-lg` (6px 6px 0), and 10px flat colour only on the portraits.",
+      "**Do** use the ink `.button-primary` for the main action and keep `.button-sun` for ink grounds.",
+      "**Do** re-scope `--line` and `--hard` on any new ink band instead of writing dark variants of components.",
+      "**Do** colour post surfaces by topic through `src/lib/topics.ts`, never by hand.",
+      "**Do** use `--ease-out` (cubic-bezier(0.16, 1, 0.3, 1)) for lifts, fills and colour, keep `--spring` (cubic-bezier(0.34, 1.56, 0.64, 1)) for small story moves (logo fold, arrows, the detector, the stamp tag), and remove transforms, transitions and view transitions under `prefers-reduced-motion`.",
+      "**Do** give every post image alt text and let the rehype plugin add lazy loading and intrinsic sizes."
     ],
     "donts": [
-      "Don't use blurred shadows, glows, glassmorphism or gradient fills; that is the agency gloss this world rejects.",
-      "Don't use corner radii other than 0, 999px pills and 50% circles.",
-      "Don't set white text on pink, teal or yellow, or any text on a purple fill.",
-      "Don't set paragraphs or long list titles in Rubik Mono One.",
-      "Don't rotate body text; tilt belongs to stickers, cards and highlight boxes.",
-      "Don't drift toward a dark dev-portfolio or a plain-text résumé; the night club keeps every colour block, outline and shape."
+      "**Don't** use blurred shadows, glows, glassmorphism or gradients that blend colours; that is the agency gloss this world rejects.",
+      "**Don't** fill a large surface with a saturated topic colour; large surfaces take the tint.",
+      "**Don't** use corner radii outside 8px, 6px and 50%, apart from the 2px ticks, 4px inline code, 14px phone screens and the 999px finding pills.",
+      "**Don't** set headings or labels in uppercase; the \"Rolled back\" stamp is the only caps on the site.",
+      "**Don't** tilt cards, chips, badges, photos or text; rotation belongs to the story props only.",
+      "**Don't** scatter geometric confetti outside the 404.",
+      "**Don't** drift back to the loud sticker sheet (outlines heavier than 2px, large shadows on every card, caps display type), or toward a dark dev-portfolio or a plain-text résumé."
     ]
   }
 }

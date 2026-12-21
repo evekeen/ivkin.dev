@@ -26,16 +26,8 @@ import { toneAt } from '../lib/topics';
     padding: 16px 16px 18px;
     background: var(--tone);
     color: var(--on-tone);
-    border: var(--border) solid var(--fixed-ink);
-    box-shadow: 5px 5px 0 var(--hard);
-  }
-
-  .stop:nth-child(odd) {
-    transform: rotate(-2deg);
-  }
-
-  .stop:nth-child(even) {
-    transform: rotate(2deg) translateY(10px);
+    border: var(--border) solid var(--tone-strong);
+    border-radius: var(--radius);
   }
 
   .stop:not(:last-child)::after {
@@ -44,18 +36,19 @@ import { toneAt } from '../lib/topics';
     right: -17px;
     top: 50%;
     width: 16px;
-    height: 4px;
+    height: 2px;
     background: var(--line);
   }
 
   .status-current {
-    outline: 3px dashed var(--line);
-    outline-offset: 6px;
+    outline: 2px dashed var(--line);
+    outline-offset: 5px;
+    border-radius: var(--radius);
   }
 
   .name {
     display: block;
-    font-weight: 900;
+    font-weight: 700;
     font-size: 1.0625rem;
     line-height: 1.2;
   }
@@ -63,10 +56,9 @@ import { toneAt } from '../lib/topics';
   .years {
     display: block;
     margin-top: 4px;
+    font-family: var(--font-mono);
     font-size: 0.8125rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: 500;
   }
 
   @media (max-width: 860px) {
@@ -82,10 +74,6 @@ import { toneAt } from '../lib/topics';
   @media (max-width: 480px) {
     .track {
       grid-template-columns: 1fr;
-    }
-
-    .stop:nth-child(even) {
-      transform: rotate(1deg);
     }
   }
 </style>

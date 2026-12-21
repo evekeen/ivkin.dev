@@ -1,11 +1,12 @@
 :root {
-  --bg: #fff1f6;
+  --bg: #fff7fa;
   --surface: #ffffff;
   --ink: #141414;
-  --muted: #4a4548;
+  --muted: #4f4a4d;
   --line: #141414;
+  --hairline: rgba(20, 20, 20, 0.12);
   --hard: #141414;
-  --dot: rgba(20, 20, 20, 0.9);
+  --dot: rgba(20, 20, 20, 0.12);
   --fixed-ink: #141414;
   --fixed-cream: #fff1f6;
   --band: #141414;
@@ -22,15 +23,17 @@
   --code-inline: #ffe2ec;
   --focus: #2d5bff;
 
-  --font-display: "Rubik Mono One", "Rubik", ui-sans-serif, system-ui, sans-serif;
-  --font: "Rubik", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --gutter: clamp(16px, 4vw, 56px);
   --page: 1280px;
   --read: 680px;
-  --border: 3px;
-  --border-bold: 4px;
-  --shadow: 6px 6px 0 var(--hard);
-  --shadow-lg: 10px 10px 0 var(--hard);
+  --border: 2px;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --shadow: 3px 3px 0 var(--hard);
+  --shadow-lg: 6px 6px 0 var(--hard);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -39,12 +42,13 @@
 
 :root.dark {
   --bg: #141414;
-  --surface: #222022;
+  --surface: #1f1d1f;
   --ink: #fff1f6;
   --muted: #cfc5ca;
-  --line: #fff1f6;
+  --line: #e9dfe4;
+  --hairline: rgba(255, 241, 246, 0.14);
   --hard: #ff5c8a;
-  --dot: rgba(255, 241, 246, 0.5);
+  --dot: rgba(255, 241, 246, 0.1);
   --band: #000000;
   --band-ink: #fff1f6;
   --band-muted: #cfc5ca;
@@ -153,9 +157,8 @@ a {
 
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
 
 .dots {
@@ -163,53 +166,66 @@ a {
   background-size: 26px 26px;
 }
 
-.tone-blue { --tone: var(--blue); --on-tone: #ffffff; }
-.tone-pink { --tone: var(--pink); --on-tone: var(--fixed-ink); }
-.tone-teal { --tone: var(--teal); --on-tone: var(--fixed-ink); }
-.tone-yellow { --tone: var(--yellow); --on-tone: var(--fixed-ink); }
-.tone-plain { --tone: var(--surface); --on-tone: var(--ink); }
+.tone-blue { --tone-strong: var(--blue); }
+.tone-pink { --tone-strong: var(--pink); }
+.tone-teal { --tone-strong: var(--teal); }
+.tone-yellow { --tone-strong: var(--yellow); }
+.tone-plain { --tone-strong: var(--line); }
+
+.tone-blue,
+.tone-pink,
+.tone-teal,
+.tone-yellow {
+  --tone: color-mix(in srgb, var(--tone-strong) 16%, var(--bg));
+  --on-tone: var(--ink);
+}
+
+.tone-plain {
+  --tone: var(--surface);
+  --on-tone: var(--ink);
+}
 
 .section-title {
   font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: uppercase;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 52px;
-  padding: 14px 24px;
+  min-height: 48px;
+  padding: 12px 22px;
   border: var(--border) solid var(--line);
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font);
-  font-weight: 900;
-  font-size: 1.0625rem;
+  font-weight: 600;
+  font-size: 1rem;
   line-height: 1.2;
   text-decoration: none;
-  box-shadow: 6px 6px 0 var(--hard);
-  transition: transform 220ms var(--spring), box-shadow 220ms var(--spring);
+  box-shadow: var(--shadow);
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
 .button:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0 var(--hard);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--hard);
 }
 
 .button:active {
-  transform: translate(4px, 4px);
-  box-shadow: 2px 2px 0 var(--hard);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--hard);
 }
 
 .button-primary {
-  background: var(--blue);
-  color: #ffffff;
-  border-color: var(--fixed-ink);
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
 }
 
 .button-sun {
@@ -230,13 +246,11 @@ a {
   max-width: 35em;
   padding: 18px 22px;
   background: var(--surface);
-  border: var(--border) solid var(--line);
-  font-size: 1.1875rem;
-  line-height: 1.5;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  font-size: 1.125rem;
+  line-height: 1.55;
 }
-
-.shadow-purple { box-shadow: 8px 8px 0 var(--purple); }
-.shadow-teal { box-shadow: 8px 8px 0 var(--teal); }
 
 .back-link {
   display: inline-flex;
@@ -246,9 +260,9 @@ a {
   padding: 6px 16px;
   background: var(--surface);
   color: var(--ink);
-  border: var(--border) solid var(--fixed-ink);
-  border-radius: 999px;
-  font-weight: 800;
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  font-weight: 600;
   font-size: 0.9375rem;
   text-decoration: none;
 }
@@ -256,26 +270,32 @@ a {
 .chip {
   display: inline-flex;
   align-items: center;
-  min-height: 34px;
-  padding: 4px 12px;
-  border: var(--border) solid var(--fixed-ink);
+  min-height: 32px;
+  padding: 4px 10px;
+  border: var(--border) solid var(--tone-strong);
+  border-radius: var(--radius-sm);
   background: var(--tone);
   color: var(--on-tone);
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-weight: 500;
   font-size: 0.8125rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   text-decoration: none;
   line-height: 1.1;
 }
 
+.chip-ink {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
 a.chip {
   min-height: 40px;
-  transition: transform 200ms var(--spring);
+  transition: transform 160ms var(--ease-out);
 }
 
 a.chip:hover {
-  transform: rotate(-3deg) scale(1.05);
+  transform: translateY(-1px);
 }
 
 @view-transition {
@@ -283,8 +303,8 @@ a.chip:hover {
 }
 
 ::view-transition-group(*) {
-  animation-duration: 420ms;
-  animation-timing-function: var(--spring);
+  animation-duration: 360ms;
+  animation-timing-function: var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
