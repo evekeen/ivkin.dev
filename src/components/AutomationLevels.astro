@@ -75,7 +75,7 @@ const LEVELS: readonly Level[] = [
         <p class="line"><b>Gives:</b> {level.gives}</p>
         <p class="line breaks"><b>Breaks:</b> {level.breaks}</p>
         {level.sections.length > 0 && (
-          <p class="line where">Below: {level.sections.map((section, at) => <>{at > 0 && ', '}<a href={section.href}>{section.label}</a></>)}</p>
+          <p class="line where">See: {level.sections.map((section, at) => <>{at > 0 && ', '}<a href={section.href}>{section.label}</a></>)}</p>
         )}
       </div>
     </li>
