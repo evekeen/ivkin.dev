@@ -1,0 +1,170 @@
+---
+interface SectionLink {
+  label: string;
+  href: string;
+}
+
+interface Level {
+  name: string;
+  how: string;
+  gives: string;
+  breaks: string;
+  status?: string;
+  sections: readonly SectionLink[];
+}
+
+const LEVELS: readonly Level[] = [
+  {
+    name: 'One task, run by skills',
+    how: 'A skill is a written procedure the agent follows. One writes the spec with you. One implements it in a loop until the goal is met. One reviews the code. One opens a PR with evidence and an explainer.',
+    gives: 'you review a PR, not a chat',
+    breaks: 'you sit and watch one agent work',
+    sections: [],
+  },
+  {
+    name: 'Many tasks in parallel',
+    how: 'The same skills, one session per task.',
+    gives: 'about 20 tasks move at once',
+    breaks: 'you are the message bus: 582 messages in 60 days',
+    sections: [{ label: 'The Problem', href: '#the-problem' }],
+  },
+  {
+    name: 'A coordinator',
+    how: 'One more agent watches the sessions, the PRs and CI, and tells the right worker what changed.',
+    gives: 'news finds its worker without you',
+    breaks: 'every question still lands on you: 53 a workday',
+    sections: [{ label: 'Idea 4', href: '#idea-4-count-the-chases' }],
+  },
+  {
+    name: 'Rules and a knowledge base',
+    how: 'The coordinator answers from what you already said, lets workers do what can be undone, and asks you about the rest.',
+    gives: '36 questions a workday, and better ones',
+    breaks: 'it makes the same mistake again tomorrow',
+    sections: [
+      { label: 'Ideas 1', href: '#idea-1-batch-the-human' },
+      { label: '2', href: '#idea-2-options-and-a-recommendation-are-enough' },
+      { label: '3', href: '#idea-3-give-it-a-knowledge-base-and-it-will-use-it' },
+      { label: '5', href: '#idea-5-it-knows-me-by-now' },
+    ],
+  },
+  {
+    name: 'It learns while it runs',
+    how: 'Every correction is logged. In the evening it proposes at most three changes to its own rules. Nothing changes until you approve it.',
+    gives: 'you correct it once, not every week',
+    breaks: 'it only knows the work you started yourself',
+    sections: [{ label: "The Supervisor Has the Workers' Bugs", href: '#the-supervisor-has-the-workers-bugs' }],
+  },
+  {
+    name: 'It works with the people around you',
+    how: 'It reads what colleagues ask you in Slack and drafts the answers. It drafts the nudges when you wait for them. You press send. The next step is taking tasks from Linear by itself, and I have not built that yet.',
+    gives: 'nobody waits for you to notice a message',
+    breaks: 'it is still one person’s setup',
+    status: 'half built',
+    sections: [{ label: 'Three Ways to Build This', href: '#three-ways-to-build-this' }],
+  },
+];
+---
+
+<ol class="levels">
+  {LEVELS.map((level, index) => (
+    <li>
+      <span class="number" aria-hidden="true">{index + 1}</span>
+      <div class="body">
+        <p class="name">{level.name}{level.status && <span class="chip tone-yellow status">{level.status}</span>}</p>
+        <p class="how">{level.how}</p>
+        <p class="line"><b>Gives:</b> {level.gives}</p>
+        <p class="line breaks"><b>Breaks:</b> {level.breaks}</p>
+        {level.sections.length > 0 && (
+          <p class="line where">Below: {level.sections.map((section, at) => <>{at > 0 && ', '}<a href={section.href}>{section.label}</a></>)}</p>
+        )}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .levels.levels {
+    margin-block: 32px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .levels > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 18px;
+    margin: 0;
+    padding-bottom: 26px;
+  }
+
+  .levels > li:last-child {
+    padding-bottom: 0;
+  }
+
+  .levels > li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 19px;
+    top: 40px;
+    bottom: 0;
+    border-left: 2px solid var(--pink);
+  }
+
+  .number {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: color-mix(in srgb, var(--blue) 16%, var(--bg));
+    border: var(--border) solid var(--blue);
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .body {
+    display: grid;
+    gap: 6px;
+  }
+
+  .name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    min-height: 40px;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .status {
+    min-height: 26px;
+    padding-block: 2px;
+  }
+
+  .how {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .line {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .breaks {
+    justify-self: start;
+    padding: 2px 10px;
+    background: color-mix(in srgb, var(--pink) 16%, var(--bg));
+    border-radius: var(--radius-sm);
+  }
+
+  .where {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+</style>

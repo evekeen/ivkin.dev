@@ -1,13 +1,16 @@
 ---
 title: "Agents Scale. My Attention Doesn't"
 date: 2026-12-23T10:00:00+01:00
-description: "I built an agent to manage my other agents. Five of my design ideas lost to reality in a month. Here is what survived, how it compares with a prose-only version and a software factory, and a 30-minute starter kit"
+description: "Six levels of automating your work with agents, five of my design ideas that lost to reality in a month, and a 30-minute starter kit"
 tags: ["ai", "agents", "claude-code", "productivity"]
 image: /images/cos-header.jpg
 ---
 
 import AnswerTimes from '../../components/AnswerTimes.astro';
 import AnswerLadder from '../../components/AnswerLadder.astro';
+import AutomationLevels from '../../components/AutomationLevels.astro';
+
+export const linesOfPython = '7,500';
 
 **A colleague asked my agent to stop using semicolons. It took 223 lines of code.**
 
@@ -34,7 +37,15 @@ So I built one more agent whose only job is routing. A script with no LLM in it 
 
 ![A crowd of small robots waves question marks while a tall robot in a bow tie holds them back and passes one card to a person at a desk](/images/cos-header.jpg)
 
-I had good ideas about how this should work. Five of them lost.
+# Six Levels of Automating Work
+
+A coordinator is not the first thing to build. There are several levels, and each one works until something breaks. Mostly you. Find yours:
+
+<AutomationLevels />
+
+I'm on level five, with one foot on six. After that it stops being one person's assistant and becomes a team's factory, and that's a different thing to build.
+
+Most of this post is about levels three and four, because that's where I had good ideas about how it should work. Five of them lost.
 
 # Idea 1: "Batch the Human"
 
@@ -73,17 +84,6 @@ The agents did exactly what I asked. I had made the picture mandatory and the th
 
 Now a card must show **the thing being decided on**: the contract, the message or the list itself, not a summary of it.
 
-```json
-{
-  "title": "Send this reply to the customer?",
-  "door": "one-way",
-  "deciding_on": "Hi! The export is fixed, could you try it again?",
-  "options": ["send", "send without the ask", "don't send"],
-  "recommended": "send",
-  "would_switch_if": "the fix isn't on production yet"
-}
-```
-
 And a script can't tell a contract from a nice paragraph about a contract. So every one-way card goes to a **cold reader** first: another model with no tools and no history, which sees only what I would see. It has to quote the thing, word for word. No quote, and the card goes back to its author.
 
 | What was on the card | The reader found a contract |
@@ -92,7 +92,7 @@ And a script can't tell a contract from a nice paragraph about a contract. So ev
 | Only a summary of it | 0 of 20 |
 | No contract at all | 2 of 20 |
 
-That last row was **8 of 10** at first. The only fix was the order of the fields: when the options came last, the reader kept seeing contracts that weren't there. Same card, same model, different order.
+That last row was **8 of 10** at first. The only fix was the order of the fields: when the options came last, the reader kept seeing contracts that weren't there.
 
 # Idea 3: "Give It a Knowledge Base and It Will Use It"
 
@@ -163,7 +163,7 @@ While I was writing Python, two other answers to the same problem appeared.
 | What wakes it | a script, every 5 minutes | you | a ticket, a Slack message, an alert |
 | Who decides what's next | code, then an LLM | an LLM | a foreman LLM |
 | Where a lesson goes | a test or a refusal in a script | a dated line in `rules.md` | a PR to the factory config |
-| Size | 7,500 lines of Python, plus tests | 400 lines of markdown | a platform |
+| Size | {linesOfPython} lines of Python, plus tests | 400 lines of markdown | a platform |
 | Made for other people | no | yes, a shared skill | yes, in early access |
 | Measures itself | my questions and nudges | no | cost, quality, throughput |
 
@@ -180,7 +180,7 @@ I'm stealing two things from Warp: cost per ticket, and human touches per PR. Bu
 
 # Steal This: 30 Minutes, No Code
 
-Don't start with my 7,500 lines. Start with three files and one long-lived session.
+Don't start with my {linesOfPython} lines. Three files and one long-lived session take you from level two to level four.
 
 **1. `rules.md`.** Answer three questions (they come from my colleague's version, and they're better than what I started with):
 
@@ -216,23 +216,19 @@ Before you say "ready", "blocked" or "not approved", read the live state:
 the pull request, the pipeline, and the owning session's own messages.
 ```
 
-Run it for a week and write down every correction you type. **The first time, add a line to `rules.md`. The second time, write code.** That's how you find out which part of my 7,500 lines you need. It may be none.
+Run it for a week and write down every correction you type. **The first time, add a line to `rules.md`. The second time, write code.** That's how you find out which part of my {linesOfPython} lines you need. It may be none.
 
 # Lessons Learned
 
 After a month of being managed by my own agent:
 
-- **Answer once, in writing.** It's the cheapest way to get fewer questions, and it needs no framework.
+- **Climb one level at a time.** Move up when something breaks, not when you read a post like this one.
 
-- **Let it use your words, not its judgment.** 62% agreement is fine for a suggestion and terrible for a signature.
+- **Answer once, in writing.** It's the cheapest way to get fewer questions, and it needs no framework.
 
 - **Sort questions by whether you can undo them.** Not by importance. Everything is important to the agent that asks.
 
 - **Ask to see the thing, not a summary of the thing.** And let somebody who knows nothing check that it's there.
-
-- **Don't design a schedule for yourself.** Log when you really answer, then build around that.
-
-- **A tool it may use is a tool it won't use.** Attach the answer in code, then measure if anybody reads it.
 
 - **A reader should have no write tools.** What can't post can't be talked into posting.
 
