@@ -1,0 +1,104 @@
+---
+import type { Tone } from '../lib/topics';
+
+interface Rung {
+  source: string;
+  outcome: string;
+  detail: string;
+  tone: Tone;
+}
+
+const HUMAN_SENDS: readonly Rung[] = [
+  { source: 'Its own judgment', outcome: 'it asks me', detail: 'I took its pick 116 of 188 times', tone: 'pink' },
+  { source: 'A draft in my voice', outcome: 'I press send', detail: '88 drafts, 32 dropped', tone: 'pink' },
+];
+
+const AGENT_SENDS: readonly Rung[] = [
+  { source: 'A position I wrote down', outcome: "another person's agent gets it", detail: 'only lines I marked [yes]', tone: 'yellow' },
+  { source: 'A question I already answered', outcome: 'dropped', detail: 'my reply is already in the thread', tone: 'teal' },
+  { source: 'A rule I already gave', outcome: 'the worker gets a yes', detail: 'one answer, every session', tone: 'teal' },
+];
+---
+
+<figure class="ladder">
+  <figcaption>The answer ladder: more risk going up</figcaption>
+  <ul class="rungs">
+    {HUMAN_SENDS.map((rung) => (
+      <li class={`rung tone-${rung.tone}`}>
+        <span class="what"><b>{rung.source}</b> → {rung.outcome}</span>
+        <span class="detail">{rung.detail}</span>
+      </li>
+    ))}
+    <li class="line"><span>above this line, I decide</span></li>
+    {AGENT_SENDS.map((rung) => (
+      <li class={`rung tone-${rung.tone}`}>
+        <span class="what"><b>{rung.source}</b> → {rung.outcome}</span>
+        <span class="detail">{rung.detail}</span>
+      </li>
+    ))}
+  </ul>
+</figure>
+
+<style>
+  .ladder {
+    margin-block: 40px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    display: grid;
+    gap: 16px;
+  }
+
+  figcaption {
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  .ladder ul.rungs {
+    display: grid;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ladder .rungs > li {
+    margin: 0;
+  }
+
+  .rung {
+    display: grid;
+    gap: 4px;
+    padding: 12px 16px;
+    background: var(--tone);
+    color: var(--on-tone);
+    border: var(--border) solid var(--tone-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  .what {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  .detail,
+  .line {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+  }
+
+  .line::before,
+  .line::after {
+    content: "";
+    flex: 1;
+    border-top: 2px dashed var(--line);
+  }
+</style>
