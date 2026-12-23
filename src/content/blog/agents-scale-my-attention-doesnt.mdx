@@ -16,7 +16,7 @@ export const linesOfPython = '7,500';
 
 The agent writes messages in my name, and apparently I don't use semicolons. Fair. The first version of the check was 101 lines. Then it turned out that agents post through shell scripts, with heredocs, variables and files that another script wrote a second earlier. Five more commits and 80 minutes later I owned a small shell parser whose only job is punctuation.
 
-![A police line-up of punctuation marks: a robot with a clipboard points its pen at a handcuffed semicolon](/images/cos-semicolon.jpg)
+![Ten white humanoid robots lean over one red semicolon on a lab table with a caliper, a magnifying glass, a camera and barrier tape](/images/cos-semicolon.jpg)
 
 That is what running a chief of staff made of LLMs is like. The idea fits in one sentence. The rest of this post is the 223 lines.
 
@@ -35,7 +35,7 @@ Agents scale. My attention doesn't. I was the message bus.
 
 So I built one more agent whose only job is routing. A script with no LLM in it wakes up every 5 minutes, checks merge requests, CI, Slack and meeting notes, and writes events to a file. One long-lived Claude session reads the events. It points the right worker at the right problem, drafts my messages, and asks me what it can't settle. In its first month it got about **3,600** events and started **172** sessions.
 
-![A crowd of small robots waves question marks while a tall robot in a bow tie holds them back and passes one card to a person at a desk](/images/cos-header.jpg)
+![An endless row of white humanoid robots sit at desks, each with a finger up to ask something, while one person in a red sweater far down the hall talks to a single robot](/images/cos-header.jpg)
 
 # Six Levels of Automating Work
 
@@ -50,8 +50,6 @@ Most of this post is about levels three and four, because that's where I had goo
 # Idea 1: "Batch the Human"
 
 Questions were the real bottleneck: **53** a workday reached me. So every question became a card on one page, and the agent called me there twice a day, at 11:45 and 16:30. There is research behind batching notifications, and it looked great in the design doc.
-
-![A robot butler rings a bell and holds a tray of cards next to an empty chair, while a person walks away with a coffee](/images/cos-slots.jpg)
 
 Here is when I actually answered. Each dot is one decision:
 
@@ -78,7 +76,7 @@ So the next version had to open with the situation and a drawn example. The chec
 
 The same day a card asked me to approve the contract of a new tool. It had a drawing. It didn't have the contract.
 
-![A robot proudly unveils a painting of a flow diagram while hiding the actual document behind its back](/images/cos-contract.jpg)
+![Two robots unveil a huge landscape painting to a person who is ready to sign, and one of them stands on the contract with the red seal](/images/cos-contract.jpg)
 
 The agents did exactly what I asked. I had made the picture mandatory and the thing itself optional.
 
@@ -100,7 +98,7 @@ I record my calls. A nightly job turns them into a wiki: about 600 meetings, 700
 
 In 12 days it asked **zero times**. It searched the raw meeting notes 17 times instead, which the rules forbid.
 
-![A robot digs head-first in a pile of loose papers next to a tidy bookcase, where a small robot patiently holds out an open book](/images/cos-library.jpg)
+![Robots queue up to ask a tired person at a desk, and right behind them one red book sticks out of a wall of white books](/images/cos-library.jpg)
 
 A tool the agent *may* use is a tool it won't use. So I took the choice away. Now a script attaches the wiki's answer to the event before the agent sees it, and the agent must say what it did with it.
 
@@ -144,8 +142,6 @@ If the file doesn't cover it, the agent has to tag the sentence `[assumption]` a
 I log my corrections. In the first month it claimed something from stale state **11** times, stated an unchecked cause as fact **9** times, and said "ready" before the evidence landed **7** times.
 
 My favourite: it stopped a worker for acting without my approval. I had approved it. I had typed "go" in that worker's own terminal, and the supervisor hadn't looked there before calling the police.
-
-![A robot in a police cap stops a small worker robot that holds up its approval, while a person facepalms](/images/cos-police.jpg)
 
 These are exactly my workers' mistakes, one level up, with more confidence.
 
@@ -233,8 +229,6 @@ After a month of being managed by my own agent:
 - **A reader should have no write tools.** What can't post can't be talked into posting.
 
 - **Second correction, write code.** Even when it's about semicolons.
-
-![Small robots work quietly on a bench, the tall robot waters a plant, and a person reads a book with one card left on the desk](/images/cos-closing.jpg)
 
 ---
 
