@@ -1,0 +1,226 @@
+---
+import type { Tone } from '../lib/topics';
+
+interface Figure {
+  src: string;
+  width: number;
+  height: number;
+}
+
+interface Stop {
+  questions: readonly string[];
+  answer: string;
+  outcome: string;
+  figure: Figure;
+  tone: Tone;
+}
+
+const STOPS: readonly Stop[] = [
+  {
+    questions: ['push this review fix?', 'lease a test env?'],
+    answer: 'A rule I wrote',
+    outcome: 'The worker gets a yes, with the rule quoted',
+    figure: { src: '/images/cos-yes.webp', width: 160, height: 400 },
+    tone: 'teal',
+  },
+  {
+    questions: ['is CI green yet?', 'did the reviewer reply?'],
+    answer: 'A check',
+    outcome: 'It looks it up and answers',
+    figure: { src: '/images/cos-check.webp', width: 271, height: 400 },
+    tone: 'teal',
+  },
+  {
+    questions: ['split this file in two?', 'rename this helper?'],
+    answer: 'It can be undone',
+    outcome: 'The worker goes ahead and tells me later',
+    figure: { src: '/images/cos-go.webp', width: 296, height: 400 },
+    tone: 'teal',
+  },
+  {
+    questions: ['approve this contract?', 'send this reply?'],
+    answer: 'None of these',
+    outcome: 'It waits for me',
+    figure: { src: '/images/cos-me.webp', width: 173, height: 400 },
+    tone: 'pink',
+  },
+];
+---
+
+<figure class="sorter">
+  <figcaption>Where a question goes: the first match wins</figcaption>
+  <ol class="stops">
+    {STOPS.map((stop) => (
+      <li class={`stop tone-${stop.tone}`}>
+        <span class="questions">
+          {stop.questions.map((question) => <span class="question">{question}</span>)}
+        </span>
+        <span class="answer">{stop.answer}</span>
+        <span class="outcome">{stop.outcome}</span>
+        <img src={stop.figure.src} width={stop.figure.width} height={stop.figure.height} alt="" loading="lazy" decoding="async" />
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .sorter {
+    margin-block: 40px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    display: grid;
+    gap: 16px;
+  }
+
+  figcaption {
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  .sorter ol.stops {
+    display: grid;
+    gap: 26px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sorter .stops > li {
+    margin: 0;
+  }
+
+  .stop {
+    position: relative;
+    display: grid;
+    grid-template-columns: 206px 150px 1fr 80px;
+    align-items: center;
+    column-gap: 22px;
+  }
+
+  .questions {
+    display: grid;
+    gap: 6px;
+  }
+
+  .question {
+    padding: 5px 9px;
+    background: var(--bg);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .answer {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-height: 66px;
+    padding: 8px 14px;
+    background: var(--tone);
+    color: var(--on-tone);
+    border: var(--border) solid var(--tone-strong);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+  }
+
+  .answer::before,
+  .answer::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 1px);
+    width: 22px;
+    border-top: 2px solid var(--tone-strong);
+  }
+
+  .answer::before {
+    right: 100%;
+  }
+
+  .answer::after {
+    left: 100%;
+  }
+
+  .stop:not(:last-child)::after {
+    content: "no match ↓";
+    position: absolute;
+    top: 100%;
+    left: 228px;
+    width: 150px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 26px;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .outcome {
+    padding-left: 8px;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .stop:last-child .outcome {
+    font-weight: 700;
+    font-size: 1.1875rem;
+  }
+
+  .sorter .stop img {
+    justify-self: center;
+    width: auto;
+    height: 108px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  @media (max-width: 760px) {
+    .sorter {
+      padding: 16px 14px;
+    }
+
+    .sorter ol.stops {
+      gap: 40px;
+    }
+
+    .stop {
+      grid-template-columns: 1fr 80px;
+      gap: 10px 12px;
+    }
+
+    .questions {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(auto-fit, minmax(190px, max-content));
+    }
+
+    .answer {
+      grid-column: 1;
+      min-height: 48px;
+    }
+
+    .outcome {
+      grid-column: 1;
+      padding-left: 0;
+    }
+
+    .sorter .stop img {
+      grid-area: 2 / 2 / span 2;
+    }
+
+    .answer::before,
+    .answer::after {
+      display: none;
+    }
+
+    .stop:not(:last-child)::after {
+      left: 0;
+      width: auto;
+      line-height: 40px;
+    }
+  }
+</style>

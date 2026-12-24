@@ -1,0 +1,234 @@
+---
+interface Day {
+  label: string;
+  answers: readonly string[];
+}
+
+interface Slot {
+  time: string;
+  start: number;
+}
+
+interface Dot {
+  left: number;
+  lift: number;
+  onSlot: boolean;
+}
+
+const DAY_START = 8 * 60;
+const DAY_END = 22 * 60;
+const SLOT_MINUTES = 45;
+const DOT_MINUTES = 18;
+
+const HOURS = [8, 12, 16, 20] as const;
+
+const DAYS: readonly Day[] = [
+  { label: 'Tue', answers: ['19:56'] },
+  { label: 'Wed', answers: ['10:19', '10:19', '10:29', '12:24', '13:44', '15:58'] },
+  {
+    label: 'Thu',
+    answers: [
+      '09:39', '14:11', '14:16', '14:17', '14:18', '14:20', '14:21', '14:29', '14:30', '14:33', '14:38', '14:42',
+      '15:05', '15:06', '15:07', '15:42', '16:34',
+    ],
+  },
+  {
+    label: 'Fri',
+    answers: [
+      '10:00', '10:00', '10:00', '10:01', '10:01', '10:02', '10:02', '11:24', '12:06', '12:06', '12:26', '12:27',
+      '12:54', '12:54', '14:52', '14:52', '14:53', '15:57', '15:59', '16:03', '21:00',
+    ],
+  },
+  { label: 'Mon', answers: ['10:31', '10:31', '10:31', '10:31', '10:46'] },
+];
+
+function minutes(time: string): number {
+  const [hour, minute] = time.split(':').map(Number);
+  if (hour === undefined || minute === undefined) {
+    throw new Error(`Bad time ${time}`);
+  }
+  return hour * 60 + minute;
+}
+
+const SLOTS: readonly Slot[] = ['11:45', '16:30'].map((time) => ({ time, start: minutes(time) }));
+
+function percent(minute: number): number {
+  return ((minute - DAY_START) / (DAY_END - DAY_START)) * 100;
+}
+
+function isOnSlot(minute: number): boolean {
+  return SLOTS.some(({ start }) => minute >= start && minute <= start + SLOT_MINUTES);
+}
+
+function dotsOf({ answers }: Day): Dot[] {
+  const lastInLane: number[] = [];
+  return answers.map(minutes).map((time) => {
+    const free = lastInLane.findIndex((earlier) => time - earlier >= DOT_MINUTES);
+    const lane = free === -1 ? lastInLane.length : free;
+    lastInLane[lane] = time;
+    const lift = Math.ceil(lane / 2) * (lane % 2 === 0 ? 1 : -1);
+    return { left: percent(time), lift, onSlot: isOnSlot(time) };
+  });
+}
+
+const rows = DAYS.map((day) => ({ label: day.label, dots: dotsOf(day) }));
+const dots = rows.flatMap((row) => row.dots);
+const onSlot = dots.filter((dot) => dot.onSlot).length;
+---
+
+<figure class="answer-times">
+  <figcaption>
+    <span class="title">When I was supposed to answer, and when I did</span>
+    <span class="legend">
+      <span class="key"><i class="band-key"></i>my slot</span>
+      <span class="key"><i class="dot on-slot"></i>answered in it: {onSlot}</span>
+      <span class="key"><i class="dot"></i>answered whenever: {dots.length - onSlot}</span>
+    </span>
+  </figcaption>
+  <div class="plot" role="img" aria-label={`${onSlot} of ${dots.length} answers landed within ${SLOT_MINUTES} minutes after a slot. Most came in bursts at 10:00 and 14:00.`}>
+    <div class="row head">
+      <span></span>
+      <span class="track">
+        {SLOTS.map(({ time, start }) => <span class="slot-label" style={`left: ${percent(start + SLOT_MINUTES / 2)}%`}>{time}</span>)}
+      </span>
+    </div>
+    {rows.map((row) => (
+      <div class="row">
+        <span class="day">{row.label}</span>
+        <span class="track lane">
+          {SLOTS.map(({ start }) => <span class="band" style={`left: ${percent(start)}%; width: ${percent(DAY_START + SLOT_MINUTES)}%`}></span>)}
+          {row.dots.map((dot) => <i class:list={['dot', { 'on-slot': dot.onSlot }]} style={`left: ${dot.left}%; --lift: ${dot.lift}`}></i>)}
+        </span>
+      </div>
+    ))}
+    <div class="row">
+      <span></span>
+      <span class="track axis">
+        {HOURS.map((hour) => <span class="hour" style={`left: ${percent(hour * 60)}%`}>{String(hour).padStart(2, '0')}:00</span>)}
+      </span>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .answer-times {
+    --dot-size: 9px;
+    margin-block: 40px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    display: grid;
+    gap: 18px;
+  }
+
+  figcaption {
+    display: grid;
+    gap: 8px;
+  }
+
+  .title {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+
+  .key,
+  .day,
+  .hour,
+  .slot-label {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+
+  .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    align-items: center;
+  }
+
+  .track {
+    position: relative;
+    height: 22px;
+    margin-inline: 10px 16px;
+  }
+
+  .lane {
+    height: 92px;
+  }
+
+  .lane::before {
+    content: "";
+    position: absolute;
+    inset: 50% -6px auto;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .band,
+  .band-key {
+    background: color-mix(in srgb, var(--teal) 28%, var(--surface));
+  }
+
+  .band {
+    position: absolute;
+    inset-block: 0;
+  }
+
+  .band-key {
+    width: 12px;
+    height: 14px;
+  }
+
+  .dot {
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border-radius: 50%;
+    background: var(--pink);
+    outline: 1px solid var(--fixed-ink);
+  }
+
+  .dot.on-slot {
+    background: var(--teal);
+  }
+
+  .lane .dot {
+    position: absolute;
+    top: 50%;
+    translate: -50% calc(-50% + var(--lift) * (var(--dot-size) + 1px));
+  }
+
+  .slot-label,
+  .hour {
+    position: absolute;
+    translate: -50% 0;
+  }
+
+  .hour {
+    top: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .answer-times {
+      --dot-size: 7px;
+      padding: 16px 12px;
+    }
+
+    .lane {
+      height: 74px;
+    }
+  }
+</style>

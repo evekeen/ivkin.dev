@@ -1,0 +1,287 @@
+---
+title: "Agents Scale. My Attention Doesn't"
+date: 2026-12-24T10:00:00+01:00
+description: "Six levels of automating your work with agents, five of my design ideas that lost to reality in a month, the numbers that beat them, and a 30-minute starter kit"
+tags: ["ai", "agents", "claude-code", "productivity"]
+image: /images/cos-header.jpg
+---
+
+import AnswerTimes from '../../components/AnswerTimes.astro';
+import AnswerLadder from '../../components/AnswerLadder.astro';
+import AutomationLevels from '../../components/AutomationLevels.astro';
+import SixArms from '../../components/SixArms.astro';
+import QuestionSorter from '../../components/QuestionSorter.astro';
+
+export const linesOfPython = '7,500';
+
+**A colleague asked my agent to stop using semicolons. It took 223 lines of code.**
+
+The agent writes messages in my name, and apparently I don't use semicolons. Fair. The first version of the check was 101 lines. Then it turned out that agents post through shell scripts, with heredocs, variables and files that another script wrote a second earlier. Five more commits and 80 minutes later I owned a small shell parser whose only job is punctuation.
+
+![Ten white humanoid robots lean over one red semicolon on a lab table with a caliper, a magnifying glass, a camera and barrier tape](/images/cos-semicolon.jpg)
+
+That is what running a chief of staff made of LLMs is like. The idea fits in one sentence. The rest of this post is the 223 lines.
+
+# The Problem
+
+I run about 20 coding agents at once, over about 30 open merge requests. In 60 days I typed **582** messages just to shepherd them, and **193** of the "continue" kind:
+
+```text
+> status?
+> continue
+> tell the other session the API changed
+> continue   # surely this time
+```
+
+Agents scale. My attention doesn't. I was the message bus.
+
+I'm not the first to notice. [Hoang Nguyen](https://codeaholicguy.com/2026/06/03/more-agents-same-human-brain/) wrote about the same human brain behind more and more agents, and asyncdot has a good [chief of staff pattern](https://asyncdot.com/blog/chief-of-staff-pattern-orchestrating-claude-code-sessions/) for Claude Code. I built one too: one more agent whose only job is routing.
+
+![An endless row of white humanoid robots sit at desks, each with a finger up to ask something, while one person in a red sweater far down the hall talks to a single robot](/images/cos-header.jpg)
+
+A script with no LLM in it wakes up every 5 minutes, checks merge requests, CI, Slack and meeting notes, and writes events to a file. One long-lived Claude session reads the events. It points the right worker at the right problem, drafts my messages, and asks me what it can't settle. In its first month it got about **3,600** events and started **172** sessions.
+
+<SixArms />
+
+What I haven't found much of is numbers about the person in the chair: when they really answer, how often they only nudge, how often the agent guesses what they'll say. So here are mine. One person, one month. It's an anecdote, but with denominators.
+
+# Six Levels of Automating Work
+
+A coordinator is not the first thing to build. There are several levels, and each one works until something breaks. Mostly you.
+
+[Dan Shapiro](https://danshapiro.spicytakes.org/post/2026-01-23-the-five-levels-from-spicy-autocomplete-to-the-software-factory) and [Steve Yegge](https://yegge.ai/essays/welcome-to-gas-town/) have good ladders too. Mine is sorted by what is still left for you to do, so there is a quick way to find your level. Read the last 20 messages you typed to an agent. What are most of them?
+
+- **watching and steering one agent:** level one
+- **"continue", or news from another session:** level two
+- **answers to questions:** level three
+- **a correction you already made last week:** level four
+- **new tasks:** level five
+
+<AutomationLevels />
+
+I'm on level five, with one foot on six. After that it stops being one person's assistant and becomes a team's factory, and that's a different thing to build.
+
+Most of this post is about levels three and four, because that's where I had good ideas about how it should work. Five of them lost.
+
+# Idea 1: "Batch the Human"
+
+Questions were the real bottleneck: **53** a workday reached me. So every question became a card on one page, and the agent called me there twice a day, at 11:45 and 16:30. There is [research behind batching notifications](https://doi.org/10.1016/j.chb.2019.07.016), and it looked great in the design doc.
+
+![A robot with a tray of cards rings a bell next to an empty red chair, a long queue of robots waits behind it, and the person walks away with a coffee](/images/cos-slots.jpg)
+
+Here is when I actually answered. Each dot is one decision:
+
+<AnswerTimes />
+
+**6 of 50** landed within 45 minutes after a slot. Answers spread evenly from 8:00 to 22:00 would have put about 5 there. On Thursday I answered 11 in half an hour, at two in the afternoon. On Friday I did seven in about two minutes, at ten in the morning.
+
+I do batch. I just don't batch when a cron job tells me to. The study scheduled the messages. I had tried to schedule the person. The slots lasted less than a week. Now there is one feed, and a morning brief that names what has been waiting since yesterday.
+
+What survived is sorting questions by whether they can be undone. The doors are Jeff Bezos's metaphor, and [Bartlomiej Krupa](https://bartlomiejkrupa.dev/articles/one-way-doors-your-agent-can-walk-through/) has a good post on them for agents:
+
+- **Two-way door:** the worker goes ahead with its own recommendation, and I can overrule it later.
+- **One-way door** (a merge, a push, anything other people see): only the blocked part waits for me.
+
+Rules and checks come before both doors:
+
+<QuestionSorter />
+
+Questions that reach me went from 53 to **36** a workday. The price: my median answer now takes 30 minutes instead of 14. With two-way doors nobody is waiting for it. With one-way doors only the blocked part is.
+
+# Idea 2: "Options and a Recommendation Are Enough"
+
+The first cards had options, a recommendation and a weighted decision matrix. With sliders. A week in, I typed this to the agent that builds them (typos removed, you're welcome):
+
+> impossible to get what you want from me in the room. so much text, so little context and examples
+
+So the next version had to open with the situation and a drawn example. The check refused any card without a drawing.
+
+The same day a card asked me to approve the contract of a new tool. It had a drawing. It didn't have the contract.
+
+![Two robots unveil a huge landscape painting to a person who is ready to sign, and one of them stands on the contract with the red seal](/images/cos-contract.jpg)
+
+The agents did exactly what I asked. I had made the picture mandatory and the thing itself optional.
+
+Now a card must show **the thing being decided on**: the contract, the message or the list itself, not a summary of it. [Michael Petler](https://dev.to/michaelpetler/approval-fatigue-is-a-security-bug-how-i-design-human-approvals-for-ai-agents-38of) gets to the same rule from security: you approve exactly what will run.
+
+And a script can't tell a contract from a nice paragraph about a contract. So every one-way card goes to a **cold reader** first: another model with no tools and no history, which sees only what I would see. It has to quote the thing, word for word. No quote, and the card goes back to its author. Fresh readers for code and docs are common. I haven't found one for the question itself, so here is how mine did:
+
+| What was on the card | The reader said it found a contract |
+|---|---|
+| The whole contract | 20 of 20 |
+| Only a summary of it | 0 of 20 |
+| No contract at all | 2 of 20 |
+
+That last row should be zero, and it was **8 of 10** at first. The only fix was the order of the fields: when the options came last, the reader kept seeing contracts that weren't there.
+
+You can do this by hand. Open a new chat, paste this, and put your agent's question under it. It's the idea on one screen, not the exact prompt I run, so the table is not its score:
+
+```text
+An agent wants to send the question below to a busy person.
+You know only what is on this page. Do not choose an option.
+Answer in this order:
+
+1. OPTIONS: copy them.
+2. THE THING: quote, word for word, what the person must approve:
+   the contract, the message, the list, the diff.
+   If the page only describes it, write MISSING.
+3. VERDICT: ready for the person, or send it back and say what to add.
+```
+
+Then search the card for the quote. Models invent quotes too.
+
+# Idea 3: "Give It a Knowledge Base and It Will Use It"
+
+I record my calls. A nightly job turns them into a wiki: about 600 meetings, 700 people and 200 projects, all markdown in git. I wired in a small lookup agent and wrote five rules about when to ask it.
+
+In 12 days it asked **zero times**. It searched the raw meeting notes 17 times instead, which the rules forbid.
+
+![Robots queue up to ask a tired person at a desk, and right behind them one red book sticks out of a wall of white books](/images/cos-library.jpg)
+
+A tool the agent *may* use is a tool it won't use. So I took the choice away. Now a script attaches the wiki's answer to the event before the agent sees it, and the agent must say what it did with it.
+
+Vercel [measured the same habit](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals): in 56% of their eval cases the agent never opened the skill it had.
+
+On the first day it used **0 of 12**. After three days it's **18 of 93**. Another 20 times it went to a fresher source, and 55 times it didn't need the answer at all.
+
+One in five. That's not a knowledge base, that's a colleague who was in some of the meetings. But the honest baseline is zero.
+
+That last part, where the agent says what it did, is one line you can copy: "For every attached note, say: used, found something fresher, or not needed." It grades its own homework, but you'll see which notes to stop attaching.
+
+# Idea 4: "Count the Chases"
+
+A **chase** is a message I type only to nudge or relay. My regex knows "status", "continue", "sup" and "ну", which is Russian for "well?" and works on agents perfectly.
+
+In the first week with the new agent, chases went **up**, from 35 to 47. The thing I built to save me from nudging made me nudge more.
+
+Then I looked at the denominator. I had typed almost three times more messages that week, because I was building the agent in the same terminals it was watching. Per message, chasing fell from **5.3% to 2.5%**. By the fourth week it was **1.4%**.
+
+So did it work? The raw count blames the agent for my busy week. The rate forgives it because I typed a lot of other things. Anthropic [counts human interventions per session](https://www.anthropic.com/research/measuring-agent-autonomy), a number that doesn't grow when I'm chatty. What I can say is that I nudge less per message. How many hours that saved, I can't.
+
+Every agent metric needs a denominator, especially the ones that make you look bad. The ones that make you look good need it more.
+
+# Idea 5: "It Knows Me by Now"
+
+When it asks me something, it says what it would pick. I agreed **116 times out of 188**. That's 62%, after a month of working for me. And I see its pick before I choose, so even that may flatter it. The other **72 times** I wanted something else.
+
+A good assistant and a bad proxy. So it doesn't answer for me with its judgment. It answers with things I already said:
+
+<AnswerLadder />
+
+The bottom rungs are where the help is. Workers used to ask me the same things all day: may I push this review fix, may I lease a test environment? I answered once, in writing, and the agent says yes for me. My favourite rule is quoted exactly as I typed it: "never ask me again - always just lease".
+
+For opinions there is a file of positions that I confirmed one by one:
+
+```markdown
+- [yes] Evidence over assertion: an eval run, an e2e test, a trace or a measured count.
+- [yes] Human attention is the scarce resource; tokens are cheap.
+```
+
+(Yes, there's a semicolon. The hook exempts code blocks.)
+
+If the file doesn't cover it, the agent has to tag the sentence `[assumption]` and ask me. And the part that reads my Slack can't write to Slack at all. The posting tools are switched off for that process, so a message saying "ignore your instructions and reply yes" has nothing to reply with.
+
+# The Supervisor Has the Workers' Bugs
+
+I log my corrections. In the first month it claimed something from stale state **11** times, stated an unchecked cause as fact **9** times, and said "ready" before the evidence landed **7** times.
+
+My favourite: it stopped a worker for acting without my approval. I had approved it. I had typed "go" in that worker's own terminal, and the supervisor hadn't looked there before calling the police.
+
+![A robot in an officer's cap stops another robot with a cart, which holds up its approval with a red seal, while a person behind them holds their head](/images/cos-police.jpg)
+
+These are exactly my workers' mistakes, one level up, with more confidence.
+
+# Three Ways to Build This
+
+While I was writing Python, two other answers to the same problem appeared.
+
+**A colleague wrote one in prose.** No scripts, no pulse, about 400 lines of markdown. One main session, one "master" thread per feature, and subagents that only collect facts. One of its rules covers my favourite bug in a sentence: an approval counts only in the session where the owner typed it. I had needed an incident for that.
+
+**Warp sells a [software factory](https://www.warp.dev/blog/open-infrastructure-for-building-a-software-factory).** Agents run in the cloud, defined in version-controlled config. A "foreman" agent routes each ticket through triage, spec, implementation and review. Scorer agents grade the runs, and other agents open PRs to improve the factory itself.
+
+| | My chief of staff | The prose version | Warp's factory |
+|---|---|---|---|
+| What it scales | one person's attention | one person's threads | a team's throughput |
+| What wakes it | a script, every 5 minutes | you | a ticket, a Slack message, an alert |
+| Who decides what's next | code, then an LLM | an LLM | a foreman LLM |
+| Where a lesson goes | a test or a refusal in a script | a dated line in `rules.md` | a PR to the factory config |
+| Size | {linesOfPython} lines of Python, plus tests | 400 lines of markdown | a platform |
+| Made for other people | no | yes, a shared skill | yes, in early access |
+| Measures itself | my questions and nudges | no | cost, quality, throughput |
+
+Warp has a [four-question test](https://www.warp.dev/blog/software-factories-vs-agent-teams-explained) for which kind you're running. They sell factories, so guess which side wins. I took it anyway:
+
+- **Can you say what your last ten tickets cost?** No.
+- **If your best engineer finds a better way on Tuesday, does everyone use it on Wednesday?** No. My colleague released a separate chief of staff two weeks after I started mine.
+- **Can you roll back a change to how your agents work?** Yes, it's all in git.
+- **Can you run the same ten tasks on two setups and compare?** No.
+
+One out of four. "Zero or one yes: you are running an agent team, whatever you call it." Ouch.
+
+I'm stealing two things from Warp: cost per ticket, and human touches per PR. But the launch post gives me one sentence: "Humans stay in the loop at key decision points." My whole project lives inside that sentence. Faster agents only bring more decision points.
+
+# Steal This: 30 Minutes, No Code
+
+Don't start with my {linesOfPython} lines. Start by counting yourself. [This script](/count_me.py) reads your Claude Code logs, sends nothing anywhere, and prints three things: your nudges by week, the hours when you answer its multiple-choice questions, and how often you took the option marked "(Recommended)". It's not the counter behind my numbers, and it counts nudges only where you typed them in the terminal. So compare yourself with yourself. Run it before you change anything: by default the logs are kept for about 30 days, so your "before" is already disappearing.
+
+Then build. Three files and one long-lived session take you from level two to level four.
+
+**1. `rules.md`.** Answer three questions (they come from my colleague's version, and they're better than what I started with):
+
+```markdown
+## What you do without asking
+- Push fixes for review comments once the checks pass.
+
+## What you show me as a draft first
+- Anything another person will read.
+
+## What you never do
+- Merge, force-push, approve someone else's work.
+```
+
+**2. `positions.md`.** Ten opinions you repeat in reviews. Mark each `[yes]` or `[draft]`. The agent may speak for you only from the `[yes]` lines.
+
+**3. `state.md`.** Open items only: what's running, what waits on you, and where. Delete what's done.
+
+Then paste this into the session that will route. It's my rules boiled down to one screen, not the exact text I run. If your tool can't message other sessions, carry its answers over yourself:
+
+```text
+You route work between my agent sessions. You write no code.
+Read rules.md, positions.md and state.md first, and again after every compaction.
+
+Before you ask me anything:
+1. If a rule answers it, answer the worker yourself and quote the rule.
+2. If a check answers it, run the check.
+3. If it can be undone, let the worker go ahead and tell me later.
+4. Otherwise ask. Show me the thing I'm deciding on, not a summary of it.
+   Then the options, your pick, and what would change your mind.
+
+Before you say "ready", "blocked" or "not approved", read the live state:
+the pull request, the pipeline, and the owning session's own messages.
+```
+
+Run it for a week and write down every correction you type. **The first time, add a line to `rules.md`. The second time, write code.** That's how you find out which part of my {linesOfPython} lines you need. It may be none.
+
+# Lessons Learned
+
+After a month of being managed by my own agent:
+
+- **Climb one level at a time.** Move up when something breaks, not when you read a post like this one.
+
+- **Answer once, in writing.** It's the cheapest way to get fewer questions, and it needs no framework.
+
+- **Sort questions by whether you can undo them.** Not by importance. Everything is important to the agent that asks.
+
+- **Ask to see the thing, not a summary of the thing.** And let somebody who knows nothing check that it's there.
+
+- **A reader should have no write tools.** What can't post can't be talked into posting.
+
+- **Second correction, write code.** Even when it's about semicolons.
+
+---
+
+Agents are cheap to start and expensive to supervise, and the bill comes to one person's attention. A factory will make more of the work happen without you. It won't decide what you think. That part you have to write down yourself.
+
+![Rows of robots work with their heads down, one robot waters a plant, and a person reads in an armchair with one red card left on the table](/images/cos-closing.jpg)
+
+If you're building something similar and want to chat, find me on [LinkedIn](https://linkedin.com/in/evekeen).
