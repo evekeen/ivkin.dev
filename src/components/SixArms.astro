@@ -6,22 +6,22 @@ interface Arm {
 }
 
 const COMES_IN: readonly Arm[] = [
-  { holds: 'phone', means: 'Slack', height: 21 },
+  { holds: 'phone', means: 'Slack', height: 9 },
   { holds: 'paper', means: 'Meeting notes', height: 43 },
-  { holds: 'magnifier', means: 'Merge requests and CI', height: 66 },
+  { holds: 'magnifier', means: 'Merge requests and CI', height: 73 },
 ];
 
 const GOES_OUT: readonly Arm[] = [
-  { holds: 'card', means: 'A question for me', height: 13 },
-  { holds: 'megaphone', means: 'News for the right worker', height: 40 },
-  { holds: 'stamp', means: 'A yes, if a rule covers it', height: 68 },
+  { holds: 'card', means: 'A question for me', height: 8 },
+  { holds: 'megaphone', means: 'News for the right worker', height: 38 },
+  { holds: 'stamp', means: 'A yes, if a rule covers it', height: 74 },
 ];
 ---
 
 <figure class="arms">
   <figcaption>What comes in, and what goes out</figcaption>
   <div class="scene">
-    <img src="/images/cos-arms.webp" width="900" height="716" alt="A calm pink octopus with a monocle and a bow tie holds a phone, a sheet of paper and a magnifying glass on one side, and a yellow card, a megaphone and a stamp on the other" loading="lazy" decoding="async" />
+    <img src="/images/cos-arms.webp" width="1000" height="657" alt="A white humanoid robot with six arms holds a phone, a sheet of paper and a magnifying glass on one side, and a red card, a megaphone and a stamp on the other" loading="lazy" decoding="async" />
     <ul class="side in" aria-label="Comes in">
       {COMES_IN.map((arm) => (
         <li style={`--at: ${arm.height}%`}><span class="holds">{arm.holds}</span><b>{arm.means}</b></li>
