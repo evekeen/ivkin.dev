@@ -8,33 +8,28 @@ interface Rung {
   tone: Tone;
 }
 
-const HUMAN_SENDS: readonly Rung[] = [
+const RUNGS: readonly Rung[] = [
   { source: 'Its own judgment', outcome: 'it asks me', detail: 'I took its pick 116 of 188 times', tone: 'pink' },
   { source: 'A draft in my voice', outcome: 'I press send', detail: '88 drafts, 32 dropped', tone: 'pink' },
-];
-
-const AGENT_SENDS: readonly Rung[] = [
   { source: 'A position I wrote down', outcome: "another person's agent gets it", detail: 'only lines I marked [yes]', tone: 'yellow' },
   { source: 'A question I already answered', outcome: 'dropped', detail: 'my reply is already in the thread', tone: 'teal' },
   { source: 'A rule I already gave', outcome: 'the worker gets a yes', detail: 'one answer, every session', tone: 'teal' },
 ];
+
+const MINE = RUNGS.filter((rung) => rung.tone === 'pink').length;
 ---
 
 <figure class="ladder">
   <figcaption>The answer ladder: more risk going up</figcaption>
   <ul class="rungs">
-    {HUMAN_SENDS.map((rung) => (
-      <li class={`rung tone-${rung.tone}`}>
-        <span class="what"><b>{rung.source}</b> → {rung.outcome}</span>
-        <span class="detail">{rung.detail}</span>
-      </li>
-    ))}
-    <li class="line"><span>above this line, I decide</span></li>
-    {AGENT_SENDS.map((rung) => (
-      <li class={`rung tone-${rung.tone}`}>
-        <span class="what"><b>{rung.source}</b> → {rung.outcome}</span>
-        <span class="detail">{rung.detail}</span>
-      </li>
+    {RUNGS.map((rung, index) => (
+      <>
+        {index === MINE && <li class="line"><span>above this line, I decide</span></li>}
+        <li class={`rung tone-${rung.tone}`}>
+          <span class="what"><b>{rung.source}</b> → {rung.outcome}</span>
+          <span class="detail">{rung.detail}</span>
+        </li>
+      </>
     ))}
   </ul>
 </figure>

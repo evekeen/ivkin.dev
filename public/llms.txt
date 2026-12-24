@@ -452,6 +452,7 @@ Deeply engaged with the AI builder community through Sundai Club hackathons in B
 
 ## Blog Posts
 
+- Agents Scale. My Attention Doesn't (Dec 24, 2026): https://ivkin.dev/blog/agents-scale-my-attention-doesnt
 - Rate Limiting and Job Orchestration at Scale (Dec 16, 2025): https://ivkin.dev/blog/rate-limiting-job-orchestration-at-scale
 - The Acquisition (Aug 28, 2025): https://ivkin.dev/blog/the-acquisition
 - Fashion Search: AI-Powered Style Discovery in One Day (Apr 10, 2025): https://ivkin.dev/blog/fashion-search-ai-powered-style-discovery-in-one-day

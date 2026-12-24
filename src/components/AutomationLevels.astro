@@ -65,10 +65,10 @@ const LEVELS: readonly Level[] = [
 ];
 ---
 
-<ol class="levels">
+<ol class="levels" role="list">
   {LEVELS.map((level, index) => (
     <li>
-      <span class="number" aria-hidden="true">{index + 1}</span>
+      <span class="number">{index + 1}</span>
       <div class="body">
         <p class="name">{level.name}{level.status && <span class="chip tone-yellow status">{level.status}</span>}</p>
         <p class="how">{level.how}</p>

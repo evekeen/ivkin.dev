@@ -38,7 +38,7 @@ const STOPS: readonly Stop[] = [
     tone: 'teal',
   },
   {
-    questions: ['merge to main?', 'send this reply?'],
+    questions: ['approve this contract?', 'send this reply?'],
     answer: 'None of these',
     outcome: 'It waits for me',
     figure: { src: '/images/cos-me.webp', width: 173, height: 400 },
@@ -179,7 +179,7 @@ const STOPS: readonly Stop[] = [
     border-radius: 0;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 760px) {
     .sorter {
       padding: 16px 14px;
     }
@@ -189,7 +189,7 @@ const STOPS: readonly Stop[] = [
     }
 
     .stop {
-      grid-template-columns: 1fr 70px;
+      grid-template-columns: 1fr 80px;
       gap: 10px 12px;
     }
 

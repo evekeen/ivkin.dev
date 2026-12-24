@@ -15,7 +15,9 @@ for log in (Path.home() / ".claude" / "projects").glob("*/*.jsonl"):
             row = json.loads(line)
         except ValueError:
             continue
-        if row.get("type") != "user" or row["uuid"] in seen:
+        if not isinstance(row, dict) or row.get("type") != "user":
+            continue
+        if not row.keys() >= {"uuid", "timestamp", "message"} or row["uuid"] in seen:
             continue
         seen.add(row["uuid"])
         if row.get("isSidechain") or row.get("entrypoint") == "sdk-cli":

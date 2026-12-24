@@ -18,7 +18,7 @@ interface Dot {
 const DAY_START = 8 * 60;
 const DAY_END = 22 * 60;
 const SLOT_MINUTES = 45;
-const CROWDED_MINUTES = 12;
+const DOT_MINUTES = 18;
 
 const HOURS = [8, 12, 16, 20] as const;
 
@@ -61,10 +61,12 @@ function isOnSlot(minute: number): boolean {
 }
 
 function dotsOf({ answers }: Day): Dot[] {
-  const times = answers.map(minutes);
-  return times.map((time, index) => {
-    const crowd = times.slice(0, index).filter((earlier) => time - earlier < CROWDED_MINUTES).length;
-    const lift = Math.ceil(crowd / 2) * (crowd % 2 === 0 ? 1 : -1);
+  const lastInLane: number[] = [];
+  return answers.map(minutes).map((time) => {
+    const free = lastInLane.findIndex((earlier) => time - earlier >= DOT_MINUTES);
+    const lane = free === -1 ? lastInLane.length : free;
+    lastInLane[lane] = time;
+    const lift = Math.ceil(lane / 2) * (lane % 2 === 0 ? 1 : -1);
     return { left: percent(time), lift, onSlot: isOnSlot(time) };
   });
 }
@@ -166,7 +168,7 @@ const onSlot = dots.filter((dot) => dot.onSlot).length;
   }
 
   .lane {
-    height: 72px;
+    height: 92px;
   }
 
   .lane::before {
@@ -223,6 +225,10 @@ const onSlot = dots.filter((dot) => dot.onSlot).length;
     .answer-times {
       --dot-size: 7px;
       padding: 16px 12px;
+    }
+
+    .lane {
+      height: 74px;
     }
   }
 </style>
